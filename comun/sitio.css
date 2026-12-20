@@ -9,3 +9,8 @@
 .sitebar+header{border-top:0}
 .sitepie{border-top:3px solid var(--ink);margin-top:10px;padding:14px 0 34px;font-size:13px;color:var(--grey)}
 .sitepie a{color:var(--ink)}
+.sitebar .tema{font:inherit;color:inherit;background:none;border:1.5px solid currentColor;min-height:32px;padding:0 10px;cursor:pointer;white-space:nowrap}
+.sitebar .tema:hover{color:#ff4d6a}
+.sitebar .tema:focus-visible{outline:2px solid #ff4d6a;outline-offset:2px}
+.sitebar .wrap{position:relative}
+@media(max-width:700px){.sitebar .tema{position:absolute;top:6px;right:18px;min-width:36px;padding:0 8px}.sitebar .tema .tx{display:none}.sitebar .marca{padding-right:52px}}

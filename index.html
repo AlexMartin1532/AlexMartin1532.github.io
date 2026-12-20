@@ -15,8 +15,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="comun/sitio.css">
+<script src="comun/tema.js"></script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6f6f6f,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--soft:light-dark(#f5f5f5,#181818)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif}
 .wrap{max-width:1240px;margin:0 auto;padding:0 18px}
@@ -41,6 +43,7 @@ h2{font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:34px 0 14
 .how li::before{content:counter(p,decimal-leading-zero);display:block;font-weight:850;font-size:28px;color:var(--red);font-stretch:112%}
 svg .k{stroke:var(--ink);fill:none;stroke-width:2.5}
 svg .r{stroke:var(--red);fill:var(--red);stroke-width:2}
+svg .c{stroke:var(--red);fill:none;stroke-width:2.5;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -64,12 +67,12 @@ svg .r{stroke:var(--red);fill:var(--red);stroke-width:2}
       <span class="ir">Abrir →</span>
     </a>
     <a class="card" href="vapor/">
-      <svg viewBox="0 0 300 120" aria-hidden="true"><path class="k" d="M40 105V15M40 105h230"/><path class="k" d="M70 105 Q150 -5 230 105"/><path class="r" d="M95 58h110" fill="none"/><circle class="r" cx="95" cy="58" r="4"/><circle class="r" cx="205" cy="58" r="4"/></svg>
+      <svg viewBox="0 0 300 120" aria-hidden="true"><path class="k" d="M40 106V12M40 106h230"/><path class="k" d="M68 106C92 40 130 16 152 16C176 16 212 62 244 106"/><path class="c" d="M73 96L75 89L104 40H197Q212 30 226 18V96H73Z"/><circle class="r" cx="73" cy="96" r="3.5"/><circle class="r" cx="75" cy="89" r="3.5"/><circle class="r" cx="226" cy="18" r="3.5"/><circle class="r" cx="226" cy="96" r="3.5"/></svg>
       <div class="t"><h3>Tablas de vapor</h3><p>Agua según IAPWS-IF97 con diagrama T-s interactivo. Estados, título e interpolación en las tablas explicada.</p></div>
       <span class="ir">Abrir →</span>
     </a>
     <a class="card" href="r134a/">
-      <svg viewBox="0 0 300 120" aria-hidden="true"><path class="k" d="M40 105V15M40 105h230"/><path class="k" d="M70 105 Q130 0 200 105"/><path class="r" d="M95 40h95l25 -15M95 85v-45M95 85l120 -60" fill="none"/></svg>
+      <svg viewBox="0 0 300 120" aria-hidden="true"><path class="k" d="M40 106V12M40 106h230"/><path class="k" d="M72 106C92 44 130 20 160 20C192 20 206 60 200 106"/><path class="c" d="M103 40V84H202L230 40Z"/><circle class="r" cx="103" cy="40" r="3.5"/><circle class="r" cx="103" cy="84" r="3.5"/><circle class="r" cx="202" cy="84" r="3.5"/><circle class="r" cx="230" cy="40" r="3.5"/></svg>
       <div class="t"><h3>Refrigerante R134a</h3><p>Diagrama p-h, ciclos de refrigeración y bomba de calor: potencia frigorífica, trabajo del compresor y COP.</p></div>
       <span class="ir">Abrir →</span>
     </a>

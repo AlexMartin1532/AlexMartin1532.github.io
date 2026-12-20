@@ -1,5 +1,6 @@
 # Calculadoras de ingeniería paso a paso
 
+Hice varias calculadoras con Claude para ayudarme a resolver varios tipos de problemas en ingeniería mecánica. Creo que quedaron bien así que los subo por si le vienen bien a alguien.
 Web de calculadoras de ingeniería en español que explican la resolución paso a paso.
 Publicada con GitHub Pages en https://alexmartin1532.github.io/
 

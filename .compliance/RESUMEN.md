@@ -35,7 +35,6 @@ analítica ni publicidad. Sin actividad económica hoy; se quiere monetizar más
 DPO: no obligatorio (arts. 37 RGPD y 34 LOPDGDD). EIPD: no aplica (art. 35).
 
 ## Pendiente
-- Poner un correo de contacto en `/legal/` (sustituir `CORREO_PENDIENTE`).
 - Al recopiar calculadoras desde los artifacts (script de parcheo), reaplicar el cambio de CDN a `../comun/` o volverán las peticiones a terceros.
 
 ## Antes de monetizar (checklist)

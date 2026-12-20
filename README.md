@@ -10,6 +10,9 @@ Publicada con GitHub Pages en https://alexmartin1532.github.io/
 | `index.html` | Portada con una tarjeta por calculadora |
 | `vigas/` | Calculadora de vigas (`index.html`, `engine.js`, `secciones.js`) |
 | `celosias/` | Calculadora de celosías (`index.html`, `truss.js`) |
+| `vapor/` | Tablas de vapor de agua, IAPWS-IF97 (`index.html`, `if97.js`, `app.js`) |
+| `r134a/` | Refrigerante R134a (`index.html`, `r134a.js`, `app.js`) |
+| `aire/` | Ciclos de aire Otto, Diesel y Brayton (`index.html`, `aire.js`, `ciclos.js`, `app.js`) |
 | `comun/` | Barra superior, pie y favicon comunes (`sitio.css`, `favicon.svg`) |
 | `404.html`, `sitemap.xml`, `robots.txt` | Página de error y archivos para buscadores |
 

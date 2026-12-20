@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refrigerante R134a: diagrama p-h y ciclos de refrigeración paso a paso</title>
+<meta name="description" content="Calculadora del refrigerante R134a en español con diagrama p-h interactivo: estados, ciclos de refrigeración y bomba de calor, potencia frigorífica, trabajo del compresor y COP, paso a paso.">
+<link rel="canonical" href="https://alexmartin1532.github.io/r134a/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Refrigerante R134a: diagrama p-h y ciclos de refrigeración paso a paso">
+<meta property="og:description" content="Calculadora del refrigerante R134a en español con diagrama p-h interactivo: estados, ciclos de refrigeración y bomba de calor, potencia frigorífica, trabajo del compresor y COP, paso a paso.">
+<meta property="og:url" content="https://alexmartin1532.github.io/r134a/">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="../comun/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../comun/sitio.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#7d7d7d,#999);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--soft:light-dark(#f5f5f5,#181818);--dome:light-dark(#eef4ff,#121a2a);--blue:light-dark(#1d4ed8,#7aa2ff);--ora:light-dark(#c25e00,#f0a040);--teal:light-dark(#0e7490,#4fc3d9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{border-top:10px solid var(--ink);padding:22px 0 10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(32px,5.5vw,52px);line-height:1.05;margin:0;font-stretch:112%;font-weight:800;letter-spacing:-.01em}
+h1 span{color:var(--red)}
+.sub{color:var(--grey);margin:8px 0 0;max-width:75ch}
+.sub a{color:var(--ink)}
+main{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}#res{order:-1}}
+h2{font-size:20px;font-stretch:112%;font-weight:800;margin:0 0 10px;border-top:3px solid var(--ink);padding-top:8px}
+label{display:block;font-size:13px;color:var(--grey);margin-bottom:3px}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);background:var(--bg);border-radius:0}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-bottom:12px}
+.btn{min-height:44px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 12px}
+.btn:hover,.btn.main{background:var(--ink);color:var(--bg)}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.btns .btn{flex:1 1 120px}
+.hint{font-size:13px;color:var(--grey);margin:0 0 10px}
+.scroll{overflow-x:auto;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--grey);font-weight:600;text-align:left;padding:4px 3px;border-bottom:1.5px solid var(--ink)}
+td{padding:3px;border-bottom:1px solid var(--line);vertical-align:bottom}
+.ed td:first-child{font-weight:800;width:2em;text-align:center;color:var(--red);vertical-align:middle}
+.ed label{margin:0;font-size:12px}
+.ed input,.ed select{min-height:40px;padding:6px}
+.ed .par{width:7.2em}
+.del{border:0;background:none;cursor:pointer;min-height:40px;min-width:36px;font-size:20px;color:var(--grey)}
+.del:hover{color:var(--red)}
+.rerr td{border-bottom:0;color:var(--red);font-size:13px;padding-top:0}
+.chk{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:12px}
+.chk label{display:flex;gap:8px;align-items:center;margin:0;font-size:15px;color:var(--ink);cursor:pointer;min-height:36px}
+.chk input{width:20px;min-height:20px;accent-color:var(--red)}
+.leg{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:13px;color:var(--grey);margin-bottom:6px}
+.leg span::before{content:"";display:inline-block;width:18px;height:3px;margin-right:6px;vertical-align:middle;background:currentColor}
+.leg .lb{color:var(--blue)}.leg .lo{color:var(--ora)}.leg .lt{color:var(--teal)}.leg .lx{color:var(--grey)}.leg .ld{color:var(--ink)}
+.fig{position:relative}
+svg{display:block;width:100%;overflow:visible;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+svg text{font:12px Archivo,sans-serif;fill:var(--ink)}
+#sv{border:1.5px solid var(--line);cursor:crosshair}
+#lect{position:absolute;top:10px;right:10px;background:var(--bg);border:1.5px solid var(--ink);padding:8px 10px;font-size:13px;line-height:1.45;min-width:170px;font-variant-numeric:tabular-nums;pointer-events:none}
+#lect.fijo{pointer-events:auto}
+#lect b{font-size:14px}
+#lect .btn{min-height:36px;font-size:14px;margin-top:6px;width:100%}
+#lect .x{position:absolute;top:0;right:0;border:0;background:none;min-height:30px;min-width:30px;cursor:pointer;color:var(--grey);font-size:18px}
+.res td,.res th{text-align:right;padding:6px 6px;white-space:nowrap}.res td:first-child,.res th:first-child{text-align:center}
+.res td:first-child{font-weight:800;color:var(--red)}
+.bal select{min-height:38px;padding:4px 6px;width:auto;font-size:15px}.bal td{vertical-align:middle}.bal th:nth-child(3){text-align:left}.bal td:nth-child(3){text-align:left;color:var(--grey);font-size:14px}
+.kpi.ac b{color:var(--red)}
+.res td:nth-child(2),.res th:nth-child(2){text-align:left}
+.res tr{cursor:pointer}.res tr.sel td{background:var(--soft)}
+details{border-top:3px solid var(--ink);padding-top:8px;margin-top:18px}
+summary{cursor:pointer;font-weight:800;font-stretch:112%;font-size:20px;min-height:44px}
+.pasos-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
+.pasos-bar select{width:auto;min-height:40px;font-weight:600}
+#copiar-tex,.cop{min-height:40px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 12px;font-size:14px}
+#copiar-tex:hover,.cop:hover{background:var(--ink);color:var(--bg)}
+#tex-src{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;margin-top:8px}
+.pasos{overflow-x:auto}
+.pasos h4{margin:16px 0 6px;font-size:16px;color:var(--red)}
+.pasos p{margin:4px 0;font-variant-numeric:tabular-nums;max-width:75ch}
+.eq{overflow-x:auto;overflow-y:hidden;margin:6px 0 10px;padding:2px 0}
+.eq .katex-display{margin:0;text-align:left}
+.eq .katex-display>.katex{text-align:left}
+.katex{font-size:1.05em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));column-gap:14px;border-top:3px solid var(--ink);margin:4px 0 12px}
+.kpi{padding:8px 10px 10px 0}
+.kpi b{display:block;font-size:clamp(20px,2.2vw,26px);font-stretch:112%;font-weight:800;line-height:1.15}
+.kpi b i{font-style:normal;font-size:14px;font-weight:600}
+.kpi small{color:var(--grey);font-size:13px}
+.guia{margin:14px 0 0;border-top:3px solid var(--ink)}
+.guia .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 28px;padding:6px 0 14px}
+.guia h3{font-size:15px;margin:14px 0 4px;color:var(--red);font-weight:800}
+.guia dl{margin:0}.guia dt{font-weight:700;margin-top:8px}.guia dd{margin:2px 0 0;font-size:15px}
+.guia dd span{color:var(--grey)}
+#cargando{color:var(--grey);font-size:13px;min-height:1.5em;margin:4px 0}
+footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding:14px 0 30px}
+</style>
+</head>
+<body>
+<div class="sitebar"><div class="wrap"><a class="marca" href="../">Calculadoras de ingeniería <b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../vigas/">Vigas</a><a href="../celosias/">Celosías</a><a href="../vapor/">Vapor</a><a href="../r134a/" aria-current=page>R134a</a><a href="../aire/">Ciclos de aire</a></nav></div></div>
+<header><div class="wrap">
+  <h1>Refrigerante R134a: diagrama <span>p-h</span></h1>
+  <p class="sub">Define estados del R134a con dos propiedades, míralos sobre el diagrama presión-entalpía y calcula ciclos de refrigeración y bombas de calor: potencia frigorífica, trabajo del compresor y COP, con la resolución paso a paso como en las tablas. Pasa el ratón o toca el diagrama para leer cualquier punto. También tienes las <a href="../vapor/">tablas de vapor de agua</a>, la <a href="../vigas/">calculadora de vigas</a> y la <a href="../celosias/">de celosías</a>.</p>
+</div></header>
+
+<div class="wrap"><details class="guia" id="guia">
+  <summary>Guía: qué significa cada opción y cada resultado</summary>
+  <div class="cols">
+  <div>
+    <h3>Definir un estado</h3>
+    <dl>
+      <dt>Dos propiedades independientes</dt><dd>El estado queda fijado con dos propiedades intensivas independientes. Elige el par que conoces: <b>p y T</b>, <b>p y x</b>, <b>T y x</b>, <b>p y h</b>, <b>p y s</b> o <b>T y s</b>. <span>Dentro de la campana p y T no son independientes (una fija la otra), por eso ahí hace falta el título.</span></dd>
+      <dt>p · presión</dt><dd>Absoluta, no manométrica, en kPa, bar o MPa. Los manómetros de refrigeración marcan presión relativa: súmale la atmosférica (≈ 1,013 bar).</dd>
+      <dt>T · temperatura</dt><dd>En °C, de −100 °C a 180 °C.</dd>
+      <dt>x · título</dt><dd>Fracción en masa de vapor en la mezcla: 0 es líquido saturado y 1 vapor saturado.</dd>
+      <dt>Referencia de h y s</dt><dd>La entalpía y la entropía se miden desde un estado elegido. <b>ASHRAE</b>: h = 0 y s = 0 para el líquido saturado a −40 °C; es la de las tablas de Çengel. <b>IIR</b>: h = 200 kJ/kg y s = 1 kJ/(kg·K) para el líquido saturado a 0 °C; es la de casi todos los diagramas p-h de fabricantes. <span>Las diferencias de h (calores, trabajos, COP) no dependen de la referencia. Al cambiarla, los datos de h y s de la lista se convierten.</span></dd>
+      <dt>Unir estados</dt><dd>Dibuja el proceso entre estados consecutivos. A presión constante es una recta horizontal (evaporador, condensador); a entalpía constante, vertical (válvula); con la misma entropía sigue la isoentrópica (compresor ideal). Si no, una recta. Con «cerrar ciclo» el último estado se une con el primero.</dd>
+    </dl>
+    <h3>Diagrama p-h</h3>
+    <dl>
+      <dt>Ejes</dt><dd>Entalpía en horizontal y presión en vertical con escala logarítmica, que es como vienen los diagramas de refrigerantes. Así, evaporador y condensador son rectas horizontales y la válvula una vertical: el ciclo ideal es casi un trapecio.</dd>
+      <dt>Campana de saturación</dt><dd>A la izquierda, líquido saturado (x = 0); a la derecha, vapor saturado (x = 1). Se unen en el punto crítico, a unos 101 °C y 40,6 bar. Dentro hay mezcla; a la izquierda, líquido subenfriado; a la derecha, vapor recalentado.</dd>
+      <dt>Isotermas (azul)</dt><dd>En el líquido son casi verticales (h apenas depende de p), dentro de la campana horizontales (cambio de fase a T constante) y en el vapor caen hacia la derecha.</dd>
+      <dt>Isoentrópicas (naranja)</dt><dd>Entropía constante, en kJ/(kg·K). La compresión ideal sigue una de ellas.</dd>
+      <dt>Título constante (gris) e isócoras (verde azulado)</dt><dd>x de 0,1 a 0,9 dentro de la campana, y volumen específico constante en m³/kg. El volumen a la entrada del compresor fija su cilindrada: V̇ = ṁ·v₁.</dd>
+    </dl>
+  </div>
+  <div>
+    <h3>Resultados</h3>
+    <dl>
+      <dt>Fase</dt><dd><b>Líquido subenfriado</b> (comprimido): T &lt; T<sub>sat</sub>(p). <b>Mezcla</b>: dentro de la campana. <b>Vapor recalentado</b>: T &gt; T<sub>sat</sub>(p). <b>Supercrítico</b>: p y T por encima del punto crítico. Subenfriamiento = T<sub>sat</sub> − T y recalentamiento = T − T<sub>sat</sub>, en K.</dd>
+      <dt>Mezcla</dt><dd>Cualquier propiedad y = v, u, h, s vale y = y<sub>f</sub> + x·(y<sub>g</sub> − y<sub>f</sub>), con f el líquido saturado y g el vapor saturado.</dd>
+      <dt>Interpolación</dt><dd>En la tabla de vapor recalentado (filas cada 10 °C) la resolución interpola linealmente entre las dos filas que rodean el dato, como en un examen, y lo compara con el valor exacto. <span>Se usa la tabla a la presión exacta del estado; si tu libro no trae esa presión, habría que interpolar también entre presiones.</span></dd>
+      <dt>Líquido subenfriado</dt><dd>Las tablas del R134a no suelen traer líquido comprimido: se toma el líquido saturado a la misma temperatura, h ≈ h<sub>f</sub>(T). La resolución te dice el error que cometes.</dd>
+      <dt>Balance de cada equipo</dt><dd>Régimen estacionario, por unidad de masa y sin energía cinética ni potencial: q − w = h<sub>salida</sub> − h<sub>entrada</sub>. <b>Compresor</b> (adiabático): w = h<sub>e</sub> − h<sub>s</sub> &lt; 0. <b>Evaporador o condensador</b>: w = 0 y q = h<sub>s</sub> − h<sub>e</sub>. <b>Válvula de expansión</b>: h se conserva. En «Auto» se elige por los datos: misma presión es intercambiador, misma entalpía es válvula y si no, adiabático. Puedes elegir el tipo a mano si hay caídas de presión en las tuberías.</dd>
+      <dt>COP</dt><dd>Coeficiente de operación. Frigorífico: COP<sub>R</sub> = q<sub>L</sub>/w<sub>c</sub>, con q<sub>L</sub> el calor que se quita en el evaporador y w<sub>c</sub> el trabajo del compresor. Bomba de calor: COP<sub>BC</sub> = q<sub>H</sub>/w<sub>c</sub> = COP<sub>R</sub> + 1, con q<sub>H</sub> el calor cedido en el condensador.</dd>
+      <dt>COP de Carnot</dt><dd>El máximo entre las temperaturas de evaporación T<sub>L</sub> y condensación T<sub>H</sub> (saturación a la presión baja y alta del ciclo), en kelvin: COP<sub>R,Carnot</sub> = T<sub>L</sub>/(T<sub>H</sub> − T<sub>L</sub>).</dd>
+      <dt>Rendimiento isoentrópico del compresor η<sub>s</sub></dt><dd>η<sub>s</sub> = (h<sub>2s</sub> − h<sub>1</sub>)/(h<sub>2</sub> − h<sub>1</sub>), con 2s el estado a la presión de salida con la misma entropía que la entrada.</dd>
+      <dt>Caudal o potencia</dt><dd>Escribe el caudal másico ṁ, la potencia frigorífica Q̇<sub>L</sub> o la potencia del compresor Ẇ<sub>c</sub>: se calcula lo demás en kW. 1 tonelada de refrigeración (TR) = 3,517 kW.</dd>
+      <dt>Precisión</dt><dd>Propiedades con la ecuación de estado de Tillner-Roth y Baehr (1994), la de referencia para el R134a (la usan NIST y las tablas de los libros). <span>Puede diferir en la última cifra de tu libro, que redondea.</span></dd>
+    </dl>
+  </div>
+  </div>
+</details></div>
+
+<div class="wrap"><main>
+  <section aria-label="Estados">
+    <h2>Estados</h2>
+    <div class="row">
+      <div><label for="up">Unidad de presión</label><select id="up"><option value="kPa">kPa</option><option value="bar">bar</option><option value="MPa">MPa</option></select></div>
+      <div><label for="ref">Referencia de h y s</label><select id="ref"><option value="ASHRAE">ASHRAE (Çengel)</option><option value="IIR">IIR (diagramas)</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="ej">Ejemplos</label><select id="ej"><option value="">Elegir…</option><option value="ideal">Ciclo ideal de compresión de vapor</option><option value="real">Ciclo real (con pérdidas de presión)</option><option value="subenf">Recalentamiento, subenfriamiento y compresor real</option><option value="bomba">Bomba de calor</option><option value="valv">Válvula de expansión</option></select></div>
+    </div>
+    <p class="hint" id="nota-ej"></p>
+    <div class="scroll"><table class="ed" id="ted"></table></div>
+    <div class="btns"><button class="btn" type="button" id="add">+ Estado</button><button class="btn" type="button" id="vaciar">Vaciar lista</button></div>
+
+    <h2>Diagrama</h2>
+    <div class="row">
+      <div><label for="vista">Vista</label><select id="vista"><option value="full">Completa</option><option value="ciclo">Ajustada a los estados</option></select></div>
+      <div><label for="unir">Unir estados</label><select id="unir"><option value="no">No</option><option value="orden">En orden</option><option value="ciclo">En orden y cerrar ciclo</option></select></div>
+    </div>
+    <div class="chk">
+      <label><input type="checkbox" id="o-T"> Isotermas</label>
+      <label><input type="checkbox" id="o-s"> Isoentrópicas</label>
+      <label><input type="checkbox" id="o-x"> Título constante</label>
+      <label><input type="checkbox" id="o-v"> Isócoras</label>
+    </div>
+  </section>
+
+  <section aria-label="Diagrama y resultados" id="res">
+    <div class="leg"><span class="ld">Campana</span><span class="lb">Isotermas (°C)</span><span class="lo">Isoentrópicas (kJ/kg·K)</span><span class="lx">Título x</span><span class="lt">Isócoras (m³/kg)</span></div>
+    <div class="fig">
+      <svg id="sv" role="img" aria-label="Diagrama presión-entalpía del R134a con la campana de saturación y los estados"></svg>
+      <div id="lect" hidden aria-live="polite"></div>
+    </div>
+    <p id="cargando">Calculando las líneas del diagrama…</p>
+    <h2>Propiedades de los estados</h2>
+    <div class="scroll"><table class="res" id="tres"></table></div>
+    <h2>Balance del ciclo</h2>
+    <p class="hint" id="bal-hint"></p>
+    <div class="row">
+      <div><label for="mtipo">Dato de caudal o potencia (opcional)</label><select id="mtipo"><option value="m">Caudal ṁ (kg/s)</option><option value="QL">Potencia frigorífica Q̇L (kW)</option><option value="QH">Calor cedido Q̇H (kW)</option><option value="W">Potencia del compresor Ẇc (kW)</option></select></div>
+      <div><label for="mdot" id="mdot-lab">Valor</label><input id="mdot" type="text" inputmode="decimal" placeholder="Por ejemplo 0,05"></div>
+    </div>
+    <div class="kpis" id="bal-kpis"></div>
+    <div class="scroll"><table class="res bal" id="tbal"></table></div>
+    <p class="hint" id="bal-aviso"></p>
+    <details id="det-bal" open>
+      <summary>Balance paso a paso</summary>
+      <div class="pasos-bar"><span></span><button type="button" id="copiar-bal" class="cop">Copiar LaTeX</button></div>
+      <textarea id="tex-bal" hidden readonly aria-label="Código LaTeX del balance"></textarea>
+      <div class="pasos" id="pasos-bal"></div>
+    </details>
+    <details id="det">
+      <summary>Resolución de cada estado paso a paso</summary>
+      <div class="pasos-bar"><select id="ver" aria-label="Estado que se resuelve"></select><button type="button" id="copiar-tex">Copiar LaTeX</button></div>
+      <textarea id="tex-src" hidden readonly aria-label="Código LaTeX"></textarea>
+      <div class="kpis" id="kpis"></div>
+      <div class="pasos" id="pasos"></div>
+    </details>
+  </section>
+</main></div>
+<footer><div class="wrap">Propiedades del R134a con la ecuación de estado de Tillner-Roth y Baehr (1994), de −100 a 180 °C y hasta 20 MPa. Comprueba siempre con tus apuntes.</div></footer>
+<div class="sitepie"><div class="wrap">Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <a href="../">Más calculadoras</a></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script src="r134a.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

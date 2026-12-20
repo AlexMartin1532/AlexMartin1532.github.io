@@ -1,0 +1,23 @@
+# Calculadoras de ingeniería paso a paso
+
+Web de calculadoras de ingeniería en español que explican la resolución paso a paso.
+Publicada con GitHub Pages en https://alexmartin1532.github.io/
+
+## Estructura
+
+| Carpeta | Contenido |
+| --- | --- |
+| `index.html` | Portada con una tarjeta por calculadora |
+| `vigas/` | Calculadora de vigas (`index.html`, `engine.js`, `secciones.js`) |
+| `celosias/` | Calculadora de celosías (`index.html`, `truss.js`) |
+| `comun/` | Barra superior, pie y favicon comunes (`sitio.css`, `favicon.svg`) |
+| `404.html`, `sitemap.xml`, `robots.txt` | Página de error y archivos para buscadores |
+
+## Añadir una calculadora nueva
+
+1. Crear la carpeta `nombre/` con su `index.html` y sus scripts.
+2. En su `<head>`, enlazar `../comun/sitio.css` y `../comun/favicon.svg`, y poner `description` y `og:*`.
+3. Copiar la barra superior (`.sitebar`) y el pie (`.sitepie`) de otra calculadora.
+4. Añadir su tarjeta en `index.html`, su enlace en la barra de todas las páginas y su URL en `sitemap.xml`.
+
+Todo es HTML, CSS y JavaScript estático: no hace falta compilar nada.

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alexmartin1532.github.io/sitemap.xml

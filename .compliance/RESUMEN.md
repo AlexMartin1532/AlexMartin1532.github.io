@@ -6,7 +6,7 @@ Fecha: 2026-12-20 · Primera corrida (no hay estado anterior) · Herramienta: co
 > normativa española y de la UE; la interpretación de autoridades y tribunales puede diferir.
 
 ## Situación
-Web estática en GitHub Pages, hecha por una persona física, gratuita, sin registro, formularios,
+Web estática en GitHub Pages con dominio propio calculadorasingenieria.com (registrado en Cloudflare, DNS sin proxy), hecha por una persona física, gratuita, sin registro, formularios,
 analítica ni publicidad. Sin actividad económica hoy; se quiere monetizar más adelante.
 
 ## Marcos evaluados
@@ -31,6 +31,7 @@ analítica ni publicidad. Sin actividad económica hoy; se quiere monetizar más
 | Tratamiento | Responsable | Datos | Base | Destinatario | Transferencia | Conservación |
 |---|---|---|---|---|---|---|
 | Servir la web | Alejandro Martín | IP y datos técnicos de la petición | Art. 6.1.f | GitHub, Inc. | EE. UU. (DPF / SCC) | La de GitHub |
+| Responder correos | Alejandro Martín | Correo y contenido del mensaje | Art. 6.1.f | Google (Gmail) | EE. UU. (DPF) | Mientras dure la conversación |
 
 DPO: no obligatorio (arts. 37 RGPD y 34 LOPDGDD). EIPD: no aplica (art. 35).
 
@@ -42,3 +43,9 @@ DPO: no obligatorio (arts. 37 RGPD y 34 LOPDGDD). EIPD: no aplica (art. 35).
 - Publicidad o analítica (AdSense, Google Analytics…): **banner de consentimiento previo** con Aceptar y Rechazar al mismo nivel (art. 22.2 LSSI y Guía de cookies AEPD 2023); Google exige además una CMP certificada en el EEE. Actualizar la política de cookies con el inventario real.
 - Actualizar la política de privacidad con cada nuevo proveedor.
 - Fuera de este marco, pero necesario: declarar los ingresos en el IRPF y valorar el alta como autónomo si la actividad es habitual.
+
+## Revisión 2026-12-20 (dominio propio)
+- Dominio calculadorasingenieria.com en Cloudflare con DNS sin proxy: Cloudflare no recibe el tráfico ni la IP de los visitantes. Informado en /legal/.
+- **Si se activa el proxy de Cloudflare (nube naranja)**, Cloudflare pasa a recibir las IP y puede poner cookies propias (p. ej. `__cf_bm`) o el script de Web Analytics: habría que añadir Cloudflare a la privacidad y revisar las cookies antes de activarlo.
+- Añadido a la privacidad el tratamiento de los correos que se reciben (Gmail).
+- El registro del dominio no añade obligaciones en el aviso legal: el art. 10 LSSI no pide datos del dominio.

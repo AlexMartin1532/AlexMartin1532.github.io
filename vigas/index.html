@@ -14,8 +14,7 @@
 <link rel="icon" href="../comun/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../comun/sitio.css">
 <script src="../comun/tema.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link href="../comun/fuentes/archivo.css" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#8a8a8a,#8f8f8f);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--soft:light-dark(#f5f5f5,#181818);--blue:light-dark(#1d4ed8,#7aa2ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -88,7 +87,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 .guia dl{margin:0}.guia dt{font-weight:700;margin-top:8px}.guia dd{margin:2px 0 0;color:var(--ink);font-size:15px}
 .guia dd span{color:var(--grey)}
 </style>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<link rel="stylesheet" href="../comun/katex/katex.min.css">
 
 </head>
 <body>
@@ -219,7 +218,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
   </section>
 </main></div>
 <footer><div class="wrap">Vigas isostáticas e hiperestáticas (biempotrada y empotrada-apoyada), sección constante. Comprueba siempre los resultados con tus apuntes. La flecha se obtiene integrando EI·y'' = M(x) tramo a tramo.</div></footer>
-<div class="sitepie"><div class="wrap">Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <a href="../">Más calculadoras</a></div></div>
+<div class="sitepie"><div class="wrap">Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <a href="../">Más calculadoras</a> · <a href="../legal/">Aviso legal y privacidad</a></div></div>
 
 <script src="engine.js"></script>
 <script src="secciones.js"></script>
@@ -597,8 +596,7 @@ function cargarScript(src) {
 }
 async function html2pdfListo() {
   if (!window.html2pdf) {
-    try { await cargarScript('https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.3/dist/html2pdf.bundle.min.js'); }
-    catch (_) { await cargarScript('https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js'); }
+    await cargarScript('../comun/html2pdf/html2pdf.bundle.min.js');
   }
   return window.html2pdf;
 }
@@ -735,6 +733,6 @@ window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude
 const ro = new ResizeObserver(() => dibujar()); ro.observe($('sv-M'));
 }
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" defer onload="window.dispatchEvent(new Event('katex-listo'))"></script>
+<script src="../comun/katex/katex.min.js" defer onload="window.dispatchEvent(new Event('katex-listo'))"></script>
 </body>
 </html>

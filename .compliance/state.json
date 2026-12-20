@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-20T12:54:05Z",
+  "git_commit": "3742d98",
+  "company": {
+    "razon_social": "Alejandro Martín (persona física)",
+    "nif": null,
+    "forma_juridica": "particular",
+    "trabajadores": 0
+  },
+  "active_packs": [
+    "rgpd-lopdgdd",
+    "lssi-cookies"
+  ],
+  "controls": {
+    "data-info": {
+      "status": "pass",
+      "evidence": "legal/index.html#privacidad (contacto calculadorasingenieria@gmail.com)",
+      "remediation": ""
+    },
+    "data-transferencias": {
+      "status": "pass",
+      "evidence": "Sin CDN de terceros; GitHub Pages con DPF/SCC informado",
+      "remediation": ""
+    },
+    "lssi-aviso-legal": {
+      "status": "partial",
+      "evidence": "legal/index.html#aviso",
+      "remediation": "NIF y domicilio al monetizar"
+    },
+    "lssi-cookies": {
+      "status": "pass",
+      "evidence": "Solo localStorage de preferencias/estado (tema, vigas-v1, cerchas-v1, aire-v1); informado",
+      "remediation": ""
+    }
+  },
+  "frameworks": {
+    "rgpd-lopdgdd": {
+      "score": 1.0,
+      "controls_required": 2,
+      "pass": 2,
+      "partial": 0,
+      "fail": 0
+    },
+    "lssi-cookies": {
+      "score": 0.75,
+      "controls_required": 2,
+      "pass": 1,
+      "partial": 1,
+      "fail": 0
+    }
+  }
+}

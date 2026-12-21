@@ -333,5 +333,8 @@ function start(d) {
   sincronizar(); calcular();
 }
 window.claude?.hot?.snapshot?.(() => state);
+function probarEjemplo() { const e = $('ej'); e.value = 'otto'; e.dispatchEvent(new Event('change')); }
+$('probar').addEventListener('click', () => { probarEjemplo(); document.querySelector('main').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+if (/[?&]ejemplo\b/.test(location.search)) setTimeout(probarEjemplo, 80);
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }

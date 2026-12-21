@@ -1,5 +1,7 @@
 /* Barra superior y pie comunes a todas las páginas */
-.sitebar{background:var(--ink);color:var(--bg);font:600 14px/1 Archivo,system-ui,sans-serif}
+/* Siempre oscura: en modo oscuro no se invierte (antes era var(--ink) y deslumbraba) */
+.sitebar{background:#111;color:#f2f2f2;font:600 14px/1 Archivo,system-ui,sans-serif}
+:root[data-theme=dark] .sitebar{background:#161616;border-bottom:1px solid #2a2a2a}
 .sitebar .wrap{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;min-height:44px;padding-top:6px;padding-bottom:6px}
 .sitebar a{color:inherit;text-decoration:none;padding:8px 0}
 .sitebar a:hover,.sitebar a[aria-current=page]{color:#ff4d6a}
@@ -14,3 +16,24 @@
 .sitebar .tema:focus-visible{outline:2px solid #ff4d6a;outline-offset:2px}
 .sitebar .wrap{position:relative}
 @media(max-width:700px){.sitebar .tema{position:absolute;top:6px;right:18px;min-width:36px;padding:0 8px}.sitebar .tema .tx{display:none}.sitebar .marca{padding-right:52px}}
+
+/* Botón «Probar con un ejemplo» de cada calculadora */
+.probar{display:inline-flex;align-items:center;gap:8px;margin:14px 0 4px;font:700 16px/1 Archivo,system-ui,sans-serif;background:var(--red,#e4002b);color:#fff;border:0;padding:13px 20px;cursor:pointer}
+.probar:hover{background:#c00024}
+.probar:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.probar+.probar-nota{display:inline-block;margin-left:12px;color:var(--grey);font-size:14px}
+/* Teoría y ejemplo resuelto bajo cada calculadora */
+.teoria{max-width:1240px;margin:34px auto 0;padding:0 18px;font-size:16px;line-height:1.6}
+.teoria>div{max-width:860px}
+.teoria h2{font-size:28px;line-height:1.15;font-stretch:112%;font-weight:850;margin:0 0 8px;border-top:3px solid var(--ink);padding-top:12px}
+.teoria h3{font-size:19px;margin:26px 0 6px;font-weight:800}
+.teoria p,.teoria li{max-width:75ch}
+.teoria .ec{overflow-x:auto;overflow-y:hidden;margin:10px 0;padding:10px 14px;background:var(--soft,#f5f5f5);font-family:"Times New Roman",serif;font-size:17px}
+.teoria .ec .katex-display{margin:0}
+.teoria ol,.teoria ul{padding-left:22px}
+.teoria li{margin:6px 0}
+.teoria table{border-collapse:collapse;margin:10px 0;font-size:15px}
+.teoria th,.teoria td{border-bottom:1px solid var(--line,#e3e3e3);padding:5px 12px 5px 0;text-align:left}
+.teoria .autor{margin-top:26px;padding:14px 16px;border-left:4px solid var(--red,#e4002b);background:var(--soft,#f5f5f5);font-size:15px}
+.teoria .autor a{color:var(--ink);font-weight:700}
+@media(max-width:700px){.probar+.probar-nota{display:block;margin:6px 0 0}}

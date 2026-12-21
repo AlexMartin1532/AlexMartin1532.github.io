@@ -9,11 +9,12 @@ Publicada con GitHub Pages en https://calculadorasingenieria.com/
 | Carpeta | Contenido |
 | --- | --- |
 | `index.html` | Portada con una tarjeta por calculadora |
-| `vigas/` | Calculadora de vigas (`index.html`, `engine.js`, `secciones.js`) |
-| `celosias/` | Calculadora de celosías (`index.html`, `truss.js`) |
-| `vapor/` | Tablas de vapor de agua, IAPWS-IF97 (`index.html`, `if97.js`, `app.js`) |
-| `r134a/` | Refrigerante R134a (`index.html`, `r134a.js`, `app.js`) |
-| `aire/` | Ciclos de aire Otto, Diesel y Brayton (`index.html`, `aire.js`, `ciclos.js`, `app.js`) |
+| `calculadora-vigas/` | Calculadora de vigas (`index.html`, `engine.js`, `secciones.js`) |
+| `calculadora-celosias/` | Calculadora de celosías (`index.html`, `truss.js`) |
+| `tablas-vapor-agua/` | Tablas de vapor de agua, IAPWS-IF97 (`index.html`, `if97.js`, `app.js`) |
+| `ciclo-refrigeracion-r134a/` | Refrigerante R134a (`index.html`, `r134a.js`, `app.js`) |
+| `ciclos-otto-diesel-brayton/` | Ciclos de aire Otto, Diesel y Brayton (`index.html`, `aire.js`, `ciclos.js`, `app.js`) |
+| `vigas/`, `celosias/`, `vapor/`, `r134a/`, `aire/` | Redirecciones de las direcciones antiguas (no borrar) |
 | `comun/` | Barra superior, pie y favicon comunes (`sitio.css`, `favicon.svg`) |
 | `404.html`, `sitemap.xml`, `robots.txt` | Página de error y archivos para buscadores |
 

@@ -805,5 +805,8 @@ function start(d) {
   }, 30);
 }
 window.claude?.hot?.snapshot?.(() => state);
+function probarEjemplo() { const e = $('ej'); e.value = 'ideal'; e.dispatchEvent(new Event('change')); }
+$('probar').addEventListener('click', () => { probarEjemplo(); document.querySelector('main').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+if (/[?&]ejemplo\b/.test(location.search)) setTimeout(probarEjemplo, 80);
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }

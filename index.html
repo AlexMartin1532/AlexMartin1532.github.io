@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculadoras de ingeniería paso a paso</title>
+<title>Calculadoras de ingeniería paso a paso: vigas, celosías, tablas de vapor y ciclos</title>
 <meta name="description" content="Calculadoras de ingeniería mecánica y estructuras en español que explican la resolución paso a paso: vigas, celosías, tablas de vapor, R134a y ciclos de aire. Gratis y sin registro.">
 <link rel="canonical" href="https://calculadorasingenieria.com/">
 <meta property="og:type" content="website">
@@ -21,10 +21,10 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif}
 .wrap{max-width:1240px;margin:0 auto;padding:0 18px}
-.hero{padding:44px 0 26px;border-bottom:3px solid var(--ink)}
-h1{font-size:clamp(38px,7vw,76px);line-height:1;margin:0;font-stretch:115%;font-weight:850;letter-spacing:-.015em;max-width:14ch}
+.hero{padding:30px 0 22px;border-bottom:3px solid var(--ink)}
+h1{font-size:clamp(28px,4vw,48px);line-height:1.06;margin:0;font-stretch:112%;font-weight:850;letter-spacing:-.01em;max-width:26ch}
 h1 span{color:var(--red)}
-.lead{font-size:clamp(17px,2vw,20px);color:var(--grey);max-width:60ch;margin:18px 0 0}
+.lead{font-size:clamp(16px,1.8vw,19px);color:var(--grey);max-width:62ch;margin:14px 0 0}
 h2{font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:34px 0 14px;font-weight:700;color:var(--grey)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
 .card{display:flex;flex-direction:column;border:1.5px solid var(--ink);color:inherit;text-decoration:none;background:var(--bg);transition:transform .12s}
@@ -40,42 +40,56 @@ h2{font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:34px 0 14
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:0;padding:0;list-style:none;counter-reset:p}
 .how li{border-top:3px solid var(--ink);padding-top:10px;counter-increment:p}
 .how li::before{content:counter(p,decimal-leading-zero);display:block;font-weight:850;font-size:28px;color:var(--red);font-stretch:112%}
+.vistas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin:0}
+.vistas figure{margin:0;display:flex;flex-direction:column}
+.vistas a.img{display:block;border:1.5px solid var(--ink);background:#fff;overflow:hidden;aspect-ratio:10/8}
+.vistas img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.vistas figcaption{padding:10px 0 0;font-size:15px;color:var(--grey)}
+.vistas figcaption b{display:block;color:var(--ink);font-size:17px}
+.vistas figcaption a{color:var(--red);font-weight:700;text-decoration:none}
+.sobre{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px 40px;border-top:3px solid var(--ink);padding-top:16px}
+.sobre p{margin:0 0 12px;max-width:62ch;font-size:17px}
+.sobre ul{margin:0;padding:0;list-style:none}
+.sobre li{border-bottom:1px solid var(--line);padding:9px 0}
+.sobre li b{display:block}
+.sobre a{color:var(--ink);font-weight:700}
+@media(max-width:760px){.sobre{grid-template-columns:1fr}}
 svg .k{stroke:var(--ink);fill:none;stroke-width:2.5}
 svg .r{stroke:var(--red);fill:var(--red);stroke-width:2}
 svg .c{stroke:var(--red);fill:none;stroke-width:2.5;stroke-linejoin:round}
 </style>
 </head>
 <body>
-<div class="sitebar"><div class="wrap"><a class="marca" href="./">Calculadoras de ingeniería <b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="vigas/">Vigas</a><a href="celosias/">Celosías</a><a href="vapor/">Vapor</a><a href="r134a/">R134a</a><a href="aire/">Ciclos de aire</a></nav></div></div>
+<div class="sitebar"><div class="wrap"><a class="marca" href="./">Calculadoras de ingeniería <b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="calculadora-vigas/">Vigas</a><a href="calculadora-celosias/">Celosías</a><a href="tablas-vapor-agua/">Vapor</a><a href="ciclo-refrigeracion-r134a/">R134a</a><a href="ciclos-otto-diesel-brayton/">Ciclos de aire</a></nav></div></div>
 <main class="wrap">
   <section class="hero">
-    <h1>Calculadoras de ingeniería <span>paso a paso</span></h1>
-    <p class="lead">No solo el resultado: cada calculadora escribe la resolución completa, como la harías en un examen, para que entiendas de dónde sale cada número. Gratis, en español y sin registro.</p>
+    <h1>Problemas de vigas, celosías y termodinámica resueltos <span>como en el examen</span></h1>
+    <p class="lead">No solo el resultado: cada calculadora escribe la resolución completa, para que entiendas de dónde sale cada número. Gratis, en español y sin registro. Hecha por un estudiante de ingeniería mecánica.</p>
   </section>
 
   <h2>Calculadoras</h2>
   <div class="grid">
-    <a class="card" href="vigas/">
+    <a class="card" href="calculadora-vigas/">
       <svg viewBox="0 0 300 120" aria-hidden="true"><path class="k" d="M30 70h240"/><path class="k" d="M60 70l-10 16h20zM240 70l-10 16h20z"/><path class="r" d="M150 22v38"/><path class="r" d="M144 52l6 10 6-10z"/><path d="M60 70 Q150 104 240 70" stroke="currentColor" fill="none" stroke-width="1.5" stroke-dasharray="4 4" opacity=".45"/></svg>
       <div class="t"><h3>Vigas</h3><p>Biapoyadas, en voladizo e hiperestáticas. Reacciones, diagramas N, V y M, flecha y tensión, con perfiles IPE y HEB.</p></div>
       <span class="ir">Abrir →</span>
     </a>
-    <a class="card" href="celosias/">
+    <a class="card" href="calculadora-celosias/">
       <svg viewBox="0 0 300 120" aria-hidden="true"><path class="k" d="M40 90h220M40 90l55-50h110l55 50M95 40l0 50M150 40v50M205 40v50M95 90l55-50M205 90l-55-50"/><circle class="r" cx="150" cy="40" r="5"/><path class="k" d="M40 90l-9 14h18zM260 90l-9 14h18z"/></svg>
       <div class="t"><h3>Celosías</h3><p>Pratt, Howe, Warren o dibujo libre. Esfuerzos por el método de los nudos y de Ritter, pandeo de Euler y cables.</p></div>
       <span class="ir">Abrir →</span>
     </a>
-    <a class="card" href="vapor/">
+    <a class="card" href="tablas-vapor-agua/">
       <svg viewBox="0 0 300 120" aria-hidden="true"><path class="k" d="M40 106V12M40 106h230"/><path class="k" d="M68 106C92 40 130 16 152 16C176 16 212 62 244 106"/><path class="c" d="M73 96V82L104 40H197Q212 30 226 18V96H73Z"/><circle class="r" cx="73" cy="96" r="3.5"/><circle class="r" cx="73" cy="82" r="3.5"/><circle class="r" cx="226" cy="18" r="3.5"/><circle class="r" cx="226" cy="96" r="3.5"/></svg>
       <div class="t"><h3>Tablas de vapor</h3><p>Agua según IAPWS-IF97 con diagrama T-s interactivo. Estados, título e interpolación en las tablas explicada.</p></div>
       <span class="ir">Abrir →</span>
     </a>
-    <a class="card" href="r134a/">
+    <a class="card" href="ciclo-refrigeracion-r134a/">
       <svg viewBox="0 0 300 120" aria-hidden="true"><path class="k" d="M40 106V12M40 106h230"/><path class="k" d="M72 106C92 44 130 20 160 20C192 20 206 60 200 106"/><path class="c" d="M103 40V84H202L230 40Z"/><circle class="r" cx="103" cy="40" r="3.5"/><circle class="r" cx="103" cy="84" r="3.5"/><circle class="r" cx="202" cy="84" r="3.5"/><circle class="r" cx="230" cy="40" r="3.5"/></svg>
       <div class="t"><h3>Refrigerante R134a</h3><p>Diagrama p-h, ciclos de refrigeración y bomba de calor: potencia frigorífica, trabajo del compresor y COP.</p></div>
       <span class="ir">Abrir →</span>
     </a>
-    <a class="card" href="aire/">
+    <a class="card" href="ciclos-otto-diesel-brayton/">
       <svg viewBox="0 0 300 120" aria-hidden="true"><path class="k" d="M40 106V12M40 106h230"/><path class="c" d="M75 28H118C140 52 188 70 240 76V98C170 92 105 70 75 28Z"/><circle class="r" cx="75" cy="28" r="3.5"/><circle class="r" cx="118" cy="28" r="3.5"/><circle class="r" cx="240" cy="76" r="3.5"/><circle class="r" cx="240" cy="98" r="3.5"/></svg>
       <div class="t"><h3>Ciclos de aire</h3><p>Otto, Diesel, mixto y Brayton con regenerador. Estados, calor, trabajo, rendimiento y diagramas p-v y T-s.</p></div>
       <span class="ir">Abrir →</span>
@@ -86,12 +100,41 @@ svg .c{stroke:var(--red);fill:none;stroke-width:2.5;stroke-linejoin:round}
     </div>
   </div>
 
+  <h2>Así se ve el resultado</h2>
+  <div class="vistas">
+    <figure>
+      <a class="img" href="calculadora-vigas/?ejemplo"><img src="comun/vistas/vigas.webp" width="1000" height="898" loading="lazy" alt="Resultados de una viga biapoyada: reacciones, momento máximo, flecha y diagramas de cortante y momento flector"></a>
+      <figcaption><b>Diagramas de cortante y flector</b>Viga biapoyada de 6 m con carga puntual y repartida. <a href="calculadora-vigas/?ejemplo">Abrir este ejemplo →</a></figcaption>
+    </figure>
+    <figure>
+      <a class="img" href="calculadora-vigas/?ejemplo#det"><img src="comun/vistas/pasos.webp" width="1000" height="892" loading="lazy" alt="Resolución paso a paso de la viga: resultante de la carga repartida, ecuaciones de equilibrio y leyes de cortante y flector por tramos"></a>
+      <figcaption><b>Resolución paso a paso</b>Las mismas ecuaciones que escribirías en el examen, copiables en LaTeX o en PDF. <a href="calculadora-vigas/?ejemplo#det">Abrir este ejemplo →</a></figcaption>
+    </figure>
+    <figure>
+      <a class="img" href="tablas-vapor-agua/?ejemplo"><img src="comun/vistas/ts.webp" width="1000" height="712" loading="lazy" alt="Diagrama T-s del agua con la campana de saturación, isóbaras y un ciclo Rankine entre 10 kPa y 10 MPa"></a>
+      <figcaption><b>Diagrama T-s del ciclo Rankine</b>Estados del agua sobre la campana, con isóbaras y títulos. <a href="tablas-vapor-agua/?ejemplo">Abrir este ejemplo →</a></figcaption>
+    </figure>
+  </div>
+
   <h2>Cómo funcionan</h2>
   <ol class="how">
-    <li><b>Introduce los datos</b> del problema: geometría, apoyos, cargas, sección y material.</li>
+    <li><b>Introduce los datos</b> del problema, o pulsa «Probar con un ejemplo» para ver uno típico resuelto en un clic.</li>
     <li><b>Mira los resultados</b> al momento: reacciones, diagramas y comprobaciones.</li>
     <li><b>Sigue la resolución</b> paso a paso y cópiala en LaTeX o descárgala en PDF.</li>
   </ol>
+
+  <h2 id="sobre">Sobre el proyecto</h2>
+  <section class="sobre" aria-labelledby="sobre">
+    <div>
+      <p>Soy <b>Alejandro Martín</b>, estudiante de ingeniería mecánica. Hago estas calculadoras para resolver los mismos problemas que salen en los exámenes de resistencia de materiales, estructuras y termodinámica, y para que se vea de dónde sale cada número, no solo el resultado final.</p>
+      <p>Cada herramienta sigue los convenios y las tablas que se usan en clase. Si encuentras un error o quieres que añada una calculadora, escríbeme a <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>.</p>
+    </div>
+    <ul>
+      <li><b>Pensada para estudiar</b>Resolución completa, teoría y un ejemplo resuelto en cada calculadora.</li>
+      <li><b>Gratis y sin registro</b>Abres la página y calculas.</li>
+      <li><b>Tus datos no salen de tu navegador</b>Todo se calcula en tu ordenador; no hay servidor que guarde nada.</li>
+    </ul>
+  </section>
 </main>
 <div class="sitepie"><div class="wrap">Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <a href="legal/">Aviso legal y privacidad</a></div></div>
 </body>

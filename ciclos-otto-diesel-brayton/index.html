@@ -124,8 +124,21 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
   <button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><span class="probar-nota">Rellena un problema típico y muestra el resultado, el paso a paso y la exportación.</span>
 </div></header>
 
+<div class="wrap"><details class="guia uso" id="uso">
+  <summary>Cómo usar la calculadora de ciclos de aire, paso a paso</summary>
+  <ol>
+    <li><b>Elige el ciclo</b>Otto, Diesel, mixto o Brayton. Los datos que se piden cambian con cada uno.</li>
+    <li><b>Elige el modelo del aire</b>«Variables» usa la tabla del aire; «Constantes» es el aire frío, con k = 1,4 si no lo cambias. Mira cuál pide tu enunciado, porque el rendimiento sale distinto.</li>
+    <li><b>Escribe el estado inicial</b>Presión y temperatura antes de la compresión, en las unidades que elijas. Vale coma o punto decimal.</li>
+    <li><b>Escribe los datos del ciclo</b>En Otto, Diesel y mixto, la relación de compresión r y el aporte de calor, que puedes dar de varias formas. En Brayton, la relación de presiones, la temperatura de entrada a la turbina y los rendimientos (100 % si son ideales; ε = 0 sin regenerador).</li>
+    <li><b>Añade el tamaño, si lo necesitas</b>Con la cilindrada y las rpm, o con el caudal en el Brayton, se calcula la potencia.</li>
+    <li><b>Lee los resultados</b>Arriba, el rendimiento, el trabajo neto y los calores; después, los diagramas p-v y T-s y las tablas de estados y procesos. Toca una fila de «Estados» para resaltarla en los diagramas.</li>
+    <li><b>Sigue la resolución</b>Está completa al final, con las interpolaciones en la tabla del aire. «Copiar LaTeX» se lleva las ecuaciones.</li>
+  </ol>
+  <p class="uso-nota">Tus datos se guardan en este navegador: al volver encontrarás el último ciclo que calculaste. Si prefieres verlo ya relleno, pulsa «Probar con un ejemplo».</p>
+</details></div>
 <div class="wrap"><details class="guia" id="guia">
-  <summary>Guía: qué significa cada opción y cada resultado</summary>
+  <summary>Glosario: qué significa cada opción y cada resultado</summary>
   <div class="cols">
   <div>
     <h3>Los ciclos</h3>

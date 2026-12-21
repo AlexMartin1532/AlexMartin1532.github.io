@@ -16,7 +16,7 @@
 <script src="../comun/tema.js"></script>
 <link href="../comun/fuentes/archivo.css" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#8a8a8a,#8f8f8f);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--soft:light-dark(#f5f5f5,#181818);--blue:light-dark(#1d4ed8,#7aa2ff)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6f6f6f,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--soft:light-dark(#f5f5f5,#181818);--blue:light-dark(#1d4ed8,#7aa2ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -171,7 +171,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
       <dt>Utilización</dt><dd>El mayor de |σ|/f<sub>y</sub> y |N|/N<sub>cr</sub>. Por encima del 100 % la barra no cumple. <span>No incluye coeficientes de seguridad ni la reducción por pandeo de la normativa: sirve para estudiar, no para dimensionar en un proyecto real.</span></dd>
       <dt>Desplaz. máx. y deformada</dt><dd>Mayor movimiento de un nudo, en mm. La deformada se dibuja muy exagerada (el factor aparece abajo a la derecha).</dd>
       <dt>Método de las secciones (Ritter)</dt><dd>Corta la celosía por tres barras, una de ellas la que eliges, y aísla una de las dos partes. Tomando momentos respecto al <b>punto de Ritter</b> (donde se cruzan las otras dos barras) se despeja el esfuerzo con una sola ecuación. Si las otras dos son paralelas, se suman fuerzas en la dirección perpendicular a ellas. Es el método rápido para obtener una barra concreta sin recorrer todos los nudos.</dd>
-      <dt>Resolución paso a paso</dt><dd>Clasificación, cargas repartidas pasadas a los nudos, reacciones, método de los nudos (ΣF<sub>x</sub> = 0 y ΣF<sub>y</sub> = 0 en cada nudo) y comprobación de la barra más cargada, en ecuaciones. Con «Copiar LaTeX» te llevas el código, incluido el corte de Ritter.</dd>
+      <dt>Resolución paso a paso</dt><dd>Clasificación, cargas repartidas pasadas a los nudos, reacciones, método de los nudos (primero las barras nulas y después nudo a nudo, con dos incógnitas como máximo en cada uno) y comprobación de la barra más cargada, en ecuaciones. Con «Copiar LaTeX» te llevas el código, incluido el corte de Ritter.</dd>
     </dl>
   </div>
   </div>
@@ -183,13 +183,13 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
     <h2>Plantilla</h2>
     <div class="row">
       <div><label for="tp">Tipo</label><select id="tp"><option value="pratt">Pratt</option><option value="howe">Howe</option><option value="warren">Warren</option><option value="dosaguas">A dos aguas</option></select></div>
-      <div><label for="tn">Paneles</label><input id="tn" type="number" inputmode="numeric" min="2" step="1"></div>
+      <div><label for="tn">Paneles</label><input id="tn" type="text" inputmode="numeric" autocomplete="off"></div>
     </div>
     <div class="row">
-      <div><label for="tL">Luz L (m)</label><input id="tL" type="number" inputmode="decimal" step="any"></div>
-      <div><label for="th">Canto h (m)</label><input id="th" type="number" inputmode="decimal" step="any"></div>
-      <div><label for="tP">P por nudo (kN)</label><input id="tP" type="number" inputmode="decimal" step="any"></div>
-      <div><label for="tq">q cordón sup. (kN/m)</label><input id="tq" type="number" inputmode="decimal" step="any"></div>
+      <div><label for="tL">Luz L (m)</label><input id="tL" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="th">Canto h (m)</label><input id="th" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="tP">P por nudo (kN)</label><input id="tP" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="tq">q cordón sup. (kN/m)</label><input id="tq" type="text" inputmode="decimal" autocomplete="off"></div>
     </div>
     <div class="btns"><button class="btn main" type="button" id="gen">Generar celosía</button></div>
     <p class="hint">Generar sustituye los nudos y barras de abajo. Después puedes editarlos a mano.</p>
@@ -210,9 +210,9 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
     <h2>Cables</h2>
     <p class="hint">Los cables solo trabajan a tracción: si alguno fuera a quedar comprimido, se destensa y no cuenta. Se dibujan con la herramienta «Cables» o cambiando el tipo en la tabla de barras.</p>
     <div class="row">
-      <div><label for="cd">Diámetro (mm)</label><input id="cd" type="number" inputmode="decimal" step="any"></div>
-      <div><label for="cE">E (GPa)</label><input id="cE" type="number" inputmode="decimal" step="any"></div>
-      <div><label for="cfu">f<sub>u</sub> (MPa)</label><input id="cfu" type="number" inputmode="decimal" step="any"></div>
+      <div><label for="cd">Diámetro (mm)</label><input id="cd" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="cE">E (GPa)</label><input id="cE" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="cfu">f<sub>u</sub> (MPa)</label><input id="cfu" type="text" inputmode="decimal" autocomplete="off"></div>
     </div>
     <p class="hint" id="cab-props"></p>
 
@@ -239,8 +239,8 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
       </div>
       <div class="row" id="grid-opts">
         <div><label for="gg">Cuadrícula</label><select id="gg"><option value="1">1 m</option><option value="0.5">0,5 m</option></select></div>
-        <div><label for="gw">Ancho (m)</label><input id="gw" type="number" inputmode="decimal" min="1" step="any"></div>
-        <div><label for="gh">Alto (m)</label><input id="gh" type="number" inputmode="decimal" min="1" step="any"></div>
+        <div><label for="gw">Ancho (m)</label><input id="gw" type="text" inputmode="decimal" autocomplete="off"></div>
+        <div><label for="gh">Alto (m)</label><input id="gh" type="text" inputmode="decimal" autocomplete="off"></div>
         <div><label>&nbsp;</label><button class="btn" type="button" id="limpiar" style="width:100%">Empezar de cero</button></div>
       </div>
       <p class="hint" id="modo-hint"></p>
@@ -301,7 +301,10 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 {
 const $ = (id) => document.getElementById(id);
 const fmt = Cerchas.fmt;
-const num = (s) => (s === '' || s == null ? NaN : Number(String(s).replace(',', '.')));
+// Acepta coma o punto decimal, sea cual sea el idioma del navegador
+const num = (s) => { const v = String(s ?? '').trim().replace(',', '.').replace('−', '-'); return v === '' ? NaN : Number(v); };
+const num0 = (s) => (String(s ?? '').trim() === '' ? 0 : num(s)); // vacío = 0; un texto no válido da error
+const coma = (s) => String(s ?? '').replace('.', ',');
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const MAT = {
   s275: { n: 'Acero S275', E: 210, fy: 275 },
@@ -342,9 +345,9 @@ function generar() {
 }
 function pintarTablas() {
   const ap = [['libre', '—'], ['fijo', 'Fijo'], ['rodillo', 'Rod. x'], ['rodilloV', 'Rod. y']];
-  $('tn-nudos').innerHTML = '<tr><th>Nº</th><th>x (m)</th><th>y (m)</th><th>Apoyo</th><th>F<sub>x</sub> (kN)</th><th>P (kN)</th><th></th></tr>' + state.nodos.map((n, k) => `<tr id="fila-n${k}"${k === sel ? ' class="sel"' : ''}><td>${k + 1}</td>${['x', 'y'].map((c) => `<td><input id="n${k}-${c}" data-n="${k}" data-c="${c}" type="number" inputmode="decimal" step="any" value="${esc(n[c])}" aria-label="Nudo ${k + 1} ${c}"></td>`).join('')}<td><select id="n${k}-apoyo" data-n="${k}" data-c="apoyo" aria-label="Apoyo del nudo ${k + 1}">${ap.map(([v, l]) => `<option value="${v}"${n.apoyo === v ? ' selected' : ''}>${l}</option>`).join('')}</select></td>${['Fx', 'P'].map((c) => `<td><input id="n${k}-${c}" data-n="${k}" data-c="${c}" type="number" inputmode="decimal" step="any" value="${esc(n[c])}" aria-label="Nudo ${k + 1} ${c}"></td>`).join('')}<td><button class="del" type="button" data-deln="${k}" aria-label="Quitar nudo ${k + 1}">×</button></td></tr>`).join('');
+  $('tn-nudos').innerHTML = '<tr><th>Nº</th><th>x (m)</th><th>y (m)</th><th>Apoyo</th><th>F<sub>x</sub> (kN)</th><th>P (kN)</th><th></th></tr>' + state.nodos.map((n, k) => `<tr id="fila-n${k}"${k === sel ? ' class="sel"' : ''}><td>${k + 1}</td>${['x', 'y'].map((c) => `<td><input id="n${k}-${c}" data-n="${k}" data-c="${c}" type="text" inputmode="decimal" autocomplete="off" value="${esc(coma(n[c]))}" aria-label="Nudo ${k + 1} ${c}"></td>`).join('')}<td><select id="n${k}-apoyo" data-n="${k}" data-c="apoyo" aria-label="Apoyo del nudo ${k + 1}">${ap.map(([v, l]) => `<option value="${v}"${n.apoyo === v ? ' selected' : ''}>${l}</option>`).join('')}</select></td>${['Fx', 'P'].map((c) => `<td><input id="n${k}-${c}" data-n="${k}" data-c="${c}" type="text" inputmode="decimal" autocomplete="off" value="${esc(coma(n[c]))}" aria-label="Nudo ${k + 1} ${c}"></td>`).join('')}<td><button class="del" type="button" data-deln="${k}" aria-label="Quitar nudo ${k + 1}">×</button></td></tr>`).join('');
   const opP = (b) => state.perfiles.map((_, p) => `<option value="${p + 1}"${perfilDe(b) === p + 1 ? ' selected' : ''}>P${p + 1}</option>`).join('');
-  $('tb-barras').innerHTML = '<tr><th>Nº</th><th>Nudo i</th><th>Nudo j</th><th>Tipo</th><th>Perfil</th><th>q (kN/m)</th><th></th></tr>' + state.barras.map((b, k) => `<tr><td>${k + 1}</td>${['i', 'j'].map((c) => `<td><input id="b${k}-${c}" data-b="${k}" data-c="${c}" type="number" inputmode="numeric" step="1" value="${esc(b[c])}" aria-label="Barra ${k + 1} nudo ${c}"></td>`).join('')}<td><select id="b${k}-tipo" data-b="${k}" data-c="tipo" aria-label="Tipo del elemento ${k + 1}"><option value="barra">Barra</option><option value="cable"${b.cable ? ' selected' : ''}>Cable</option></select></td>${b.cable ? '<td class="na">—</td><td class="na">—</td>' : `<td><select id="b${k}-p" data-b="${k}" data-c="p" aria-label="Perfil de la barra ${k + 1}">${opP(b)}</select></td><td><input id="b${k}-q" data-b="${k}" data-c="q" type="number" inputmode="decimal" step="any" value="${esc(b.q ?? '0')}" aria-label="Carga repartida de la barra ${k + 1}"></td>`}<td><button class="del" type="button" data-delb="${k}" aria-label="Quitar barra ${k + 1}">×</button></td></tr>`).join('');
+  $('tb-barras').innerHTML = '<tr><th>Nº</th><th>Nudo i</th><th>Nudo j</th><th>Tipo</th><th>Perfil</th><th>q (kN/m)</th><th></th></tr>' + state.barras.map((b, k) => `<tr><td>${k + 1}</td>${['i', 'j'].map((c) => `<td><input id="b${k}-${c}" data-b="${k}" data-c="${c}" type="text" inputmode="numeric" autocomplete="off" value="${esc(b[c])}" aria-label="Barra ${k + 1} nudo ${c}"></td>`).join('')}<td><select id="b${k}-tipo" data-b="${k}" data-c="tipo" aria-label="Tipo del elemento ${k + 1}"><option value="barra">Barra</option><option value="cable"${b.cable ? ' selected' : ''}>Cable</option></select></td>${b.cable ? '<td class="na">—</td><td class="na">—</td>' : `<td><select id="b${k}-p" data-b="${k}" data-c="p" aria-label="Perfil de la barra ${k + 1}">${opP(b)}</select></td><td><input id="b${k}-q" data-b="${k}" data-c="q" type="text" inputmode="decimal" autocomplete="off" value="${esc(b.q ?? '0')}" aria-label="Carga repartida de la barra ${k + 1}"></td>`}<td><button class="del" type="button" data-delb="${k}" aria-label="Quitar barra ${k + 1}">×</button></td></tr>`).join('');
 }
 function pintarPerfiles() {
   $('perfiles').innerHTML = state.perfiles.map((pf, p) => {
@@ -353,14 +356,14 @@ function pintarPerfiles() {
     const usos = state.barras.filter((b) => !b.cable && perfilDe(b) === p + 1).length;
     return `<div class="perfil"><div class="perfil-cab"><b>Perfil P${p + 1}</b><span class="hint" style="margin:0">${usos} barra${usos === 1 ? '' : 's'}</span>${nPerf() > 1 ? `<button class="del" type="button" data-delp="${p}" aria-label="Quitar perfil P${p + 1}">×</button>` : ''}</div>
     <div class="row"><div><label for="p${p}-sec">Sección</label><select id="p${p}-sec" data-p="${p}" data-c="sec">${SECS.map(([v, l]) => `<option value="${v}"${pf.sec === v ? ' selected' : ''}>${l}</option>`).join('')}</select></div></div>
-    <div class="row">${CAMPOS[pf.sec].map(([k, l]) => `<div><label for="p${p}-${k}">${l}</label><input id="p${p}-${k}" data-p="${p}" data-dim="${k}" type="number" inputmode="decimal" step="any" value="${esc(pf.dims[k] ?? '')}"></div>`).join('')}</div>
+    <div class="row">${CAMPOS[pf.sec].map(([k, l]) => `<div><label for="p${p}-${k}">${l}</label><input id="p${p}-${k}" data-p="${p}" data-dim="${k}" type="text" inputmode="decimal" autocomplete="off" value="${esc(coma(pf.dims[k]))}"></div>`).join('')}</div>
     <p class="hint" id="p${p}-props"></p></div>`;
   }).join('');
 }
 function pintarDatos() {
-  for (const k of ['tipo', 'L', 'h', 'n', 'P', 'q']) $('t' + (k === 'tipo' ? 'p' : k)).value = state.tpl[k] ?? '0';
+  for (const k of ['tipo', 'L', 'h', 'n', 'P', 'q']) $('t' + (k === 'tipo' ? 'p' : k)).value = k === 'tipo' ? state.tpl[k] : coma(state.tpl[k] ?? '0');
   $('mat').value = state.mat; $('def').checked = !!state.def; $('qm').value = state.qModo || 'real'; $('rver').checked = state.rver !== false;
-  state.cab ||= { d: '12', E: '160', fu: '1570' }; $('cd').value = state.cab.d; $('cE').value = state.cab.E; $('cfu').value = state.cab.fu;
+  state.cab ||= { d: '12', E: '160', fu: '1570' }; $('cd').value = coma(state.cab.d); $('cE').value = coma(state.cab.E); $('cfu').value = coma(state.cab.fu);
   pintarTablas(); pintarPerfiles();
 }
 $('mat').innerHTML = Object.entries(MAT).map(([k, m]) => `<option value="${k}">${m.n} (E = ${m.E} GPa, f<sub>y</sub> = ${m.fy} MPa)</option>`.replace(/<\/?sub>/g, '')).join('');
@@ -371,8 +374,8 @@ function calcular() {
   const c = {
     E: m.E, fy: m.fy, qModo: state.qModo === 'proy' ? 'proy' : 'real',
     perfiles: sps.map((sp) => (sp.ok ? { A: sp.A, I: sp.I } : { A: NaN, I: NaN })),
-    nodos: state.nodos.map((n) => ({ x: num(n.x), y: num(n.y), apoyo: n.apoyo, Fx: num(n.Fx) || 0, P: num(n.P) || 0 })),
-    barras: state.barras.map((b) => ({ i: num(b.i) - 1, j: num(b.j) - 1, cable: !!b.cable, p: perfilDe(b) - 1, q: b.cable ? 0 : num(b.q) || 0 })),
+    nodos: state.nodos.map((n) => ({ x: num(n.x), y: num(n.y), apoyo: n.apoyo, Fx: num0(n.Fx), P: num0(n.P) })),
+    barras: state.barras.map((b) => ({ i: num(b.i) - 1, j: num(b.j) - 1, cable: !!b.cable, p: perfilDe(b) - 1, q: b.cable ? 0 : num0(b.q) })),
   };
   const usados = new Set(c.barras.filter((b) => !b.cable).map((b) => b.p));
   const errSec = sps.map((sp, p) => (!sp.ok && usados.has(p) ? (nPerf() > 1 ? `Perfil P${p + 1}: ` : '') + sp.e.replace('Sección: ', '') : null)).filter(Boolean);
@@ -622,7 +625,7 @@ function previsual() {
 function pintarModo() {
   document.querySelectorAll('[data-modo]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.modo === modo));
   $('modo-hint').textContent = HINTS[modo];
-  $('gg').value = String(grid().g); $('gw').value = state.grid?.w ?? '12'; $('gh').value = state.grid?.h ?? '4';
+  $('gg').value = String(grid().g); $('gw').value = coma(state.grid?.w ?? '12'); $('gh').value = coma(state.grid?.h ?? '4');
   $('sv').style.cursor = modo === 'ver' ? 'default' : 'crosshair';
 }
 function pintarPanel() {
@@ -631,8 +634,8 @@ function pintarPanel() {
   if (p.hidden) return;
   const ap = [['libre', 'Libre'], ['fijo', 'Fijo'], ['rodillo', 'Rodillo x'], ['rodilloV', 'Rodillo y']];
   p.innerHTML = `<div style="grid-column:1/-1"><b>Nudo ${sel + 1} · (${fmt(num(n.x), 2)}; ${fmt(num(n.y), 2)}) m</b></div>
-    <div><label for="pn-P">P hacia abajo (kN)</label><input id="pn-P" data-pn="P" type="number" inputmode="decimal" step="any" value="${esc(n.P)}"></div>
-    <div><label for="pn-Fx">F<sub>x</sub> (kN)</label><input id="pn-Fx" data-pn="Fx" type="number" inputmode="decimal" step="any" value="${esc(n.Fx)}"></div>
+    <div><label for="pn-P">P hacia abajo (kN)</label><input id="pn-P" data-pn="P" type="text" inputmode="decimal" autocomplete="off" value="${esc(coma(n.P))}"></div>
+    <div><label for="pn-Fx">F<sub>x</sub> (kN)</label><input id="pn-Fx" data-pn="Fx" type="text" inputmode="decimal" autocomplete="off" value="${esc(coma(n.Fx))}"></div>
     <div><label for="pn-ap">Apoyo</label><select id="pn-ap" data-pn="apoyo">${ap.map(([v, l]) => `<option value="${v}"${n.apoyo === v ? ' selected' : ''}>${l}</option>`).join('')}</select></div>`;
 }
 function cambio() { pintarTablas(); pintarPanel(); guardar(); calcular(); }

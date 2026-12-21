@@ -4,14 +4,33 @@
 (function (root) {
   const EPS = 1e-9;
 
+  // d decimales; si al redondear se perdería precisión (valores pequeños), 3 cifras significativas
   function fmt(v, d = 2) {
+    if (Math.abs(v) < 1e-9) v = 0;
     let s = v.toFixed(d);
+    if (v && Math.abs(+s - v) > 0.005 * Math.abs(v)) s = v.toFixed(Math.min(12, Math.max(d, 2 - Math.floor(Math.log10(Math.abs(v))))));
     if (/^-0(\.0*)?$/.test(s)) s = s.slice(1);
     return s.replace('.', ',');
   }
   // Números y signos en LaTeX (coma decimal como {,})
   const t = (v, d = 2) => fmt(v, d).replace(',', '{,}');
   const sg = (v, d) => (v < 0 ? '- ' + t(-v, d) : '+ ' + t(v, d));
+  // Cifras significativas, sin ceros finales (coeficientes de las integrales)
+  function tsig(v, n = 5) {
+    if (Math.abs(v) < 1e-9) return '0';
+    const dec = Math.min(10, Math.max(0, n - 1 - Math.floor(Math.log10(Math.abs(v)))));
+    let s = v.toFixed(dec);
+    if (s.includes('.')) s = s.replace(/\.?0+$/, '');
+    return s.replace('.', '{,}');
+  }
+  // Suma de términos [coeficiente, símbolo] en LaTeX
+  function suma(terminos) {
+    const tz = terminos.filter(([c]) => Math.abs(c) >= 1e-9);
+    return tz.map(([c, x], i) => {
+      const a = tsig(Math.abs(c)), k = x && a === '1' ? x : a + (x ? '\\,' + x : '');
+      return (c < 0 ? (i ? '- ' : '-') : i ? '+ ' : '') + k;
+    }).join(' ') || '0';
+  }
   const kN = '\\,\\text{kN}', kNm = '\\,\\text{kN}\\cdot\\text{m}', m_ = '\\,\\text{m}';
 
   function validar(v) {
@@ -162,13 +181,13 @@
         Ms.forEach((c) => { if (c.x < x) m -= c.M; });
         return m;
       };
-      // ∫0^X f(s) ds por Simpson en cada subtramo (exacto para polinomios de hasta grado 3)
+      // ∫0^X f(s) ds por Gauss de 2 puntos en cada subtramo (exacto hasta grado 3 y sin evaluar en los saltos)
       const integra = (f, X) => {
         let r = 0;
         const pts = [...cortes.filter((x) => x > 0 && x < X), X];
         let a = 0;
         for (const b of pts) {
-          if (b - a > 1e-12) { const d = (b - a) * 1e-9; r += ((b - a) / 6) * (f(a + d) + 4 * f((a + b) / 2) + f(b - d)); }
+          if (b - a > 1e-12) { const c = (a + b) / 2, d = (b - a) / 2 / Math.sqrt(3); r += ((b - a) / 2) * (f(c - d) + f(c + d)); }
           a = b;
         }
         return r;
@@ -290,7 +309,7 @@
       pasos.push(`$$\\begin{aligned}${sumH ? `N(x) &= ${t(Nt)}${kN}\\;\\text{(${Nt > 0 ? 'tracción' : Nt < 0 ? 'compresión' : 'nulo'})}\\\\ ` : ''}V(x) &= ${poli(A, B)}${kN} &\\quad V(${t(x1)}^+) &= ${t(A + B * x1)}, & V(${t(x2)}^-) &= ${t(A + B * x2)}\\\\ M(x) &= ${poli(C, D, Ec)}${kNm} &\\quad M(${t(x1)}^+) &= ${t(C + D * x1 + Ec * x1 * x1)}, & M(${t(x2)}^-) &= ${t(C + D * x2 + Ec * x2 * x2)}\\end{aligned}$$`);
       if (w && Math.abs(B) > 0) {
         const x0 = A / w;
-        if (x0 > x1 + 1e-9 && x0 < x2 - 1e-9) pasos.push(`$$V(x_0) = 0 \\;\\Rightarrow\\; x_0 = \\frac{${t(A)}}{${t(w)}} = ${t(x0)}${m_} \\;\\Rightarrow\\; M(x_0) = ${t(C + D * x0 + Ec * x0 * x0)}${kNm} \\;\\text{(máximo relativo)}$$`);
+        if (x0 > x1 + 1e-9 && x0 < x2 - 1e-9) pasos.push(`$$V(x_0) = 0 \\;\\Rightarrow\\; x_0 = \\frac{${t(A)}}{${t(w)}} = ${t(x0)}${m_} \\;\\Rightarrow\\; M(x_0) = ${t(C + D * x0 + Ec * x0 * x0)}${kNm} \\;\\text{(${w > 0 ? 'máximo' : 'mínimo'} relativo)}$$`);
       }
     }
 
@@ -342,42 +361,128 @@
         const tr = tramos[i], [P1, P2] = prim(tr), d = x - tr.x1;
         return [ini[i].th + P1(x) - P1(tr.x1), ini[i].y + ini[i].th * d + P2(x) - P2(tr.x1) - P1(tr.x1) * d];
       };
-      const n = 4000, h = L / n;
-      const th = [], yy = [];
-      for (let i = 0; i <= n; i++) [th[i], yy[i]] = exacta(i * h);
-      const interp = (arr, x) => { const t = Math.min(n, Math.max(0, x / h)), i = Math.min(n - 1, Math.floor(t)); return arr[i] + (arr[i + 1] - arr[i]) * (t - i); };
+      // Constantes de integración globales: giro C1 y desplazamiento C0 que cumplen las condiciones de apoyo
       let C0, C1;
+      const [tA, yA] = exacta(xA);
       if (tipo === 'biapoyada') {
-        const ya = interp(yy, xA), yb = interp(yy, xB);
-        C1 = -(yb - ya) / (xB - xA); C0 = -ya - C1 * xA;
-      } else { C1 = -interp(th, xA); C0 = -interp(yy, xA) - C1 * xA; }
-      for (let i = 0; i <= n; i++) yy[i] += C0 + C1 * i * h;
-      let k = 0;
-      for (let i = 0; i <= n; i++) if (Math.abs(yy[i]) > Math.abs(yy[k])) k = i;
-      flecha = { valor_mm: yy[k] * 1000, x: k * h };
-      if (Math.abs(flecha.valor_mm) < 1e-12) flecha.valor_mm = 0;
-      y = (x) => interp(yy, x) * 1000;
+        C1 = -(exacta(xB)[1] - yA) / (xB - xA); C0 = -yA - C1 * xA;
+      } else { C1 = -tA; C0 = -yA - C1 * xA; }
+      const giro = (x) => exacta(x)[0] + C1;
+      const flex = (x) => exacta(x)[1] + C0 + C1 * x;
+      // Constantes de cada tramo en EI·y' y EI·y, con x medida desde el extremo izquierdo
+      const cte = tramos.map((tr, k) => {
+        const [P1, P2] = prim(tr);
+        return { a: EI * (ini[k].th + C1 - P1(tr.x1)), b: EI * (ini[k].y - ini[k].th * tr.x1 - P2(tr.x1) + P1(tr.x1) * tr.x1 + C0) };
+      });
+      // La flecha máxima está en un extremo de la viga o donde y' = 0
+      const cand = [0, L];
+      tramos.forEach((tr) => {
+        const m = 60, dx = (tr.x2 - tr.x1) / m;
+        for (let q = 0; q < m; q++) {
+          let a = tr.x1 + q * dx, b = a + dx, fa = giro(a);
+          const fb = giro(b);
+          if (Math.abs(fa) < 1e-15) { cand.push(a); continue; }
+          if (fa * fb >= 0) continue;
+          for (let it = 0; it < 60; it++) { const c = (a + b) / 2, fc = giro(c); if (fa * fc <= 0) b = c; else { a = c; fa = fc; } }
+          cand.push((a + b) / 2);
+        }
+      });
+      const xf = cand.reduce((m, x) => (Math.abs(flex(x)) > Math.abs(flex(m)) * (1 + 1e-9) + 1e-15 ? x : m), cand[0]);
+      flecha = { valor_mm: flex(xf) * 1000, x: xf };
+      if (Math.abs(flecha.valor_mm) < 1e-9) flecha.valor_mm = 0;
+      y = (x) => flex(x) * 1000;
+
       pasos.push(`<h4>${nh++}. Flecha</h4>`);
       pasos.push(`$$EI = ${t(E, 0)}\\cdot 10^{6}\\,\\tfrac{\\text{kN}}{\\text{m}^2}\\cdot ${t(I, 1)}\\cdot 10^{-8}\\,\\text{m}^4 = ${t(EI, 1)}\\,\\text{kN}\\cdot\\text{m}^2$$`);
-      pasos.push(`Se integra dos veces la ecuación de la elástica, tramo a tramo, con ${tipo === 'biapoyada' ? `$y(${t(xA)}) = 0$ e $y(${t(xB)}) = 0$ (apoyos)` : hiper ? 'las condiciones de contorno del paso 2 (desplazamiento nulo en los apoyos y giro nulo en los empotramientos)' : `$y(${t(xA)}) = 0$ e $y'(${t(xA)}) = 0$ (empotramiento)`}:`);
-      pasos.push(`$$EI\\,\\frac{d^2y}{dx^2} = M(x) \\;\\Rightarrow\\; |y|_{\\text{máx}} = \\mathbf{${t(Math.abs(flecha.valor_mm), 3)}}\\,\\text{mm} \\;\\text{${flecha.valor_mm < 0 ? 'hacia abajo' : flecha.valor_mm > 0 ? 'hacia arriba' : ''} en } x = ${t(flecha.x)}${m_} \\;\\left(L/${flecha.valor_mm ? Math.round((L * 1000) / Math.abs(flecha.valor_mm)) : '\\infty'}\\right)$$`);
+      if (!flecha.valor_mm) pasos.push('El momento flector es nulo en toda la viga, así que no hay flecha.');
+      else pasosFlecha(cte, xf, EI);
+      pasos.push(`$$|y|_{\\text{máx}} = \\mathbf{${t(Math.abs(flecha.valor_mm), 3)}}\\,\\text{mm} \\;\\text{${flecha.valor_mm < 0 ? 'hacia abajo' : flecha.valor_mm > 0 ? 'hacia arriba' : ''} en } x = ${t(flecha.x)}${m_} \\;\\left(L/${flecha.valor_mm ? Math.round((L * 1000) / Math.abs(flecha.valor_mm)) : '\\infty'}\\right)$$`);
     }
 
+    // Doble integración escrita tramo a tramo: primitivas, condiciones y constantes
+    function pasosFlecha(cte, xf, EI) {
+      const nt = tramos.length, Ci = (k) => `C_{${2 * k + 1}}`, Di = (k) => `C_{${2 * k + 2}}`;
+      const p1 = (tr) => { const [C, D, F] = tr.M; return [[F / 3, 'x^3'], [D / 2, 'x^2'], [C, 'x']]; };
+      const p2 = (tr) => { const [C, D, F] = tr.M; return [[F / 12, 'x^4'], [D / 6, 'x^3'], [C / 2, 'x^2']]; };
+      const v1 = (k, x) => { const [C, D, F] = tramos[k].M; return C * x + (D * x * x) / 2 + (F * x ** 3) / 3; };
+      const v2 = (k, x) => { const [C, D, F] = tramos[k].M; return (C * x * x) / 2 + (D * x ** 3) / 6 + (F * x ** 4) / 12; };
+      const mas = (txt, c) => (txt === '0' ? c : `${txt} + ${c}`);
+      // expresión numérica de EI·y' y EI·y en x para el tramo k, con sus constantes como incógnitas
+      const e1 = (k, x) => suma([[v1(k, x), ''], [1, Ci(k)]]);
+      const e2 = (k, x) => suma([[v2(k, x), ''], [x, Ci(k)], [1, Di(k)]]);
+      const donde = (x) => Math.max(0, tramos.findIndex((tr) => x <= tr.x2 + 1e-9));
+      const X = (x) => tsig(x, 6);
+
+      pasos.push(`Se integra dos veces la ecuación de la elástica${nt > 1 ? ', tramo a tramo,' : ''} con la ley $M(x)$ del paso 3. Cada integración añade una constante${nt > 1 ? ': dos por tramo' : ''}.`);
+      pasos.push("$$EI\\,y'' = M(x) \\qquad EI\\,y' = \\int M\\,dx + C_1 \\qquad EI\\,y = \\iint M\\,dx\\,dx + C_1\\,x + C_2$$");
+      tramos.forEach((tr, k) => {
+        if (nt > 1) pasos.push(`<b>Tramo ${k + 1}:</b> $${t(tr.x1)} < x < ${t(tr.x2)}${m_}$`);
+        pasos.push(`$$\\begin{aligned}EI\\,y' &= ${mas(suma(p1(tr)), Ci(k))}\\\\ EI\\,y &= ${mas(suma(p2(tr)), `${Ci(k)}\\,x + ${Di(k)}`)}\\end{aligned}$$`);
+      });
+
+      const kA = donde(xA), cond = [`y(${X(xA)}) = 0:&\\quad ${e2(kA, xA)} = 0`];
+      if (tipo === 'biapoyada') { const kB = donde(xB); cond.push(`y(${X(xB)}) = 0:&\\quad ${e2(kB, xB)} = 0`); }
+      else cond.unshift(`y'(${X(xA)}) = 0:&\\quad ${e1(kA, xA)} = 0`);
+      pasos.push(tipo === 'biapoyada' ? 'Condiciones de contorno: la flecha es nula en los dos apoyos.' : 'Condiciones de contorno: en el empotramiento A son nulos el giro y la flecha.');
+      pasos.push(`$$\\begin{aligned}${cond.join('\\\\ ')}\\end{aligned}$$`);
+      if (hiper) pasos.push('Las condiciones de los demás apoyos ya se usaron en el paso 2 para hallar las reacciones, así que se cumplen solas.');
+      if (nt > 1) {
+        pasos.push('Condiciones de continuidad: en la unión de dos tramos, el giro y la flecha valen lo mismo por los dos lados.');
+        pasos.push(`$$\\begin{aligned}${tramos.slice(0, -1).map((tr, k) => `x = ${X(tr.x2)}:&\\quad ${e1(k, tr.x2)} = ${e1(k + 1, tr.x2)}\\\\ &\\quad ${e2(k, tr.x2)} = ${e2(k + 1, tr.x2)}`).join('\\\\ ')}\\end{aligned}$$`);
+      }
+      pasos.push(`Son ${2 * nt} ecuaciones con ${2 * nt} constantes (en $\\text{kN}\\cdot\\text{m}^2$ las impares y en $\\text{kN}\\cdot\\text{m}^3$ las pares):`);
+      pasos.push(`$$\\begin{aligned}${cte.map((c, k) => `${Ci(k)} &= ${tsig(c.a)} & ${Di(k)} &= ${tsig(c.b)}`).join('\\\\ ')}\\end{aligned}$$`);
+
+      const k = donde(xf), tr = tramos[k], c = cte[k], val = (flecha.valor_mm / 1000) * EI;
+      const extremo = (xf <= 1e-9 || xf >= L - 1e-9);
+      if (extremo) pasos.push(`La flecha máxima está en un extremo de la viga o en un punto con $y' = 0$. Aquí la mayor es la del extremo $x = ${t(xf)}${m_}$:`);
+      else {
+        pasos.push(`La flecha máxima está en un extremo de la viga o en un punto con $y' = 0$. Aquí la mayor es la del punto del tramo ${k + 1} con giro nulo:`);
+        pasos.push(`$$EI\\,y' = ${suma([...p1(tr), [c.a, '']])} = 0 \\;\\Rightarrow\\; x = ${t(xf, 3)}${m_}$$`);
+      }
+      pasos.push(`$$EI\\,y(${t(xf, 3)}) = ${suma([...p2(tr), [c.a, 'x'], [c.b, '']])} = ${tsig(val)}\\,\\text{kN}\\cdot\\text{m}^3$$`);
+      pasos.push(`$$y = \\frac{${tsig(val)}}{${t(EI, 1)}} = ${tsig(val / EI, 4)}${m_}$$`);
+    }
+
+    // Tensión normal: axil y flexión en la fibra superior e inferior de cada sección
     let sigma = null;
+    const hayN = !!sumH, sinArea = hayN && !(viga.A > 0);
     if (typeof viga.W === 'number' && viga.W > 0) {
-      sigma = { valor: (Math.abs(Mmax.valor) * 1e3) / viga.W, x: Mmax.x };
-      pasos.push(`<h4>${nh++}. Tensión máxima de flexión</h4>`);
-      pasos.push(`$$\\sigma_{\\text{máx}} = \\frac{|M|_{\\text{máx}}}{W} = \\frac{${t(Math.abs(Mmax.valor))}\\cdot 10^{6}\\,\\text{N}\\cdot\\text{mm}}{${t(viga.W, 1)}\\cdot 10^{3}\\,\\text{mm}^3} = \\mathbf{${t(sigma.valor, 1)}}\\,\\text{MPa} \\;\\text{en } x = ${t(Mmax.x)}${m_}$$`);
+      const conN = hayN && viga.A > 0;
+      const ymax = Math.max(viga.ySup || 0, viga.yInf || 0);
+      // módulo resistente de cada fibra, en cm³ (sección simétrica si no se dan las distancias)
+      const Ws = ymax ? (viga.W * ymax) / viga.ySup : viga.W, Wi = ymax ? (viga.W * ymax) / viga.yInf : viga.W;
+      if (conN) {
+        muestras.forEach((x) => {
+          const n = N(Math.max(x, 1e-12)), m = Meval(x), sn = (n * 10) / viga.A;
+          [['superior', -1, Ws], ['inferior', 1, Wi]].forEach(([fibra, sgn, Wf]) => {
+            const v = sn + (sgn * m * 1e3) / Wf;
+            if (!sigma || Math.abs(v) > Math.abs(sigma.conSigno) + 1e-9) sigma = { valor: Math.abs(v), conSigno: v, x: +x.toFixed(6), fibra, sgn, Wf, N: n, M: m, sn, sm: (sgn * m * 1e3) / Wf, conAxil: true };
+          });
+        });
+        pasos.push(`<h4>${nh++}. Tensión normal máxima (axil y flexión)</h4>`);
+        pasos.push('Las cargas inclinadas producen axil, así que en cada sección se suman la tensión del axil, uniforme, y la de la flexión, de signo contrario en las dos fibras extremas (tracción positiva):');
+        pasos.push(`$$\\sigma = \\frac{N}{A} \\pm \\frac{M}{W}$$`);
+        pasos.push(`La mayor en valor absoluto está en $x = ${t(sigma.x)}${m_}$, en la fibra ${sigma.fibra}, con $N = ${t(sigma.N)}${kN}$ y $M = ${t(sigma.M)}${kNm}$${Math.abs(Ws - Wi) > 1e-6 * viga.W ? ` ($W$ de esa fibra)` : ''}:`);
+        pasos.push(`$$\\sigma = \\frac{${t(sigma.N)}\\cdot 10^{3}\\,\\text{N}}{${t(viga.A)}\\cdot 10^{2}\\,\\text{mm}^2} ${sigma.sgn < 0 ? '-' : '+'} \\frac{${sigma.M < 0 ? `(${t(sigma.M)})` : t(sigma.M)}\\cdot 10^{6}\\,\\text{N}\\cdot\\text{mm}}{${t(sigma.Wf, 1)}\\cdot 10^{3}\\,\\text{mm}^3} = ${t(sigma.sn, 1)} ${sg(sigma.sm, 1)} = ${t(sigma.conSigno, 1)}\\,\\text{MPa}$$`);
+        pasos.push(`$$\\sigma_{\\text{máx}} = \\mathbf{${t(sigma.valor, 1)}}\\,\\text{MPa} \\;\\text{(${sigma.conSigno < 0 ? 'compresión' : 'tracción'})}$$`);
+        if (Math.abs(sigma.sn) < 1e-9 && Math.abs(Ws - Wi) < 1e-6 * viga.W) pasos.push('En esa sección no hay axil, así que la otra fibra tiene la misma tensión con el signo contrario.');
+      } else {
+        sigma = { valor: (Math.abs(Mmax.valor) * 1e3) / viga.W, x: Mmax.x };
+        pasos.push(`<h4>${nh++}. Tensión máxima de flexión</h4>`);
+        pasos.push(`$$\\sigma_{\\text{máx}} = \\frac{|M|_{\\text{máx}}}{W} = \\frac{${t(Math.abs(Mmax.valor))}\\cdot 10^{6}\\,\\text{N}\\cdot\\text{mm}}{${t(viga.W, 1)}\\cdot 10^{3}\\,\\text{mm}^3} = \\mathbf{${t(sigma.valor, 1)}}\\,\\text{MPa} \\;\\text{en } x = ${t(Mmax.x)}${m_}$$`);
+        if (sinArea) pasos.push('<b>Falta la tensión del axil.</b> Hay cargas inclinadas, pero no se conoce el área de la sección: escríbela para sumar $N/A$ y poder comprobar la viga.');
+      }
     }
     let comprobacion = null;
-    if (sigma && typeof viga.fy === 'number' && viga.fy > 0) {
+    if (sigma && !sinArea && typeof viga.fy === 'number' && viga.fy > 0) {
       const fy = viga.fy, gM = viga.gM ?? 1, fyd = fy / gM, eta = sigma.valor / fyd, cumple = eta <= 1 + 1e-9;
       comprobacion = { fy, gM, fyd, eta, n: sigma.valor > 0 ? fy / sigma.valor : Infinity, cumple };
       pasos.push(`<h4>${nh++}. Comprobación frente al límite elástico</h4>`);
       pasos.push(`${viga.nombreMaterial ? viga.nombreMaterial + ': ' : ''}límite elástico $f_y = ${t(fy, 0)}\\,\\text{MPa}$, coeficiente parcial $\\gamma_M = ${t(gM)}$. Comprobación elástica de la fibra más alejada:`);
       pasos.push(`$$f_{yd} = \\frac{f_y}{\\gamma_M} = \\frac{${t(fy, 0)}}{${t(gM)}} = ${t(fyd, 1)}\\,\\text{MPa} \\qquad \\eta = \\frac{\\sigma_{\\text{máx}}}{f_{yd}} = \\frac{${t(sigma.valor, 1)}}{${t(fyd, 1)}} = \\mathbf{${t(eta * 100, 1)}\\,\\%}$$`);
       pasos.push(`$$\\sigma_{\\text{máx}} = ${t(sigma.valor, 1)}\\,\\text{MPa} ${cumple ? '\\le' : '>'} f_{yd} = ${t(fyd, 1)}\\,\\text{MPa} \\;\\Rightarrow\\; \\textbf{${cumple ? 'CUMPLE' : 'NO CUMPLE'}} \\qquad n = \\frac{f_y}{\\sigma_{\\text{máx}}} = ${sigma.valor > 0 ? t(fy / sigma.valor) : '\\infty'}$$`);
-      pasos.push('Las cargas se usan tal como se introducen. Para una comprobación en estado límite último según el CTE o los Eurocódigos, mayóralas antes (1,35 las permanentes y 1,50 las variables). Solo se comprueba la flexión: no incluye cortante, axil, pandeo ni vuelco lateral.');
+      pasos.push('Las cargas se usan tal como se introducen. Para una comprobación en estado límite último según el CTE o los Eurocódigos, mayóralas antes (1,35 las permanentes y 1,50 las variables). Solo se comprueba la tensión normal: no incluye cortante, pandeo ni vuelco lateral.');
     }
     return { ok: true, sigma, comprobacion, apoyos, hiper, tipo, L, xA, xB, lado, reacciones: { RA, RB, MA, MB, H: Hr, HB }, tramos, V, M, N, hayAxil: !!sumH, Mmax, Vmax, flecha, y, puntos: xs, pasos, fmt };
   }

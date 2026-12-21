@@ -56,14 +56,14 @@
     c.nodos.forEach((n, k) => {
       if (![n.x, n.y].every(num)) e.push(`Nudo ${k + 1}: coordenadas no válidas.`);
       if (!(n.apoyo in APOYOS)) e.push(`Nudo ${k + 1}: tipo de apoyo no válido.`);
-      if (![n.Fx || 0, n.P || 0].every(num)) e.push(`Nudo ${k + 1}: carga no válida.`);
+      if (![n.Fx ?? 0, n.P ?? 0].every(num)) e.push(`Nudo ${k + 1}: carga no válida.`);
     });
     const malos = new Set();
     c.barras.forEach((b, k) => {
       if (!Number.isInteger(b.i) || !Number.isInteger(b.j) || b.i < 0 || b.j < 0 || b.i >= nn || b.j >= nn) e.push(`Barra ${k + 1}: los nudos deben estar entre 1 y ${nn}.`);
       else if (b.i === b.j) e.push(`Barra ${k + 1}: une un nudo consigo mismo.`);
       else { const a = c.nodos[b.i], d = c.nodos[b.j]; if (Math.hypot(d.x - a.x, d.y - a.y) < 1e-9) e.push(`Barra ${k + 1}: longitud nula.`); }
-      if (!num(b.q || 0)) e.push(`Barra ${k + 1}: carga repartida no válida.`);
+      if (!num(b.q ?? 0)) e.push(`Barra ${k + 1}: carga repartida no válida.`);
       if (b.cable && b.q) e.push(`Barra ${k + 1}: un cable no puede llevar carga repartida (pásala a barra o pon q = 0).`);
       if (!b.cable) {
         const p = Number.isInteger(b.p) ? b.p : 0;
@@ -190,6 +190,8 @@
 
     pasos.push(`La celosía es <b>${clase}</b>.${grado > 0 ? ' Los esfuerzos se obtienen por el método de rigidez (compatibilidad de desplazamientos con EA).' : ''}`);
 
+    const hiperest = nb - flojos.length + r - 2 * nn > 0;
+
     // Cargas repartidas
     if (cargadas.length) {
       h4('Cargas repartidas pasadas a los nudos');
@@ -212,40 +214,143 @@
     const sopo = reac.map((R, k) => ({ ...R, k })).filter((R) => R.apoyo !== 'libre');
     const sFx = c.nodos.reduce((s, n) => s + (n.Fx || 0), 0), sP = Pt.reduce((s, v) => s + v, 0);
     if (sopo.length) {
-      const o = c.nodos[sopo[0].k];
-      const sM = c.nodos.reduce((s, n, k) => s - Pt[k] * (n.x - o.x) - (n.Fx || 0) * (n.y - o.y), 0);
-      pasos.push(`Cargas totales y su momento respecto al nudo ${sopo[0].k + 1} (antihorario positivo):`);
-      pasos.push(`$$\\textstyle\\sum F_x = ${t(sFx)}\\,\\text{kN} \\qquad \\sum P = ${t(sP)}\\,\\text{kN}\\;(\\downarrow) \\qquad \\sum M_{${sopo[0].k + 1}} = ${t(sM)}\\,\\text{kN}\\cdot\\text{m}$$`);
-
-      sopo.forEach((R) => {
-        const ap = APOYOS[R.apoyo];
-        pasos.push(`Nudo ${R.k + 1} (${R.apoyo === 'fijo' ? 'apoyo fijo' : 'rodillo'}): ${ap[0] ? `$R_{x,${R.k + 1}} = \\mathbf{${t(R.Rx)}}\\,\\text{kN}$` : ''}${ap[0] && ap[1] ? ', ' : ''}${ap[1] ? `$R_{y,${R.k + 1}} = \\mathbf{${t(R.Ry)}}\\,\\text{kN}$` : ''}`);
-      });
+      pasosReacciones();
       const sRx = sopo.reduce((s, R) => s + R.Rx, 0), sRy = sopo.reduce((s, R) => s + R.Ry, 0);
       pasos.push('Comprobación del equilibrio global:');
       pasos.push(`$$\\begin{aligned}\\textstyle\\sum R_x + \\sum F_x &= ${t(sRx)} ${sg(sFx)} = ${t(sRx + sFx)} \\;\\checkmark\\\\ \\textstyle\\sum R_y - \\sum P &= ${t(sRy)} - ${t(sP)} = ${t(sRy - sP)} \\;\\checkmark\\end{aligned}$$`);
     }
 
-    // Método de los nudos (equilibrio de cada nudo con los esfuerzos obtenidos)
     h4('Método de los nudos');
-    pasos.push('En cada nudo, cada barra tira hacia fuera del nudo con su esfuerzo $N$ (tracción positiva), en la dirección de la barra: $N_m(\\cos\\alpha_m, \\operatorname{sen}\\alpha_m)$.');
-    c.nodos.forEach((n, k) => {
-      const tx = [], ty = [];
-      c.barras.forEach((b, m) => {
-        if (b.i !== k && b.j !== k) return;
-        const { cs, sn } = geo[m], s = b.i === k ? 1 : -1;
-        const cx = s * cs, cy = s * sn;
-        if (Math.abs(cx) > 1e-9) tx.push([cx, `N_{${m + 1}}`]);
-        if (Math.abs(cy) > 1e-9) ty.push([cy, `N_{${m + 1}}`]);
-      });
-      const R = reac[k], fx = (n.Fx || 0) + R.Rx, fy = -Pt[k] + R.Ry;
-      const conc = c.barras.map((b, m) => (b.i === k || b.j === k ? m : -1)).filter((m) => m >= 0);
-      pasos.push(`<b>Nudo ${k + 1}</b> $(${t(n.x)};\\,${t(n.y)})$, barras ${conc.map((m) => m + 1).join(', ')}:`);
-      const ec = (lst, f) => { const s0 = lst.map(([v, nm], j) => `${j ? sg(v, 3) : t(v, 3)}\\,${nm}`).join(' ') || '0'; return Math.abs(f) > 1e-9 ? `${s0} ${sg(f)}` : s0; };
-      pasos.push(`$$\\begin{aligned}\\textstyle\\sum F_x &: \\; ${ec(tx, fx)} = 0\\\\ \\textstyle\\sum F_y &: \\; ${ec(ty, fy)} = 0\\end{aligned}$$`);
-      pasos.push(`$$\\Rightarrow\\quad ${conc.map((m) => `N_{${m + 1}} = \\mathbf{${t(N[m])}}`).join(',\\; ') || '\\text{(sin barras)}'}\\,\\text{kN}$$`);
+    pasosNudos();
 
-    });
+    // Reacciones: ecuaciones de equilibrio global con las reacciones como incógnitas
+    function pasosReacciones() {
+      const inc = [];
+      sopo.forEach((R) => { const ap = APOYOS[R.apoyo]; if (ap[0]) inc.push({ k: R.k, d: 'x', v: R.Rx }); if (ap[1]) inc.push({ k: R.k, d: 'y', v: R.Ry }); });
+      const nom = (q) => `R_{${q.d}${q.k + 1}}`, res = (q) => `${nom(q)} = \\mathbf{${t(q.v)}}\\,\\text{kN}`;
+      // Momentos respecto al apoyo fijo si lo hay: así desaparecen sus dos reacciones
+      const O = (sopo.find((R) => R.apoyo === 'fijo') || sopo[0]).k, o = c.nodos[O];
+      const brazo = (q) => (q.d === 'y' ? c.nodos[q.k].x - o.x : -(c.nodos[q.k].y - o.y));
+      const signo = (coef, sim, prim) => `${coef < 0 ? '-' : prim ? '' : '+'} ${Math.abs(Math.abs(coef) - 1) < 1e-9 ? '' : t(Math.abs(coef)) + '\\,'}${sim}`;
+      const terminos = (d) => inc.filter((q) => q.d === d).map((q, i) => signo(1, nom(q), !i)).join(' ');
+      const conM = inc.filter((q) => Math.abs(brazo(q)) > 1e-9);
+      const cargasM = [];
+      let sM = 0;
+      c.nodos.forEach((n, k) => {
+        const dx = n.x - o.x, dy = n.y - o.y, fx = n.Fx || 0;
+        const pon = (f, b) => { if (Math.abs(f * b) < 1e-9) return; const m = -f * b; sM += m; cargasM.push(`${m < 0 ? '-' : '+'} ${t(Math.abs(f))}\\cdot ${t(Math.abs(b))}`); };
+        pon(Pt[k], dx); pon(fx, dy);
+      });
+      pasos.push(`Se aísla la celosía completa. ${sopo.map((R) => `El nudo ${R.k + 1} es ${R.apoyo === 'fijo' ? 'un apoyo fijo, con reacción horizontal y vertical' : R.apoyo === 'rodillo' ? 'un rodillo, con reacción solo vertical' : 'un rodillo vertical, con reacción solo horizontal'}`).join('. ')}. Las reacciones se suponen hacia la derecha y hacia arriba; los momentos, positivos en sentido antihorario.`);
+      const izqM = conM.map((q, i) => signo(brazo(q), nom(q), !i)).join(' ') || '0';
+      const filas = [];
+      for (let i = 0; i < cargasM.length; i += 4) filas.push(cargasM.slice(i, i + 4).join(' '));
+      const eqM = `\\textstyle\\sum M_{${O + 1}} = 0:&\\quad ${izqM}${filas.length ? ' ' + filas.join('\\\\ &\\quad ') : ''} = 0`;
+      const eqF = (d, F0) => `\\textstyle\\sum F_${d} = 0:&\\quad ${terminos(d) || '0'}${Math.abs(F0) > 1e-9 ? ' ' + sg(F0) : ''} = 0`;
+      if (inc.length === 3 && conM.length === 1) {
+        const q = conM[0], b = brazo(q);
+        pasos.push(`Momentos respecto al nudo ${O + 1}: solo queda una incógnita, $${nom(q)}$.`);
+        pasos.push(`$$\\begin{aligned}${eqM}\\end{aligned}$$`);
+        pasos.push(`$$${t(b)}\\,${nom(q)} ${sg(sM)} = 0 \\;\\Rightarrow\\; ${res(q)}$$`);
+        const uno = (d, F0) => {
+          const qs = inc.filter((w) => w.d === d);
+          if (!qs.length) return;
+          const resto = qs.filter((w) => w !== q);
+          pasos.push(`$$\\begin{aligned}${eqF(d, F0)}${resto.length ? ` \\;\\Rightarrow\\; ${resto.map(res).join(',\\; ')}` : ' \\;\\checkmark'}\\end{aligned}$$`);
+        };
+        uno('x', sFx); uno('y', -sP);
+      } else {
+        pasos.push(`Hay ${inc.length} reacciones y 3 ecuaciones de equilibrio global:`);
+        pasos.push(`$$\\begin{aligned}${eqF('x', sFx)}\\\\ ${eqF('y', -sP)}\\\\ ${eqM}\\end{aligned}$$`);
+        pasos.push(inc.length === 3 ? 'Resolviendo el sistema:' : inc.length > 3 ? `${inc.length === 4 ? 'Falta 1 ecuación, que no sale' : `Faltan ${inc.length - 3} ecuaciones, que no salen`} de la celosía completa. Las reacciones se obtienen resolviendo a la vez el equilibrio de todos los nudos${hiperest ? ' y la compatibilidad de desplazamientos (método de rigidez)' : ''}:` : 'Resolviendo:');
+        pasos.push(`$$\\begin{aligned}${inc.map((q) => res(q).replace(' = ', ' &= ')).join('\\\\ ')}\\end{aligned}$$`);
+      }
+    }
+
+    // Nudos en un orden que se puede seguir a mano: barras nulas y luego nudos con dos incógnitas como máximo
+    function pasosNudos() {
+      const sabida = new Array(nb).fill(false);
+      flojos.forEach((k) => { sabida[k] = true; });
+      const conc = c.nodos.map((n, k) => c.barras.map((b, m) => (b.i === k || b.j === k ? m : -1)).filter((m) => m >= 0));
+      const dir = (k, m) => { const { cs, sn } = geo[m], s = c.barras[m].i === k ? 1 : -1; return [s * cs, s * sn]; };
+      const paral = (a, b) => Math.abs(a[0] * b[1] - a[1] * b[0]) < 1e-7;
+      const fext = c.nodos.map((n, k) => [(n.Fx || 0) + reac[k].Rx, -Pt[k] + reac[k].Ry]);
+      const Nm = (m) => `N_{${m + 1}}`;
+      const lista = (v) => (v.length < 2 ? v.join('') : `${v.slice(0, -1).join(', ')} y ${v[v.length - 1]}`);
+      pasos.push('Cada barra se supone a tracción: tira del nudo hacia fuera con su esfuerzo $N$. Si sale negativo, está comprimida.');
+
+      // Barras de esfuerzo nulo que se ven sin calcular
+      const nulas = [];
+      for (let cambio = true; cambio;) {
+        cambio = false;
+        for (let k = 0; k < nn; k++) {
+          const viv = conc[k].filter((m) => !sabida[m]);
+          if (!viv.length || viv.length > 3 || conc[k].some((m) => sabida[m] && Math.abs(N[m]) > 1e-7)) continue;
+          const d = viv.map((m) => dir(k, m)), F0 = fext[k], libre = Math.hypot(...F0) < 1e-7;
+          const nula = (ms, por) => { ms.forEach((m) => { sabida[m] = true; }); nulas.push(`Nudo ${k + 1}: ${por}, así que ${ms.map((m) => `$${Nm(m)} = 0$`).join(' y ')}.`); cambio = true; };
+          if (viv.length === 1 && libre) nula(viv, 'solo queda una barra y no hay fuerza exterior');
+          else if (viv.length === 2 && !paral(d[0], d[1])) {
+            if (libre) nula(viv, 'dos barras no alineadas y ninguna fuerza exterior');
+            else for (const i of [0, 1]) if (paral(d[1 - i], F0)) { nula([viv[i]], `la fuerza exterior lleva la dirección de la barra ${viv[1 - i] + 1}`); break; }
+          } else if (viv.length === 3 && libre) {
+            for (const i of [0, 1, 2]) { const [a, b] = [0, 1, 2].filter((q) => q !== i); if (paral(d[a], d[b]) && !paral(d[a], d[i])) { nula([viv[i]], `sin fuerza exterior y con las barras ${viv[a] + 1} y ${viv[b] + 1} alineadas`); break; } }
+          }
+        }
+      }
+      if (nulas.length) {
+        pasos.push('<b>Barras de esfuerzo nulo.</b> Se ven antes de calcular, mirando el equilibrio de algunos nudos (fuerza exterior = carga más reacción):');
+        nulas.forEach((x) => pasos.push(x));
+      }
+      pasos.push('<b>Orden de resolución.</b> Cada nudo da dos ecuaciones, así que se avanza siempre por uno con dos barras desconocidas como máximo.');
+
+      // Ecuación de un nudo en una dirección: incógnitas con símbolo y valores conocidos ya sustituidos
+      const ecuacion = (k, d, inc) => {
+        const tz = [];
+        const pon = (v, cuerpo) => tz.push(`${v < 0 ? '-' : tz.length ? '+' : ''} ${cuerpo}`.trim());
+        const coef = (v) => (Math.abs(Math.abs(v) - 1) < 1e-9 ? '' : t(Math.abs(v), 3));
+        inc.forEach((m) => { const v = dir(k, m)[d]; if (Math.abs(v) > 1e-9) pon(v, `${coef(v)}${coef(v) ? '\\,' : ''}${Nm(m)}`); });
+        conc[k].forEach((m) => {
+          if (inc.includes(m) || Math.abs(N[m]) < 1e-7) return;
+          const v = dir(k, m)[d]; if (Math.abs(v) < 1e-9) return;
+          const val = N[m] < 0 ? `(${t(N[m])})` : t(N[m]);
+          pon(v, `${coef(v)}${coef(v) ? '\\cdot ' : ''}${val}`);
+        });
+        if (Math.abs(fext[k][d]) > 1e-9) pon(fext[k][d], t(Math.abs(fext[k][d])));
+        return `\\textstyle\\sum F_${'xy'[d]} &= ${tz.length ? tz.join(' ') + ' = 0' : '0 \\;\\checkmark'}`;
+      };
+      const hecho = new Array(nn).fill(false);
+      let pend = nb - sabida.filter(Boolean).length;
+      while (pend > 0) {
+        let sig = -1, inc = [];
+        for (let k = 0; k < nn && sig < 0; k++) {
+          const v = conc[k].filter((m) => !sabida[m]);
+          if (v.length === 1 || (v.length === 2 && !paral(dir(k, v[0]), dir(k, v[1])))) { sig = k; inc = v; }
+        }
+        if (sig < 0) {
+          // Ningún nudo se puede despejar solo: hace falta una barra obtenida por otro camino
+          let m = -1;
+          const cands = c.nodos.map((n, k) => conc[k].filter((q) => !sabida[q])).filter((v) => v.length).sort((a, b) => a.length - b.length).flat();
+          if (!hiperest) m = cands.find((q) => buscarCorte(c, { flojos }, q)) ?? -1;
+          const porRitter = m >= 0;
+          if (m < 0) m = cands[0];
+          pasos.push(`Todos los nudos que quedan tienen más incógnitas que ecuaciones útiles. ${hiperest ? 'La celosía es hiperestática y el equilibrio no basta: el esfuerzo de una barra se toma del método de rigidez' : porRitter ? `Se obtiene antes una barra por el método de las secciones (elige la barra ${m + 1} en el apartado de Ritter para ver el corte)` : 'Hay que plantear a la vez las ecuaciones de varios nudos; al resolver ese sistema se obtiene'}: $${Nm(m)} = \\mathbf{${t(N[m])}}\\,\\text{kN}$.`);
+          sabida[m] = true; pend--;
+          continue;
+        }
+        const n = c.nodos[sig], ya = conc[sig].filter((m) => sabida[m]);
+        const usa = (d) => inc.filter((m) => Math.abs(dir(sig, m)[d]) > 1e-9).length;
+        // primero la ecuación con una sola incógnita
+        const orden = usa(1) === 1 && usa(0) !== 1 ? [1, 0] : [0, 1];
+        pasos.push(`<b>Nudo ${sig + 1}</b> $(${t(n.x)};\\,${t(n.y)})$. ${inc.length > 1 ? 'Incógnitas' : 'Incógnita'}: ${lista(inc.map((m) => `$${Nm(m)}$`))}.${ya.length ? ` Ya se conocen: ${ya.map((m) => `$${Nm(m)} = ${t(N[m])}$`).join(', ')}.` : ''}`);
+        pasos.push(`$$\\begin{aligned}${orden.map((d) => ecuacion(sig, d, inc)).join('\\\\ ')}\\end{aligned}$$`);
+        const sale = inc.slice().sort((a, b) => (Math.abs(dir(sig, b)[orden[0]]) > 1e-9) - (Math.abs(dir(sig, a)[orden[0]]) > 1e-9));
+        pasos.push(`$$\\Rightarrow\\quad ${sale.map((m) => `${Nm(m)} = \\mathbf{${t(N[m])}}\\,\\text{kN}${Math.abs(N[m]) < 5e-3 ? '' : N[m] > 0 ? '\\;\\text{(tracción)}' : '\\;\\text{(compresión)}'}`).join(',\\quad ')}$$`);
+        inc.forEach((m) => { sabida[m] = true; pend--; });
+        hecho[sig] = true;
+      }
+      const resto = hecho.map((h, k) => (!h && conc[k].length ? k + 1 : 0)).filter(Boolean);
+      if (resto.length) pasos.push(`Comprobación: en ${resto.length > 1 ? 'los nudos' : 'el nudo'} ${lista(resto)} ya se conocen todas las barras, y sus dos ecuaciones de equilibrio también se cumplen $\\checkmark$`);
+    }
 
     // Dimensionado
     const res = { ok: true, clase, grado, N, geo, reac, flojos, Pt, Pq, u: u.map((v) => v * 1000), pasos };
@@ -271,7 +376,7 @@
       const x = res.barras[peor];
       if (nb) {
         const pc = esCable(peor), fl = pc ? 'f_u' : 'f_y', lim = pc ? c.cable.fu : c.fy;
-        pasos.push(`${pc ? 'Elemento' : 'Barra'} más solicitado${pc ? ' (cable)' : ''}: <b>${peor + 1}</b>${!pc && PERF.length > 1 ? ` (perfil ${pIdx(peor) + 1})` : ''}, con $N = ${t(N[peor])}\\,\\text{kN}$ y $L = ${t(geo[peor].L, 3)}\\,\\text{m}$:`);
+        pasos.push(`${pc ? 'Elemento más solicitado (cable)' : 'Barra más solicitada'}: <b>${peor + 1}</b>${!pc && PERF.length > 1 ? ` (perfil ${pIdx(peor) + 1})` : ''}, con $N = ${t(N[peor])}\\,\\text{kN}$ y $L = ${t(geo[peor].L, 3)}\\,\\text{m}$:`);
         pasos.push(`$$\\sigma = \\frac{${t(N[peor])}\\cdot 10^{3}\\,\\text{N}}{${t(propA(peor), 3)}\\cdot 10^{2}\\,\\text{mm}^2} = \\mathbf{${t(x.sigma, 1)}}\\,\\text{MPa}${x.uT !== null ? ` \\;\\Rightarrow\\; \\frac{|\\sigma|}{${fl}} = \\frac{${t(Math.abs(x.sigma), 1)}}{${t(lim, 0)}} = ${t(x.uT * 100, 0)}\\,\\%` : ''}$$`);
         if (x.Ncr !== null && N[peor] < 0) pasos.push(`$$N_{cr} = \\frac{\\pi^2\\cdot ${t(c.E, 0)}\\cdot 10^{6}\\cdot ${t(x.I)}\\cdot 10^{-8}}{${t(geo[peor].L, 3)}^2} = \\mathbf{${t(x.Ncr, 1)}}\\,\\text{kN} \\;\\Rightarrow\\; \\frac{|N|}{N_{cr}} = ${t(x.uP * 100, 0)}\\,\\%$$`);
         pasos.push(x.util <= 1 ? 'Todas las barras cumplen (utilización $\\le 100\\,\\%$), sin coeficientes de seguridad.' : `<b>Hay barras que no cumplen</b> (utilización $> 100\\,\\%$): aumenta ${PERF.length > 1 ? 'su perfil' : 'la sección'}.`);

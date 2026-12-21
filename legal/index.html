@@ -36,7 +36,7 @@ button.borrar:hover{background:var(--red)}
 <div class="sitebar"><div class="wrap"><a class="marca" href="../">Calculadoras de ingeniería <b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../tablas-vapor-agua/">Vapor</a><a href="../ciclo-refrigeracion-r134a/">R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos de aire</a></nav></div></div>
 <main class="wrap">
 <h1>Aviso legal y privacidad</h1>
-<p class="upd">Última actualización: 20 de diciembre de 2026.</p>
+<p class="upd">Última actualización: 21 de diciembre de 2026.</p>
 <ul class="toc"><li><a href="#aviso">Aviso legal</a></li><li><a href="#privacidad">Privacidad</a></li><li><a href="#almacenamiento">Cookies y almacenamiento local</a></li></ul>
 
 <h2 id="aviso">Aviso legal</h2>
@@ -88,10 +88,12 @@ button.borrar:hover{background:var(--red)}
 <table>
 <thead><tr><th>Clave</th><th>Para qué sirve</th><th>Duración</th></tr></thead>
 <tbody>
-<tr><td><code>tema</code></td><td>Recordar si elegiste el modo claro u oscuro.</td><td rowspan="4">Hasta que la borres</td></tr>
+<tr><td><code>tema</code></td><td>Recordar si elegiste el modo claro u oscuro.</td><td rowspan="6">Hasta que la borres</td></tr>
 <tr><td><code>vigas-v1</code></td><td>Guardar la última viga de la calculadora de vigas.</td></tr>
 <tr><td><code>cerchas-v1</code></td><td>Guardar la última celosía de la calculadora de celosías.</td></tr>
 <tr><td><code>aire-v1</code></td><td>Guardar el último ciclo de la calculadora de ciclos de aire.</td></tr>
+<tr><td><code>vapor-v1</code></td><td>Guardar los últimos estados de las tablas de vapor.</td></tr>
+<tr><td><code>r134a-v1</code></td><td>Guardar los últimos estados de la calculadora de R134a.</td></tr>
 </tbody>
 </table>
 <p>Es almacenamiento necesario para prestar la función que tú pides (recordar tu elección y tu trabajo), por lo que no requiere consentimiento según el art. 22.2 de la Ley 34/2002 (LSSI). Puedes borrarlo cuando quieras con este botón o desde los ajustes de datos del sitio de tu navegador.</p>
@@ -101,7 +103,7 @@ button.borrar:hover{background:var(--red)}
 <div class="sitepie"><div class="wrap">Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <a href="../">Más calculadoras</a> · <a href="./">Aviso legal y privacidad</a></div></div>
 <script>
 document.getElementById('borrar').addEventListener('click', function () {
-  try { ['tema', 'vigas-v1', 'cerchas-v1', 'aire-v1'].forEach(function (k) { localStorage.removeItem(k); }); } catch (_) {}
+  try { ['tema', 'vigas-v1', 'cerchas-v1', 'aire-v1', 'vapor-v1', 'r134a-v1'].forEach(function (k) { localStorage.removeItem(k); }); } catch (_) {}
   document.documentElement.dataset.theme = 'light';
   document.getElementById('borrado').textContent = 'Hecho: no queda nada guardado.';
 });

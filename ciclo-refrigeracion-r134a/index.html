@@ -108,8 +108,20 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
   <button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><span class="probar-nota">Rellena un problema típico y muestra el resultado, el paso a paso y la exportación.</span>
 </div></header>
 
+<div class="wrap"><details class="guia uso" id="uso">
+  <summary>Cómo usar la calculadora de R134a, paso a paso</summary>
+  <ol>
+    <li><b>Elige unidad y referencia</b>La presión es absoluta. Para comparar h y s con tus tablas, usa la misma referencia que ellas: ASHRAE o IIR. El COP no cambia.</li>
+    <li><b>Escribe los estados</b>En cada fila elige el par de propiedades que conoces y escribe los dos valores, con coma o punto decimal. Empieza por la entrada del compresor y sigue el recorrido del refrigerante.</li>
+    <li><b>Ciclo ideal en cuatro filas</b><b>1</b>: p baja y x = 1. <b>2</b>: p alta y la s de 1. <b>3</b>: p alta y x = 0. <b>4</b>: p baja y la h de 3. Los valores de s y h se copian de «Propiedades de los estados».</li>
+    <li><b>Cierra el ciclo</b>Elige «En orden y cerrar ciclo» para que se calcule el balance. Si un equipo no se reconoce bien, cambia su tipo en la tabla del balance.</li>
+    <li><b>Añade caudal o potencia</b>Es opcional. Con el caudal, la potencia frigorífica, el calor cedido o la potencia del compresor se calculan los demás en kW.</li>
+    <li><b>Lee el COP y la resolución</b>En «Balance del ciclo» están el COP frigorífico, el de bomba de calor y el de Carnot. Debajo tienes el balance y cada estado paso a paso, con «Copiar LaTeX».</li>
+  </ol>
+  <p class="uso-nota">Si tu presión es de manómetro, súmale la atmosférica (unos 101 kPa) antes de escribirla. Si prefieres verlo ya relleno, pulsa «Probar con un ejemplo».</p>
+</details></div>
 <div class="wrap"><details class="guia" id="guia">
-  <summary>Guía: qué significa cada opción y cada resultado</summary>
+  <summary>Glosario: qué significa cada opción y cada resultado</summary>
   <div class="cols">
   <div>
     <h3>Definir un estado</h3>

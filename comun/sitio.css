@@ -37,3 +37,9 @@
 .teoria .autor{margin-top:26px;padding:14px 16px;border-left:4px solid var(--red,#e4002b);background:var(--soft,#f5f5f5);font-size:15px}
 .teoria .autor a{color:var(--ink);font-weight:700}
 @media(max-width:700px){.probar+.probar-nota{display:block;margin:6px 0 0}}
+/* Guía de uso (pasos numerados) junto a cada calculadora */
+.uso ol{list-style:none;counter-reset:uso;margin:0;padding:6px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px 28px}
+.uso li{counter-increment:uso;position:relative;padding-left:38px;font-size:15px;line-height:1.5}
+.uso li::before{content:counter(uso);position:absolute;left:0;top:-3px;font-size:24px;font-weight:850;font-stretch:112%;color:var(--red,#e4002b)}
+.uso li>b:first-child{display:block;font-size:16px}
+.uso .uso-nota{margin:16px 0 14px;font-size:15px;color:var(--grey)}

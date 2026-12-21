@@ -97,8 +97,20 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
   <p class="sub">Reacciones, diagramas de cortante y flector, momento máximo y flecha, con la resolución escrita como en un examen. Para estructuras de barras, usa la <a href="../calculadora-celosias/" style="color:var(--ink)">calculadora de celosías</a>.</p>
   <button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><span class="probar-nota">Rellena un problema típico y muestra el resultado, el paso a paso y la exportación.</span>
 </div></header>
+<div class="wrap"><details class="guia uso" id="uso">
+  <summary>Cómo usar la calculadora de vigas, paso a paso</summary>
+  <ol>
+    <li><b>Elige el tipo de viga</b>Biapoyada, voladizo, empotrada-apoyada o biempotrada. Escribe la longitud L en metros y, si los apoyos no están en los extremos, su posición x medida desde la izquierda.</li>
+    <li><b>Pon las cargas</b>Pulsa «+ Puntual», «+ Repartida» o «+ Momento» y rellena su valor y su posición. Hacia abajo es positivo; una carga hacia arriba se escribe con signo menos. La × quita una carga.</li>
+    <li><b>Elige material y sección</b>Hacen falta para la flecha y la tensión. Si solo buscas reacciones y diagramas, elige «Sin sección».</li>
+    <li><b>Lee los resultados</b>Se actualizan solos al escribir. Arriba están las reacciones y los valores máximos con su posición; debajo, los diagramas de cortante, flector y la deformada.</li>
+    <li><b>Comprueba si cumple</b>Un aprovechamiento η de hasta el 100 % indica que la tensión no supera la resistencia de cálculo.</li>
+    <li><b>Sigue la resolución y llévatela</b>Al final está el cálculo completo. «Copiar LaTeX» copia las ecuaciones y «Descargar PDF» genera un informe con todo.</li>
+  </ol>
+  <p class="uso-nota">Tus datos se guardan en este navegador: al volver encontrarás la última viga que calculaste. Si prefieres verlo ya relleno, pulsa «Probar con un ejemplo».</p>
+</details></div>
 <div class="wrap"><details class="guia" id="guia">
-  <summary>Guía: qué significa cada opción y cada resultado</summary>
+  <summary>Glosario: qué significa cada opción y cada resultado</summary>
   <div class="cols">
   <div>
     <h3>Tipo de viga y apoyos</h3>

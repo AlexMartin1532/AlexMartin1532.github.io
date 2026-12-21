@@ -117,8 +117,21 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
   <p class="sub">Diseña una celosía plana desde una plantilla, dibujándola sobre una cuadrícula o nudo a nudo, y obtén los esfuerzos en cada barra, las reacciones, la deformada y la comprobación a tensión y pandeo, con el método de los nudos y el de las secciones (Ritter) paso a paso. Para vigas, usa la <a href="../calculadora-vigas/">calculadora de vigas</a>.</p>
   <button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><span class="probar-nota">Rellena un problema típico y muestra el resultado, el paso a paso y la exportación.</span>
 </div></header>
+<div class="wrap"><details class="guia uso" id="uso">
+  <summary>Cómo usar la calculadora de celosías, paso a paso</summary>
+  <ol>
+    <li><b>Crea la celosía</b>Elige una plantilla (Pratt, Howe, Warren o a dos aguas), escribe luz, canto, paneles y carga por nudo, y pulsa «Generar celosía». Para otra forma, pulsa «Empezar de cero» y dibújala.</li>
+    <li><b>Dibuja o corrige barras</b>Con la herramienta «Barras», toca un punto de la cuadrícula y luego otro. Las barras se encadenan; toca de nuevo el último punto para soltar. «Borrar» quita nudos o barras.</li>
+    <li><b>Pon los apoyos</b>Con «Apoyos», cada toque en un nudo cambia entre libre, fijo, rodillo en x y rodillo en y. Lo habitual es un fijo y un rodillo en x.</li>
+    <li><b>Pon las cargas</b>Con «Cargas», toca un nudo y escribe P (positiva hacia abajo) y F<sub>x</sub> (positiva hacia la derecha), en kN. También puedes escribirlo todo en las tablas de nudos y barras.</li>
+    <li><b>Elige material y perfiles</b>Se usan para la tensión, el pandeo y los desplazamientos. Puedes crear varios perfiles y asignarlos barra a barra.</li>
+    <li><b>Lee los resultados</b>En el dibujo, azul es tracción y rojo compresión. La tabla da el esfuerzo N, la tensión y la utilización de cada barra; por encima del 100 % no cumple.</li>
+    <li><b>Sigue la resolución</b>Tienes el método de los nudos completo. Para una sola barra, tócala con «Ver» y se resuelve por Ritter. «Copiar LaTeX» se lleva las ecuaciones.</li>
+  </ol>
+  <p class="uso-nota">Si aparece «mecanismo», faltan barras o apoyos: revisa que la celosía esté formada por triángulos. Tus datos se guardan en este navegador. Si prefieres verlo ya relleno, pulsa «Probar con un ejemplo».</p>
+</details></div>
 <div class="wrap"><details class="guia" id="guia">
-  <summary>Guía: qué significa cada opción y cada resultado</summary>
+  <summary>Glosario: qué significa cada opción y cada resultado</summary>
   <div class="cols">
   <div>
     <h3>Crear la celosía</h3>

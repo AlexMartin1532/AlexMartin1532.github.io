@@ -109,8 +109,20 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
   <button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><span class="probar-nota">Rellena un problema típico y muestra el resultado, el paso a paso y la exportación.</span>
 </div></header>
 
+<div class="wrap"><details class="guia uso" id="uso">
+  <summary>Cómo usar las tablas de vapor, paso a paso</summary>
+  <ol>
+    <li><b>Elige la unidad de presión</b>kPa, bar o MPa. Todas las presiones son absolutas.</li>
+    <li><b>Escribe los estados</b>En cada fila elige el par de propiedades que conoces (p y T, p y x, p y s…) y escribe los dos valores, con coma o punto decimal. «+ Estado» añade una fila y «Vaciar lista» empieza de cero.</li>
+    <li><b>Para un solo estado</b>Deja una única fila: en «Propiedades de los estados» salen la fase, T, p, v, u, h, s y el título.</li>
+    <li><b>Para un ciclo</b>Escribe los estados en el orden en que los recorre el agua y elige «En orden y cerrar ciclo». Si un proceso es isoentrópico, usa el par «p y s» con la s del estado anterior, que puedes copiar de la tabla.</li>
+    <li><b>Lee el diagrama y el balance</b>Pasa el ratón o toca el diagrama T-s para leer cualquier punto. En «Balance del ciclo» están el calor y el trabajo de cada equipo y el rendimiento; con el caudal ṁ salen también las potencias.</li>
+    <li><b>Sigue la resolución</b>En «Resolución paso a paso» elige un estado y verás cómo se decide la fase y se interpola en la tabla. «Copiar LaTeX» se lleva las ecuaciones.</li>
+  </ol>
+  <p class="uso-nota">Dentro de la campana, p y T no bastan para fijar el estado: usa el título x, h o s como segundo dato. Si prefieres verlo ya relleno, pulsa «Probar con un ejemplo».</p>
+</details></div>
 <div class="wrap"><details class="guia" id="guia">
-  <summary>Guía: qué significa cada opción y cada resultado</summary>
+  <summary>Glosario: qué significa cada opción y cada resultado</summary>
   <div class="cols">
   <div>
     <h3>Definir un estado</h3>

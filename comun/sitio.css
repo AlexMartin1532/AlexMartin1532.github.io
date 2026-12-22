@@ -21,7 +21,7 @@
 .probar{display:inline-flex;align-items:center;gap:8px;margin:14px 0 4px;font:700 16px/1 Archivo,system-ui,sans-serif;background:var(--red,#e4002b);color:#fff;border:0;padding:13px 20px;cursor:pointer}
 .probar:hover{background:#c00024}
 .probar:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.probar+.probar-nota{display:inline-block;margin-left:12px;color:var(--grey);font-size:14px}
+.probar~.probar-nota{display:inline-block;margin-left:12px;color:var(--grey);font-size:14px}
 /* Teoría y ejemplo resuelto bajo cada calculadora */
 .teoria{max-width:1240px;margin:34px auto 0;padding:0 18px;font-size:16px;line-height:1.6}
 .teoria>div{max-width:860px}
@@ -36,10 +36,48 @@
 .teoria th,.teoria td{border-bottom:1px solid var(--line,#e3e3e3);padding:5px 12px 5px 0;text-align:left}
 .teoria .autor{margin-top:26px;padding:14px 16px;border-left:4px solid var(--red,#e4002b);background:var(--soft,#f5f5f5);font-size:15px}
 .teoria .autor a{color:var(--ink);font-weight:700}
-@media(max-width:700px){.probar+.probar-nota{display:block;margin:6px 0 0}}
+@media(max-width:700px){.volver{margin-left:0}.probar~.probar-nota{display:block;margin:6px 0 0}}
 /* Guía de uso (pasos numerados) junto a cada calculadora */
 .uso ol{list-style:none;counter-reset:uso;margin:0;padding:6px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px 28px}
 .uso li{counter-increment:uso;position:relative;padding-left:38px;font-size:15px;line-height:1.5}
 .uso li::before{content:counter(uso);position:absolute;left:0;top:-3px;font-size:24px;font-weight:850;font-stretch:112%;color:var(--red,#e4002b)}
 .uso li>b:first-child{display:block;font-size:16px}
 .uso .uso-nota{margin:16px 0 14px;font-size:15px;color:var(--grey)}
+
+/* Barra de acciones (enlace y PDF) y botón «Volver a mis datos» */
+.acciones{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.acciones span{font-size:13px;color:var(--grey)}
+.acciones span input{min-height:36px;width:220px;font-size:13px}
+.btn-pri,.btn-sec{font:700 16px/1.2 Archivo,system-ui,sans-serif;min-height:44px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;padding:0 16px}
+.btn-sec{background:none;color:var(--ink)}
+.btn-pri:hover{background:var(--red);border-color:var(--red);color:#fff}
+.btn-sec:hover{background:var(--ink);color:var(--bg)}
+.btn-pri:disabled{opacity:.6;cursor:progress}
+.volver{font:700 16px/1 Archivo,system-ui,sans-serif;background:none;color:var(--ink);border:1.5px solid var(--ink);padding:12px 16px;margin:14px 0 4px 10px;cursor:pointer}
+.volver:hover{background:var(--ink);color:var(--bg)}
+/* Una ecuación que sigue hacia un lado se oscurece por ese borde; al llegar al final, la sombra desaparece */
+.eq[data-desliza]{background:linear-gradient(to right,var(--bg) 40%,transparent) left/36px 100%,linear-gradient(to left,var(--bg) 40%,transparent) right/36px 100%,linear-gradient(to right,light-dark(rgba(0,0,0,.28),rgba(255,255,255,.3)),transparent) left/12px 100%,linear-gradient(to left,light-dark(rgba(0,0,0,.28),rgba(255,255,255,.3)),transparent) right/12px 100%;background-repeat:no-repeat;background-attachment:local,local,scroll,scroll}
+/* Marca abreviada en pantallas estrechas */
+/* En el móvil, el dibujo y los resultados van antes que los datos (main.movil) */
+@media(max-width:860px){
+main.movil{display:flex;flex-direction:column;gap:0}
+main.movil>*,main.movil>#res{width:100%}
+main.movil>#res{display:contents}
+main.movil>#res>*{order:3;width:100%}
+main.movil>#res>.antes{order:0}
+main.movil>#res>.antes2{order:1}
+main.movil>section:not(#res){order:2;margin:10px 0 22px}
+main.movil #errores:not(:empty){position:sticky;top:0;z-index:5}
+main.movil .kpis{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+main.movil .kpi{padding:7px 8px 7px 0}
+main.movil .kpi b{font-size:20px}
+}
+/* Bloques de datos que se pueden plegar */
+.plegar{border-top:0;padding:0;margin:0}
+.plegar>summary{list-style:none;min-height:0;font:inherit}
+.plegar>summary::-webkit-details-marker{display:none}
+.plegar>summary h2{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px}
+.plegar>summary h2::after{content:'+';font-size:24px;line-height:1}
+.plegar[open]>summary h2::after{content:'−'}
+.plegar>summary .res{font-size:13px;font-weight:600;font-stretch:100%;color:var(--grey);margin-left:auto;text-align:right}
+@media(max-width:480px){.sitebar .largo{display:none}.sitebar nav{gap:4px 15px}}

@@ -12,6 +12,10 @@ const PARES = {
   ph: { n: 'p y h', a: 'p', b: 'h' },
   ps: { n: 'p y s', a: 'p', b: 's' },
   Ts: { n: 'T y s', a: 'T', b: 's' },
+  // El segundo dato sale de otro estado: r.b es su número y, en pis, r.c el rendimiento isoentrópico en %
+  pse: { n: 'p, misma s', a: 'p', b: 's', base: 'ps' },
+  phe: { n: 'p, misma h', a: 'p', b: 'h', base: 'ph' },
+  pis: { n: 'p, rend. ηs', a: 'p', b: 'h', base: 'ph' },
 };
 
 // ---------- formato de números ----------
@@ -31,11 +35,12 @@ function fsig(x, n) {
 const limpio = (x) => String(parseFloat(x.toPrecision(5))).replace('.', ',');
 let state;
 const guardar = () => { try { localStorage.setItem('vapor-v1', JSON.stringify(state)); } catch (e) { /* sin almacenamiento */ } };
+const valida = (d) => !!(d && Array.isArray(d.rows) && FP[d.unit] && d.rows.every((r) => r && PARES[r.par]) && (!d.tipos || Array.isArray(d.tipos)));
 // Último trabajo guardado en este navegador, o null si no hay o no es válido
 function guardado() {
   try {
     const d = JSON.parse(localStorage.getItem('vapor-v1') || 'null');
-    return d && Array.isArray(d.rows) && FP[d.unit] && d.rows.every((r) => r && PARES[r.par]) ? d : null;
+    return valida(d) ? d : null;
   } catch (e) { return null; }
 }
 const U = () => state.unit;
@@ -56,32 +61,25 @@ const LV = (k, x) => L(k, x) + lu(k);
 const DEF = () => ({ unit: 'kPa', rows: [], vista: 'full', unir: 'ciclo', op: { p: true, x: true, h: false, v: false }, ver: 0, ej: 'rankine', tipos: [], mdot: '' });
 
 function ejemplo(nombre) {
-  const sP = (p, x) => W.mezcla(W.satP(p), x).s;
-  const sPT = (p, T) => W.pt(T + K, p).s;
-  const f4 = (x) => x.toFixed(4).replace('.', ',');
   const kp = (pkPa) => String(pkPa / (FP[state.unit] * 1000)).replace('.', ',');
   if (nombre === 'rankine') {
-    const s1 = sP(0.01, 0), s3 = sPT(10, 500);
-    return { rows: [['px', kp(10), '0'], ['ps', kp(10000), f4(s1)], ['pT', kp(10000), '500'], ['ps', kp(10), f4(s3)]], unir: 'ciclo', op: { h: false }, nota: 'Ejemplo: ciclo Rankine simple entre 10 kPa y 10 MPa con vapor a 500 °C. 1 sale del condensador como líquido saturado, 1→2 bomba isoentrópica, 2→3 caldera a p constante, 3→4 turbina isoentrópica y 4→1 condensador.' };
+    return { rows: [['px', kp(10), '0'], ['pse', kp(10000), '1'], ['pT', kp(10000), '500'], ['pse', kp(10), '3']], unir: 'ciclo', op: { h: false }, nota: 'Ejemplo: ciclo Rankine simple entre 10 kPa y 10 MPa con vapor a 500 °C. 1 sale del condensador como líquido saturado, 1→2 bomba isoentrópica, 2→3 caldera a p constante, 3→4 turbina isoentrópica y 4→1 condensador.' };
   }
   if (nombre === 'recal') {
-    const s1 = sP(0.01, 0), s3 = sPT(15, 600), s5 = sPT(4, 600);
-    return { rows: [['px', kp(10), '0'], ['ps', kp(15000), f4(s1)], ['pT', kp(15000), '600'], ['ps', kp(4000), f4(s3)], ['pT', kp(4000), '600'], ['ps', kp(10), f4(s5)]], unir: 'ciclo', op: { h: false }, nota: 'Ejemplo: Rankine con recalentamiento. Turbina de alta de 15 MPa a 4 MPa, recalentamiento hasta 600 °C y turbina de baja hasta 10 kPa.' };
+    return { rows: [['px', kp(10), '0'], ['pse', kp(15000), '1'], ['pT', kp(15000), '600'], ['pse', kp(4000), '3'], ['pT', kp(4000), '600'], ['pse', kp(10), '5']], unir: 'ciclo', op: { h: false }, nota: 'Ejemplo: Rankine con recalentamiento. Turbina de alta de 15 MPa a 4 MPa, recalentamiento hasta 600 °C y turbina de baja hasta 10 kPa.' };
   }
   if (nombre === 'real') {
-    const L1 = W.mezcla(W.satP(0.01), 0), h2s = W.pY(10, 's', L1.s).h, h2 = L1.h + (h2s - L1.h) / 0.85;
-    const o3 = W.pt(773.15, 10), h4s = W.pY(0.01, 's', o3.s).h, h4 = o3.h - 0.85 * (o3.h - h4s);
-    return { rows: [['px', kp(10), '0'], ['ph', kp(10000), h2.toFixed(2).replace('.', ',')], ['pT', kp(10000), '500'], ['ph', kp(10), h4.toFixed(2).replace('.', ',')]], unir: 'ciclo', op: { h: false }, nota: 'Ejemplo: el mismo Rankine (10 kPa, 10 MPa, 500 °C) con turbina y bomba de rendimiento isoentrópico 85 %. Las salidas 2 y 4 se dan con su entalpía real; fíjate en que 3→4 ya no es vertical: la entropía aumenta.' };
+    return { rows: [['px', kp(10), '0'], ['pis', kp(10000), '1', '85'], ['pT', kp(10000), '500'], ['pis', kp(10), '3', '85']], unir: 'ciclo', op: { h: false }, nota: 'Ejemplo: el mismo Rankine (10 kPa, 10 MPa, 500 °C) con turbina y bomba de rendimiento isoentrópico 85 %. Las salidas 2 y 4 se calculan a partir del estado isoentrópico; fíjate en que 3→4 ya no es vertical: la entropía aumenta.' };
   }
   if (nombre === 'valv') {
-    const h1 = W.mezcla(W.satP(2), 0).h;
-    return { rows: [['px', kp(2000), '0'], ['ph', kp(100), h1.toFixed(2)]], unir: 'orden', op: { h: true }, nota: 'Ejemplo: líquido saturado a 2 MPa que se estrangula en una válvula hasta 100 kPa. La entalpía se conserva (1→2 sigue una isoentálpica) y parte del líquido se evapora.' };
+    return { rows: [['px', kp(2000), '0'], ['phe', kp(100), '1']], unir: 'orden', op: { h: true }, nota: 'Ejemplo: líquido saturado a 2 MPa que se estrangula en una válvula hasta 100 kPa. La entalpía se conserva (1→2 sigue una isoentálpica) y parte del líquido se evapora.' };
   }
   return { rows: [['Tx', '120', '0,25'], ['px', kp(200), '0,9'], ['ps', kp(500), '6,5'], ['Ts', '150', '7,2']], unir: 'no', op: { h: false }, nota: 'Ejemplo: varios estados de vapor húmedo y uno sobrecalentado, definidos con pares distintos.' };
 }
+const filasDe = (e) => e.rows.map(([par, a, b, c]) => (c ? { par, a, b, c } : { par, a, b }));
 function cargarEjemplo(nombre) {
   const e = ejemplo(nombre);
-  state.rows = e.rows.map(([par, a, b]) => ({ par, a, b }));
+  state.rows = filasDe(e);
   state.unir = e.unir; Object.assign(state.op, e.op); state.ver = 0; state.ej = nombre; state.tipos = [];
 }
 
@@ -110,6 +108,39 @@ function resolver(r) {
   }
   if (!o || o.err) return { err: 'Estado fuera del rango de la calculadora' + (o && o.err ? ': ' + o.err + '.' : '.') };
   return { o };
+}
+// Resuelve todas las filas; las que se apoyan en otro estado esperan a que ese esté resuelto
+function resolverTodo() {
+  const res = [], pila = [];
+  const fila = (k) => {
+    if (res[k]) return res[k];
+    const r = state.rows[k], P = PARES[r.par];
+    if (!P.base) { try { res[k] = resolver(r); } catch (e) { res[k] = { err: 'No se pudo calcular este estado.' }; } return res[k]; }
+    if (pila.includes(k)) return { err: 'Estos estados se apoyan unos en otros en círculo: define uno de ellos con sus propios datos.' };
+    pila.push(k);
+    let x;
+    try { x = conReferencia(r, k, fila); } catch (e) { x = { err: 'No se pudo calcular este estado.' }; }
+    pila.pop();
+    return (res[k] = x);
+  };
+  return state.rows.map((_, k) => fila(k));
+}
+function conReferencia(r, k, fila) {
+  const j = num(r.b) - 1, P = PARES[r.par];
+  if (!state.rows[j]) return { err: 'Elige de qué estado sale el segundo dato.' };
+  if (j === k) return { err: 'Un estado no puede apoyarse en sí mismo.' };
+  const e = fila(j);
+  if (!e.o) return { err: /círculo/.test(e.err) ? e.err : `Depende del estado ${j + 1}, que no está resuelto.` };
+  if (r.par !== 'pis') { const x = resolver({ par: P.base, a: r.a, b: e.o[P.b] }); return x.o ? { o: x.o, ref: { j, e: e.o } } : x; }
+  const n = num(r.c);
+  if (!isFinite(n)) return { err: 'Falta el rendimiento isoentrópico η_s, en %.' };
+  if (!(n > 1 && n <= 100)) return { err: 'Escribe η_s en %, mayor que 1 y hasta 100 (por ejemplo, 85).' };
+  const id = resolver({ par: 'ps', a: r.a, b: e.o.s });
+  if (!id.o) return id;
+  if (Math.abs(id.o.p - e.o.p) < 1e-6 * e.o.p) return { err: `La presión debe ser distinta de la del estado ${j + 1}.` };
+  const sube = id.o.p > e.o.p, dh = id.o.h - e.o.h, h = e.o.h + (sube ? dh / (n / 100) : dh * (n / 100));
+  const x = resolver({ par: 'ph', a: r.a, b: h });
+  return x.o ? { o: x.o, ref: { j, e: e.o, id: id.o, eta: n / 100, sube } } : x;
 }
 function faseTxt(o) {
   if (o.reg === 4) return o.x <= 0 ? 'Líquido saturado' : o.x >= 1 ? 'Vapor saturado' : 'Mezcla';
@@ -310,12 +341,13 @@ lect.addEventListener('click', (ev) => {
 });
 
 // ---------- tablas ----------
+const celRef = (r, i) => `<td><label for="r${i}-b">${r.par === 'pis' ? 'desde estado' : r.par === 'pse' ? 's del estado' : 'h del estado'}</label><select id="r${i}-b" data-i="${i}" data-c="b"><option value="">—</option>${state.rows.map((_, j) => (j === i ? '' : `<option value="${j + 1}"${num(r.b) === j + 1 ? ' selected' : ''}>${j + 1}</option>`)).join('')}</select>${r.par === 'pis' ? `<label for="r${i}-c" style="margin-top:6px">η<sub>s</sub> (%)</label><input id="r${i}-c" data-i="${i}" data-c="c" type="text" inputmode="decimal" value="${esc(r.c || '')}">` : ''}</td>`;
 function pintarTabla() {
   const ops = Object.entries(PARES).map(([k, p]) => `<option value="${k}">${p.n}</option>`).join('');
   const cel = (k, i, c, v) => `<td><label for="r${i}-${c}">${k}${unidad(k) ? ' (' + unidad(k) + ')' : ''}</label><input id="r${i}-${c}" data-i="${i}" data-c="${c}" type="text" inputmode="decimal" value="${esc(v)}"></td>`;
   $('ted').innerHTML = '<tr><th>Nº</th><th>Datos</th><th>Dato 1</th><th>Dato 2</th><th></th></tr>' + state.rows.map((r, i) => {
     const P = PARES[r.par];
-    return `<tr><td>${i + 1}</td><td class="par"><label for="r${i}-par">Par</label><select id="r${i}-par" data-i="${i}" data-c="par">${ops.replace(`value="${r.par}"`, `value="${r.par}" selected`)}</select></td>${cel(P.a, i, 'a', r.a)}${cel(P.b, i, 'b', r.b)}<td><button class="del" type="button" data-del="${i}" aria-label="Quitar estado ${i + 1}">×</button></td></tr><tr class="rerr" id="err${i}" hidden><td></td><td colspan="4"></td></tr>`;
+    return `<tr><td>${i + 1}</td><td class="par"><label for="r${i}-par">Par</label><select id="r${i}-par" data-i="${i}" data-c="par">${ops.replace(`value="${r.par}"`, `value="${r.par}" selected`)}</select></td>${cel(P.a, i, 'a', r.a)}${P.base ? celRef(r, i) : cel(P.b, i, 'b', r.b)}<td><button class="del" type="button" data-del="${i}" aria-label="Quitar estado ${i + 1}">×</button></td></tr><tr class="rerr" id="err${i}" hidden><td></td><td colspan="4"></td></tr>`;
   }).join('');
 }
 function pintarResultados() {
@@ -330,7 +362,7 @@ function pintarResultados() {
 }
 function calcular() {
   if (state.ver >= state.rows.length) state.ver = Math.max(0, state.rows.length - 1);
-  resueltos = state.rows.map((r) => { try { return resolver(r); } catch (e) { return { err: 'No se pudo calcular este estado.' }; } });
+  resueltos = resolverTodo();
   pintarResultados();
   pintarPasos();
   pintarBalance();
@@ -434,26 +466,20 @@ function liquidoAprox(B, o) {
   B.e(`\\begin{aligned}v &\\approx v_f(T) = ${LV('v', vf)}\\\\ h &\\approx h_f(T) + v_f\\,(p - p_{sat}) = ${L('h', hf)} + ${L('v', vf)}\\cdot(${LX(fsig(o.p * 1000, 6))} - ${LX(fsig(ps * 1000, 6))})\\,\\mathrm{kPa} = ${LV('h', h1)}\\\\ s &\\approx s_f(T) = ${LV('s', sat.L.s)}\\end{aligned}`);
   B.p(`Errores frente al valor exacto: ${fmt(errPct(vf, o.v), 2)} % en v, ${fmt(errPct(h1, o.h), 2)} % en h y ${fmt(errPct(sat.L.s, o.s), 2)} % en s. Sin el término $v_f\\,(p - p_{sat})$ el error en h sería del ${fmt(errPct(hf, o.h), 2)} %.`);
 }
-function construirPasos(i) {
-  const bl = [];
-  const B = { h: (s) => bl.push({ t: 'h', s }), p: (s) => bl.push({ t: 'p', s }), e: (s) => bl.push({ t: 'e', s }) };
-  const row = state.rows[i], r = resueltos[i];
-  if (!row || !r || !r.o) return bl;
-  const o = r.o, P = PARES[row.par];
-  const dato = (k) => (k === 'p' ? `p = ${LV('p', o.p)}` : k === 'T' ? `T = ${LV('T', o.T)}` : `${k} = ${LV(k, num(k === P.a ? row.a : row.b))}`);
-  B.h(`Estado ${i + 1}: datos`);
-  B.p(`Se conocen $${dato(P.a)}$ y $${dato(P.b)}$.`);
+// Fase, tabla e interpolación según el par de datos conocido
+function pasosPar(B, par, o) {
+  const P = PARES[par];
   const pcL = `p_c = ${LV('p', W.pc)}`, TcL = `T_c = 373{,}95\\,{}^{\\circ}\\mathrm{C}`;
-  if (row.par === 'px' || row.par === 'Tx') {
-    const sat = row.par === 'px' ? W.satP(o.p) : W.satT(o.T);
+  if (par === 'px' || par === 'Tx') {
+    const sat = par === 'px' ? W.satP(o.p) : W.satT(o.T);
     B.h('Fase');
-    B.p(`Al dar el título, el estado está en la campana de saturación (${o.x <= 0 ? 'x = 0: líquido saturado' : o.x >= 1 ? 'x = 1: vapor saturado' : 'mezcla líquido-vapor'}). ` + (row.par === 'px' ? `La temperatura es la de saturación a esa presión:` : `La presión es la de saturación a esa temperatura:`));
-    B.e(row.par === 'px' ? `T = T_{sat}(${LV('p', o.p)}) = ${LV('T', sat.T)}` : `p = p_{sat}(${LV('T', o.T)}) = ${LV('p', sat.p)}`);
+    B.p(`Al dar el título, el estado está en la campana de saturación (${o.x <= 0 ? 'x = 0: líquido saturado' : o.x >= 1 ? 'x = 1: vapor saturado' : 'mezcla líquido-vapor'}). ` + (par === 'px' ? `La temperatura es la de saturación a esa presión:` : `La presión es la de saturación a esa temperatura:`));
+    B.e(par === 'px' ? `T = T_{sat}(${LV('p', o.p)}) = ${LV('T', sat.T)}` : `p = p_{sat}(${LV('T', o.T)}) = ${LV('p', sat.p)}`);
     B.h('Tabla de saturación');
     B.e(tablaSat(sat));
     B.h('Propiedades de la mezcla');
     B.e(mezclaEqs(sat, o));
-  } else if (row.par === 'pT') {
+  } else if (par === 'pT') {
     B.h('Fase');
     if (o.p < W.pc) {
       const Ts = W.Tsat(o.p), liq = o.T < Ts;
@@ -471,7 +497,7 @@ function construirPasos(i) {
       B.h('Tabla a esa presión');
       if (t) interpT(B, filas, t, o, 'T');
     }
-  } else if (row.par === 'ph' || row.par === 'ps') {
+  } else if (par === 'ph' || par === 'ps') {
     const k = P.b, val = o[k];
     B.h('Fase');
     if (o.p < W.pc) {
@@ -498,7 +524,7 @@ function construirPasos(i) {
       B.h('Tabla a esa presión');
       if (t) interpT(B, filas, t, o, k);
     }
-  } else if (row.par === 'Ts') {
+  } else if (par === 'Ts') {
     B.h('Fase');
     if (o.T < W.Tc) {
       const sat = W.satT(o.T);
@@ -525,11 +551,36 @@ function construirPasos(i) {
       if (t) interpP(B, filas, t, o);
     }
   }
+}
+function construirPasos(i) {
+  const bl = [];
+  const B = { h: (s) => bl.push({ t: 'h', s }), p: (s) => bl.push({ t: 'p', s }), e: (s) => bl.push({ t: 'e', s }) };
+  const row = state.rows[i], r = resueltos[i];
+  if (!row || !r || !r.o) return bl;
+  const o = r.o, P = PARES[row.par];
+  const dato = (k) => (k === 'p' ? `p = ${LV('p', o.p)}` : k === 'T' ? `T = ${LV('T', o.T)}` : `${k} = ${LV(k, P.base ? o[k] : num(k === P.a ? row.a : row.b))}`);
+  B.h(`Estado ${i + 1}: datos`);
+  B.p((!r.ref ? `Se conocen $${dato(P.a)}$ y $${dato(P.b)}$.` : r.ref.id ? `Se conocen $${dato('p')}$, el estado de entrada ${r.ref.j + 1} y el rendimiento isoentrópico, $\\eta_s = ${LX(limpio(r.ref.eta * 100))}\\,\\%$.` : `Se conoce $${dato('p')}$ y que ${P.b === 's' ? 'la entropía' : 'la entalpía'} es la misma que en el estado ${r.ref.j + 1} (${P.b === 's' ? 'proceso isoentrópico' : 'estrangulamiento'}):`));
+  if (r.ref && !r.ref.id) B.e(`${P.b}_{${i + 1}} = ${P.b}_{${r.ref.j + 1}} = ${LV(P.b, o[P.b])}`);
+  if (r.ref && r.ref.id) {
+    const { e, id, eta, sube } = r.ref, n = r.ref.j + 1, m = i + 1, lh = (x) => L('h', x), et = LX(fmt(eta, 4).replace(/0+$/, '').replace(/,$/, ''));
+    B.h(`Estado ideal ${m}s: misma entropía que el estado ${n}`);
+    B.p(`Con rendimiento isoentrópico, primero se calcula la salida ideal: el estado ${m}s, a $p = ${LV('p', o.p)}$ y con la entropía de la entrada.`);
+    B.e(`s_{${m}s} = s_{${n}} = ${LV('s', e.s)}`);
+    pasosPar(B, 'ps', id);
+    B.h('Entalpía real a la salida');
+    B.p(sube ? `La presión sube (${n}→${m}), así que es una bomba o un compresor: el trabajo real es mayor que el ideal.` : `La presión baja (${n}→${m}), así que es una turbina: el trabajo real es menor que el ideal.`);
+    B.e(sube ? `\\eta_s = \\frac{h_{${m}s} - h_{${n}}}{h_{${m}} - h_{${n}}} \\;\\Rightarrow\\; h_{${m}} = h_{${n}} + \\frac{h_{${m}s} - h_{${n}}}{\\eta_s} = ${lh(e.h)} + \\frac{${lh(id.h)} - ${lh(e.h)}}{${et}} = ${LV('h', o.h)}`
+      : `\\eta_s = \\frac{h_{${n}} - h_{${m}}}{h_{${n}} - h_{${m}s}} \\;\\Rightarrow\\; h_{${m}} = h_{${n}} - \\eta_s\\,(h_{${n}} - h_{${m}s}) = ${lh(e.h)} - ${et}\\cdot(${lh(e.h)} - ${lh(id.h)}) = ${LV('h', o.h)}`);
+    B.p(`Con $p$ y $h_{${m}}$ se busca el estado real.`);
+  }
+  pasosPar(B, P.base || row.par, o);
   B.h('Resultado');
   B.e(`\\begin{aligned}T &= ${LV('T', o.T)} & p &= ${LV('p', o.p)}\\\\ v &= ${LV('v', o.v)} & u &= ${LV('u', o.u)}\\\\ h &= ${LV('h', o.h)} & s &= ${LV('s', o.s)}` + (o.reg === 4 ? `\\\\ x &= ${L('x', o.x)}` : '') + '\\end{aligned}');
   B.p(`Comprobación: $u = h - p\\,v = ${L('h', o.h)} - ${LX(fsig(o.p * 1000, 6))}\\cdot ${L('v', o.v)} = ${LV('u', o.u)}$ (con p en kPa). Valores exactos de la región ${o.reg} de IAPWS-IF97.`);
   return bl;
 }
+const htmlBloques = (bl) => bl.map((b) => b.t === 'h' ? `<h4>${esc(b.s)}</h4>` : b.t === 'p' ? `<p>${inline(b.s)}</p>` : `<div class="eq">${window.katex ? katex.renderToString(b.s, { displayMode: true, throwOnError: false }) : esc(b.s)}</div>`).join('');
 let texSrc = '';
 const texPar = (x) => x.replace(/<\/?b>/g, '').split('$').map((seg, k) => (k % 2 ? seg : seg.replace(/%/g, '\\%'))).join('$');
 function inline(s) {
@@ -540,8 +591,8 @@ function pintarPasos() {
   $('kpis').innerHTML = o ? [['Fase', faseTxt(o), ''], ['T', F.T(o.T), '°C'], ['p', F.p(o.p), U()], ['h', fmt(o.h, 1), 'kJ/kg'], ['s', fmt(o.s, 4), 'kJ/(kg·K)'], ['v', F.v(o.v), 'm³/kg']].concat(o.reg === 4 ? [['x', F.x(o.x), '']] : []).map(([k, v, u]) => `<div class="kpi"><small>${k}</small><b>${v}${u ? ` <i>${u}</i>` : ''}</b></div>`).join('') : '';
   const bl = construirPasos(i);
   if (!bl.length) { $('pasos').innerHTML = `<p class="hint">${state.rows.length ? 'Este estado no tiene solución: revisa sus datos.' : 'Añade un estado para ver su resolución.'}</p>`; texSrc = ''; return; }
-  $('pasos').innerHTML = bl.map((b) => b.t === 'h' ? `<h4>${esc(b.s)}</h4>` : b.t === 'p' ? `<p>${inline(b.s)}</p>` : `<div class="eq">${window.katex ? katex.renderToString(b.s, { displayMode: true, throwOnError: false }) : esc(b.s)}</div>`).join('');
-  texSrc = bl.map((b) => b.t === 'h' ? `\\subsection*{${b.s}}` : b.t === 'p' ? texPar(b.s) : `\\[\n${b.s}\n\\]`).join('\n\n');
+  $('pasos').innerHTML = htmlBloques(bl);
+  texSrc = bl.map((b) => b.t === 'h' ? `\\subsection*{${b.s.replace(/→/g, '$\\to$').replace(/η_s/g, '$\\eta_s$')}}` : b.t === 'p' ? texPar(b.s) : `\\[\n${b.s}\n\\]`).join('\n\n');
   $('tex-src').value = texSrc;
 }
 
@@ -646,8 +697,8 @@ function pintarBalance() {
     B.p(`El ciclo aprovecha el ${fmt(eta / etaC * 100, 0)} % del rendimiento de Carnot: el calor no entra todo a la temperatura máxima${ok.some((p) => p.etas != null && p.etas < 0.9995) ? ' y hay irreversibilidades en los equipos' : ''}.`);
     if (conM) B.e(`\\dot W_{neto} = \\dot m\\,w_{neto} = ${LX(kw(wn)).replace(' ', '\\,\\mathrm{') + '}'}`);
   }
-  $('pasos-bal').innerHTML = bl.map((b) => b.t === 'h' ? `<h4>${esc(b.s)}</h4>` : b.t === 'p' ? `<p>${inline(b.s)}</p>` : `<div class="eq">${window.katex ? katex.renderToString(b.s, { displayMode: true, throwOnError: false }) : esc(b.s)}</div>`).join('');
-  texBal = bl.map((b) => b.t === 'h' ? `\\subsection*{${b.s}}` : b.t === 'p' ? texPar(b.s) : `\\[\n${b.s}\n\\]`).join('\n\n');
+  $('pasos-bal').innerHTML = htmlBloques(bl);
+  texBal = bl.map((b) => b.t === 'h' ? `\\subsection*{${b.s.replace(/→/g, '$\\to$').replace(/η_s/g, '$\\eta_s$')}}` : b.t === 'p' ? texPar(b.s) : `\\[\n${b.s}\n\\]`).join('\n\n');
   $('tex-bal').value = texBal;
 }
 $('tbal').addEventListener('change', (ev) => { const k = ev.target.dataset.k; if (k == null) return; state.tipos[+k] = ev.target.value; pintarBalance(); });
@@ -662,14 +713,25 @@ $('copiar-bal').addEventListener('click', async (ev) => {
 $('ted').addEventListener('input', (ev) => {
   const t = ev.target, i = +t.dataset.i, c = t.dataset.c;
   if (!state.rows[i] || !c) return;
-  state.rows[i][c] = t.value;
+  const r = state.rows[i], antes = PARES[r.par];
+  r[c] = t.value;
+  if (c === 'par') {
+    const P = PARES[r.par], o = resueltos[i] && resueltos[i].o;
+    // al pasar a un par con referencia se propone el estado anterior; al volver, el valor que tenía
+    if (P.base && !antes.base) r.b = i > 0 ? String(i) : '';
+    if (!P.base && antes.base) r.b = o ? limpio(P.b === 'T' ? o.T - K : P.b === 'x' ? (o.reg === 4 ? o.x : 1) : o[P.b]) : '';
+    if (r.par === 'pis') r.c ||= '85'; else delete r.c;
+  }
   if (c === 'par') { pintarTabla(); const nx = $(`r${i}-a`); if (nx) nx.focus(); }
   state.ver = i;
   calcular();
 });
 $('ted').addEventListener('click', (ev) => {
   const d = ev.target.closest('[data-del]'); if (!d) return;
-  state.rows.splice(+d.dataset.del, 1); state.tipos = [];
+  const q = +d.dataset.del + 1;
+  state.rows.splice(q - 1, 1);
+  for (const r of state.rows) if (PARES[r.par].base) { const n = num(r.b); if (n === q) r.b = ''; else if (n > q) r.b = String(n - 1); }
+  state.tipos = [];
   if (state.ver >= state.rows.length) state.ver = Math.max(0, state.rows.length - 1);
   pintarTabla(); calcular();
 });
@@ -687,7 +749,7 @@ $('up').addEventListener('change', (ev) => {
   for (const r of state.rows) { const P = PARES[r.par]; if (P.a === 'p') { const v = num(r.a); if (isFinite(v)) r.a = limpio(v * f); } }
   state.unit = nuevo; pintarTabla(); calcular();
 });
-$('ej').addEventListener('change', (ev) => { if (!ev.target.value) return; cargarEjemplo(ev.target.value); ev.target.value = ''; sincronizar(); pintarTabla(); calcular(); });
+$('ej').addEventListener('change', (ev) => { const n = ev.target.value; if (!n) return; X.cambiar(() => { cargarEjemplo(n); sincronizar(); pintarTabla(); calcular(); }, true); ev.target.value = ''; });
 $('vista').addEventListener('change', (ev) => { state.vista = ev.target.value; guardar(); pin = null; lect.hidden = true; dibujar(); });
 $('unir').addEventListener('change', (ev) => { state.unir = ev.target.value; pintarBalance(); dibujar(); });
 for (const k of ['p', 'x', 'h', 'v']) $('o-' + k).addEventListener('change', (ev) => { state.op[k] = ev.target.checked; guardar(); dibujar(); });
@@ -705,11 +767,42 @@ function sincronizar() {
   $('nota-ej').textContent = state.ej && notas[state.ej] ? ejemplo(state.ej).nota : '';
 }
 
+// ---------- informe en PDF, enlace y copia de los datos ----------
+function descripcion(r) {
+  const P = PARES[r.par], u = (k) => (unidad(k) ? ' ' + unidad(k) : ''), c = (v) => esc(String(v).replace('.', ','));
+  const a = `${P.a} = ${c(r.a)}${u(P.a)}`;
+  if (r.par === 'pis') return `${a}; desde el estado ${c(r.b)} con η<sub>s</sub> = ${c(r.c)} %`;
+  if (P.base) return `${a}; misma ${P.b} que el estado ${c(r.b)}`;
+  return `${a}; ${P.b} = ${c(r.b)}${u(P.b)}`;
+}
+Informe.boton($('acciones'), () => {
+  if (!D.listo) return 'Espera a que termine el cálculo.';
+  if (!resueltos.some((r) => r.o)) return 'Añade al menos un estado válido antes de exportar.';
+  const pasos = document.createElement('div');
+  // solo los estados resueltos, uno detrás de otro
+  pasos.innerHTML = resueltos.map((_, i) => htmlBloques(construirPasos(i))).join('');
+  const md = num(state.mdot), bal = $('pasos-bal').childElementCount > 0;
+  return {
+    titulo: 'Estados del agua', nombre: 'vapor', pie: 'las tablas de vapor',
+    filas: [['Unidad de presión', U() + ' (absoluta)'], ['Estados', state.rows.map((r, i) => `${i + 1}. ${descripcion(r)}`).join('<br>')]].concat(md > 0 ? [['Caudal', `ṁ = ${esc(state.mdot)} kg/s`]] : []),
+    figuras: [[svg, 'Diagrama temperatura-entropía']], tituloFiguras: 'Diagrama',
+    tablas: [['Propiedades de los estados', $('tres')]].concat(bal ? [['Balance', $('tbal')]] : []),
+    kpis: bal ? [$('bal-kpis')] : [$('kpis')],
+    pasos: [['Balance paso a paso', $('pasos-bal')], ['Resolución de cada estado', pasos]],
+  };
+});
+const X = Extras.iniciar({
+  clave: 'vapor-v1', barra: $('acciones'), estado: () => state, valido: valida, poner: (d) => { cacheProc.clear(); pin = null; lect.hidden = true; start(d); },
+  huella: (d) => ({ rows: d.rows, unit: d.unit, unir: d.unir, tipos: d.tipos, mdot: d.mdot }), vacio: (d) => !d.rows.length,
+});
+
 function start(d) {
   state = DEF();
   if (!d || !Array.isArray(d.rows)) d = guardado();
   if (d && Array.isArray(d.rows)) Object.assign(state, d, { op: { ...state.op, ...(d.op || {}) }, tipos: Array.isArray(d.tipos) ? d.tipos : [] });
   else cargarEjemplo('rankine');
+  // un ejemplo guardado sin tocar no cuenta como datos propios
+  if (state.ej && JSON.stringify(state.rows) === JSON.stringify(filasDe(ejemplo(state.ej)))) X.marcarEjemplo();
   sincronizar(); pintarTabla();
   resueltos = state.rows.map(() => ({ err: '…' }));
   dibujar();

@@ -315,7 +315,7 @@ for (const k of CAMPOS) {
     calcular();
   });
 }
-$('ej').addEventListener('change', (ev) => { if (!ev.target.value) return; cargarEjemplo(ev.target.value); ev.target.value = ''; sincronizar(); calcular(); });
+$('ej').addEventListener('change', (ev) => { const n = ev.target.value; if (!n) return; X.cambiar(() => { cargarEjemplo(n); sincronizar(); calcular(); }, true); ev.target.value = ''; });
 for (const k of ['aux', 'area', 'log']) $('o-' + k).addEventListener('change', (ev) => { state.op[k] = ev.target.checked; guardar(); dibujarTodo(); });
 $('test').addEventListener('click', (ev) => { const tr = ev.target.closest('tr[data-n]'); if (!tr) return; selN = selN === tr.dataset.n ? null : tr.dataset.n; document.querySelectorAll('#test tr').forEach((t) => t.classList.toggle('sel', t.dataset.n === selN)); dibujarTodo(); });
 $('copiar-tex').addEventListener('click', async (ev) => {
@@ -325,11 +325,34 @@ $('copiar-tex').addEventListener('click', async (ev) => {
   catch (e) { const t = $('tex-src'); t.hidden = false; t.focus(); t.select(); b.textContent = 'Selecciona y copia'; }
 });
 
+// ---------- informe en PDF, enlace y copia de los datos ----------
+const valida = (d) => !!(d && d.f && typeof d.f === 'object' && C.NOMBRES[d.ciclo] && KP[d.f.up || 'kPa'] && CAMPOS.every((k) => d.f[k] === undefined || typeof d.f[k] === 'string')
+  && ['K', 'C', undefined].includes(d.f.tu) && ['q', 'T3', 'rp', undefined].includes(d.f.motto) && ['rc', 'q', 'T3', undefined].includes(d.f.mdie));
+Informe.boton($('acciones'), () => {
+  if (!sol) return 'Corrige los datos antes de exportar.';
+  const filas = [['Ciclo', C.NOMBRES[state.ciclo]]];
+  for (const k of CAMPOS) {
+    const el = $(k), lab = document.querySelector(`label[for="${k}"]`);
+    if (!el || el.closest('[hidden]') || !el.value || ['up', 'tu', 'motto', 'mdie', 'mmix'].includes(k) || (k === 'tiempos' && !(num(state.f.rpm) > 0))) continue;
+    filas.push([lab.innerHTML, esc(el.tagName === 'SELECT' ? el.selectedOptions[0].text : el.value.replace('.', ','))]);
+  }
+  return {
+    titulo: `Ciclo ${C.NOMBRES[state.ciclo]}`, nombre: `ciclo-${state.ciclo}`, pie: 'la calculadora de ciclos de aire', filas,
+    kpis: [$('kpis')], tablas: [['Estados', $('test')], ['Procesos', $('tproc')]],
+    figuras: [[FIG.pv.svg, 'Diagrama p-v', 480], [FIG.ts.svg, 'Diagrama T-s', 480]],
+    pasos: [['Resolución paso a paso', $('pasos')]],
+  };
+});
+const X = Extras.iniciar({ clave: 'aire-v1', barra: $('acciones'), estado: () => state, valido: valida, poner: (d) => start(d), huella: (d) => ({ ciclo: d.ciclo, f: d.f }) });
+
 function start(d) {
   state = DEF();
-  if (!d || !d.f) { try { d = JSON.parse(localStorage.getItem('aire-v1') || 'null'); } catch (e) { d = null; } }
+  if (!d || !d.f) { try { d = JSON.parse(localStorage.getItem('aire-v1') || 'null'); } catch (e) { d = null; } if (!valida(d)) d = null; }
   if (d && d.f && EJ.otto) Object.assign(state, { ciclo: d.ciclo || 'otto', f: { ...BASE, ...d.f }, op: { ...state.op, ...(d.op || {}) }, ej: d.ej || '' });
   else cargarEjemplo('otto');
+  // un ejemplo guardado sin tocar no cuenta como datos propios
+  const e = EJ[state.ej];
+  if (e && e.ciclo === state.ciclo && JSON.stringify(state.f) === JSON.stringify({ ...BASE, ...e.f })) X.marcarEjemplo();
   sincronizar(); calcular();
 }
 window.claude?.hot?.snapshot?.(() => state);

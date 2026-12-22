@@ -12,6 +12,10 @@ const PARES = {
   ph: { n: 'p y h', a: 'p', b: 'h' },
   ps: { n: 'p y s', a: 'p', b: 's' },
   Ts: { n: 'T y s', a: 'T', b: 's' },
+  // El segundo dato sale de otro estado: r.b es su número y, en pis, r.c el rendimiento isoentrópico en %
+  pse: { n: 'p, misma s', a: 'p', b: 's', base: 'ps' },
+  phe: { n: 'p, misma h', a: 'p', b: 'h', base: 'ph' },
+  pis: { n: 'p, rend. ηs', a: 'p', b: 'h', base: 'ph' },
 };
 const NOMBRE_EC = 'la ecuación de Tillner-Roth y Baehr';
 
@@ -31,11 +35,12 @@ function fsig(x, n) {
 const limpio = (x) => String(parseFloat(x.toPrecision(5))).replace('.', ',');
 let state;
 const guardar = () => { try { localStorage.setItem('r134a-v1', JSON.stringify(state)); } catch (e) { /* sin almacenamiento */ } };
+const valida = (d) => !!(d && Array.isArray(d.rows) && FP[d.unit] && d.rows.every((r) => r && PARES[r.par]) && (!d.tipos || Array.isArray(d.tipos)));
 // Último trabajo guardado en este navegador, o null si no hay o no es válido
 function guardado() {
   try {
     const d = JSON.parse(localStorage.getItem('r134a-v1') || 'null');
-    return d && Array.isArray(d.rows) && FP[d.unit] && d.rows.every((r) => r && PARES[r.par]) ? d : null;
+    return valida(d) ? d : null;
   } catch (e) { return null; }
 }
 const U = () => state.unit;
@@ -57,30 +62,25 @@ const DEF = () => ({ unit: 'kPa', ref: 'ASHRAE', rows: [], vista: 'full', unir: 
 
 function ejemplo(nombre) {
   const kp = (pkPa) => limpio(pkPa / (FP[state.unit] * 1000));
-  const sat = (p, x) => W.mezcla(W.satP(p), x);
   if (nombre === 'ideal') {
-    const s1 = sat(0.14, 1).s, h3 = sat(0.8, 0).h;
-    return { rows: [['px', kp(140), '1'], ['ps', kp(800), dec(s1, 5)], ['px', kp(800), '0'], ['ph', kp(140), dec(h3, 2)]], unir: 'ciclo', tipos: [], mtipo: 'm', mdot: '0,05', nota: 'Ejemplo (Çengel, ejemplo 11-1): frigorífico ideal de compresión de vapor entre 0,14 y 0,8 MPa con ṁ = 0,05 kg/s. 1 vapor saturado a la entrada del compresor, 1→2 compresión isoentrópica, 2→3 condensador hasta líquido saturado, 3→4 válvula (h constante) y 4→1 evaporador.' };
+    return { rows: [['px', kp(140), '1'], ['pse', kp(800), '1'], ['px', kp(800), '0'], ['phe', kp(140), '3']], unir: 'ciclo', tipos: [], mtipo: 'm', mdot: '0,05', nota: 'Ejemplo (Çengel, ejemplo 11-1): frigorífico ideal de compresión de vapor entre 0,14 y 0,8 MPa con ṁ = 0,05 kg/s. 1 vapor saturado a la entrada del compresor, 1→2 compresión isoentrópica, 2→3 condensador hasta líquido saturado, 3→4 válvula (h constante) y 4→1 evaporador.' };
   }
   if (nombre === 'real') {
-    const h3 = W.pt(26 + K, 0.72).h;
-    return { rows: [['pT', kp(140), '-10'], ['pT', kp(800), '50'], ['pT', kp(720), '26'], ['ph', kp(150), dec(h3, 2)]], unir: 'ciclo', tipos: ['adiab', 'calor', 'valv', 'calor'], mtipo: 'm', mdot: '0,05', nota: 'Ejemplo (Çengel, ejemplo 11-2): ciclo real con ṁ = 0,05 kg/s. El vapor entra al compresor recalentado a 0,14 MPa y −10 °C y sale a 0,8 MPa y 50 °C; sale del condensador a 0,72 MPa y 26 °C (subenfriado) y se estrangula hasta 0,15 MPa. Como hay caídas de presión en las tuberías, los tipos de equipo se han elegido a mano en la tabla del balance.' };
+    return { rows: [['pT', kp(140), '-10'], ['pT', kp(800), '50'], ['pT', kp(720), '26'], ['phe', kp(150), '3']], unir: 'ciclo', tipos: ['adiab', 'calor', 'valv', 'calor'], mtipo: 'm', mdot: '0,05', nota: 'Ejemplo (Çengel, ejemplo 11-2): ciclo real con ṁ = 0,05 kg/s. El vapor entra al compresor recalentado a 0,14 MPa y −10 °C y sale a 0,8 MPa y 50 °C; sale del condensador a 0,72 MPa y 26 °C (subenfriado) y se estrangula hasta 0,15 MPa. Como hay caídas de presión en las tuberías, los tipos de equipo se han elegido a mano en la tabla del balance.' };
   }
   if (nombre === 'subenf') {
     const pL = W.psat(-10 + K), pH = W.psat(40 + K);
-    const o1 = W.pt(-5 + K, pL), h2s = W.pY(pH, 's', o1.s).h, h2 = o1.h + (h2s - o1.h) / 0.8, h3 = W.pt(35 + K, pH).h;
-    return { rows: [['pT', kp(pL * 1000), '-5'], ['ph', kp(pH * 1000), dec(h2, 2)], ['pT', kp(pH * 1000), '35'], ['ph', kp(pL * 1000), dec(h3, 2)]], unir: 'ciclo', tipos: [], mtipo: 'QL', mdot: '10', nota: 'Ejemplo: evaporación a −10 °C y condensación a 40 °C (las presiones son las de saturación), 5 K de recalentamiento a la entrada del compresor, 5 K de subenfriamiento a la salida del condensador y compresor de rendimiento isoentrópico 80 %. Se pide una potencia frigorífica de 10 kW: fíjate en el caudal que sale.' };
+    return { rows: [['pT', kp(pL * 1000), '-5'], ['pis', kp(pH * 1000), '1', '80'], ['pT', kp(pH * 1000), '35'], ['phe', kp(pL * 1000), '3']], unir: 'ciclo', tipos: [], mtipo: 'QL', mdot: '10', nota: 'Ejemplo: evaporación a −10 °C y condensación a 40 °C (las presiones son las de saturación), 5 K de recalentamiento a la entrada del compresor, 5 K de subenfriamiento a la salida del condensador y compresor de rendimiento isoentrópico 80 %. Se pide una potencia frigorífica de 10 kW: fíjate en el caudal que sale.' };
   }
   if (nombre === 'bomba') {
-    const s1 = sat(0.2, 1).s, h3 = sat(1.2, 0).h;
-    return { rows: [['px', kp(200), '1'], ['ps', kp(1200), dec(s1, 5)], ['px', kp(1200), '0'], ['ph', kp(200), dec(h3, 2)]], unir: 'ciclo', tipos: [], mtipo: 'QH', mdot: '12', nota: 'Ejemplo: bomba de calor ideal que evapora a 200 kPa (unos −10 °C, calor tomado del aire exterior) y condensa a 1,2 MPa (unos 46 °C) para dar 12 kW de calefacción. Lo útil es el calor cedido en el condensador: mira el COP de bomba de calor.' };
+    return { rows: [['px', kp(200), '1'], ['pse', kp(1200), '1'], ['px', kp(1200), '0'], ['phe', kp(200), '3']], unir: 'ciclo', tipos: [], mtipo: 'QH', mdot: '12', nota: 'Ejemplo: bomba de calor ideal que evapora a 200 kPa (unos −10 °C, calor tomado del aire exterior) y condensa a 1,2 MPa (unos 46 °C) para dar 12 kW de calefacción. Lo útil es el calor cedido en el condensador: mira el COP de bomba de calor.' };
   }
-  const h1 = sat(0.8, 0).h;
-  return { rows: [['px', kp(800), '0'], ['ph', kp(140), dec(h1, 2)]], unir: 'orden', tipos: [], mtipo: 'm', mdot: '', nota: 'Ejemplo: líquido saturado a 0,8 MPa que atraviesa la válvula de expansión hasta 0,14 MPa. La entalpía se conserva (1→2 es una vertical en el diagrama p-h) y parte del líquido se evapora: el título a la salida es el vapor «flash» que no sirve para enfriar.' };
+  return { rows: [['px', kp(800), '0'], ['phe', kp(140), '1']], unir: 'orden', tipos: [], mtipo: 'm', mdot: '', nota: 'Ejemplo: líquido saturado a 0,8 MPa que atraviesa la válvula de expansión hasta 0,14 MPa. La entalpía se conserva (1→2 es una vertical en el diagrama p-h) y parte del líquido se evapora: el título a la salida es el vapor «flash» que no sirve para enfriar.' };
 }
+const filasDe = (e) => e.rows.map(([par, a, b, c]) => (c ? { par, a, b, c } : { par, a, b }));
 function cargarEjemplo(nombre) {
   const e = ejemplo(nombre);
-  state.rows = e.rows.map(([par, a, b]) => ({ par, a, b }));
+  state.rows = filasDe(e);
   state.unir = e.unir; state.ver = 0; state.ej = nombre; state.tipos = e.tipos.slice(); state.mtipo = e.mtipo; state.mdot = e.mdot;
 }
 
@@ -110,6 +110,39 @@ function resolver(r) {
   }
   if (!o || o.err) return { err: 'Estado fuera del rango de la calculadora' + (o && o.err ? ': ' + o.err + '.' : '.') };
   return { o };
+}
+// Resuelve todas las filas; las que se apoyan en otro estado esperan a que ese esté resuelto
+function resolverTodo() {
+  const res = [], pila = [];
+  const fila = (k) => {
+    if (res[k]) return res[k];
+    const r = state.rows[k], P = PARES[r.par];
+    if (!P.base) { try { res[k] = resolver(r); } catch (e) { res[k] = { err: 'No se pudo calcular este estado.' }; } return res[k]; }
+    if (pila.includes(k)) return { err: 'Estos estados se apoyan unos en otros en círculo: define uno de ellos con sus propios datos.' };
+    pila.push(k);
+    let x;
+    try { x = conReferencia(r, k, fila); } catch (e) { x = { err: 'No se pudo calcular este estado.' }; }
+    pila.pop();
+    return (res[k] = x);
+  };
+  return state.rows.map((_, k) => fila(k));
+}
+function conReferencia(r, k, fila) {
+  const j = num(r.b) - 1, P = PARES[r.par];
+  if (!state.rows[j]) return { err: 'Elige de qué estado sale el segundo dato.' };
+  if (j === k) return { err: 'Un estado no puede apoyarse en sí mismo.' };
+  const e = fila(j);
+  if (!e.o) return { err: /círculo/.test(e.err) ? e.err : `Depende del estado ${j + 1}, que no está resuelto.` };
+  if (r.par !== 'pis') { const x = resolver({ par: P.base, a: r.a, b: e.o[P.b] }); return x.o ? { o: x.o, ref: { j, e: e.o } } : x; }
+  const n = num(r.c);
+  if (!isFinite(n)) return { err: 'Falta el rendimiento isoentrópico η_s, en %.' };
+  if (!(n > 1 && n <= 100)) return { err: 'Escribe η_s en %, mayor que 1 y hasta 100 (por ejemplo, 85).' };
+  const id = resolver({ par: 'ps', a: r.a, b: e.o.s });
+  if (!id.o) return id;
+  if (Math.abs(id.o.p - e.o.p) < 1e-6 * e.o.p) return { err: `La presión debe ser distinta de la del estado ${j + 1}.` };
+  const sube = id.o.p > e.o.p, dh = id.o.h - e.o.h, h = e.o.h + (sube ? dh / (n / 100) : dh * (n / 100));
+  const x = resolver({ par: 'ph', a: r.a, b: h });
+  return x.o ? { o: x.o, ref: { j, e: e.o, id: id.o, eta: n / 100, sube } } : x;
 }
 function faseTxt(o) {
   if (o.reg === 4) return o.x <= 0 ? 'Líquido saturado' : o.x >= 1 ? 'Vapor saturado' : 'Mezcla';
@@ -339,12 +372,13 @@ lect.addEventListener('click', (ev) => {
 });
 
 // ---------- tablas ----------
+const celRef = (r, i) => `<td><label for="r${i}-b">${r.par === 'pis' ? 'desde estado' : r.par === 'pse' ? 's del estado' : 'h del estado'}</label><select id="r${i}-b" data-i="${i}" data-c="b"><option value="">—</option>${state.rows.map((_, j) => (j === i ? '' : `<option value="${j + 1}"${num(r.b) === j + 1 ? ' selected' : ''}>${j + 1}</option>`)).join('')}</select>${r.par === 'pis' ? `<label for="r${i}-c" style="margin-top:6px">η<sub>s</sub> (%)</label><input id="r${i}-c" data-i="${i}" data-c="c" type="text" inputmode="decimal" value="${esc(r.c || '')}">` : ''}</td>`;
 function pintarTabla() {
   const ops = Object.entries(PARES).map(([k, p]) => `<option value="${k}">${p.n}</option>`).join('');
   const cel = (k, i, c, v) => `<td><label for="r${i}-${c}">${k}${unidad(k) ? ' (' + unidad(k) + ')' : ''}</label><input id="r${i}-${c}" data-i="${i}" data-c="${c}" type="text" inputmode="decimal" value="${esc(v)}"></td>`;
   $('ted').innerHTML = '<tr><th>Nº</th><th>Datos</th><th>Dato 1</th><th>Dato 2</th><th></th></tr>' + state.rows.map((r, i) => {
     const P = PARES[r.par];
-    return `<tr><td>${i + 1}</td><td class="par"><label for="r${i}-par">Par</label><select id="r${i}-par" data-i="${i}" data-c="par">${ops.replace(`value="${r.par}"`, `value="${r.par}" selected`)}</select></td>${cel(P.a, i, 'a', r.a)}${cel(P.b, i, 'b', r.b)}<td><button class="del" type="button" data-del="${i}" aria-label="Quitar estado ${i + 1}">×</button></td></tr><tr class="rerr" id="err${i}" hidden><td></td><td colspan="4"></td></tr>`;
+    return `<tr><td>${i + 1}</td><td class="par"><label for="r${i}-par">Par</label><select id="r${i}-par" data-i="${i}" data-c="par">${ops.replace(`value="${r.par}"`, `value="${r.par}" selected`)}</select></td>${cel(P.a, i, 'a', r.a)}${P.base ? celRef(r, i) : cel(P.b, i, 'b', r.b)}<td><button class="del" type="button" data-del="${i}" aria-label="Quitar estado ${i + 1}">×</button></td></tr><tr class="rerr" id="err${i}" hidden><td></td><td colspan="4"></td></tr>`;
   }).join('');
 }
 function pintarResultados() {
@@ -359,7 +393,7 @@ function pintarResultados() {
 }
 function calcular() {
   if (state.ver >= state.rows.length) state.ver = Math.max(0, state.rows.length - 1);
-  resueltos = state.rows.map((r) => { try { return resolver(r); } catch (e) { return { err: 'No se pudo calcular este estado.' }; } });
+  resueltos = resolverTodo();
   pintarResultados();
   pintarPasos();
   pintarBalance();
@@ -468,26 +502,20 @@ function liquidoY(B, o, k) {
   B.e(`\\begin{aligned}T &\\approx ${LV('T', it)}\\\\ ${otra} &\\approx ${otra}_f = ${LV(otra, io)}\\\\ v &\\approx v_f = ${LV('v', iv)}\\end{aligned}`);
   B.p(`Valor exacto con ${NOMBRE_EC}: $T = ${LV('T', o.T)}$, $${otra} = ${LV(otra, o[otra])}$, $v = ${LV('v', o.v)}$. La aproximación se desvía ${fmt(Math.abs(it - o.T), 2)} °C en la temperatura.`);
 }
-function construirPasos(i) {
-  const bl = [];
-  const B = { h: (s) => bl.push({ t: 'h', s }), p: (s) => bl.push({ t: 'p', s }), e: (s) => bl.push({ t: 'e', s }) };
-  const row = state.rows[i], r = resueltos[i];
-  if (!row || !r || !r.o) return bl;
-  const o = r.o, P = PARES[row.par];
-  const dato = (k) => (k === 'p' ? `p = ${LV('p', o.p)}` : k === 'T' ? `T = ${LV('T', o.T)}` : `${k} = ${LV(k, num(k === P.a ? row.a : row.b))}`);
-  B.h(`Estado ${i + 1}: datos`);
-  B.p(`Se conocen $${dato(P.a)}$ y $${dato(P.b)}$. Entalpía y entropía con la referencia ${state.ref === 'IIR' ? 'IIR (h = 200 kJ/kg y s = 1 kJ/(kg·K) en el líquido saturado a 0 °C)' : 'ASHRAE (h = 0 y s = 0 en el líquido saturado a −40 °C, como en las tablas de Çengel)'}.`);
+// Fase, tabla e interpolación según el par de datos conocido
+function pasosPar(B, par, o) {
+  const P = PARES[par];
   const pcL = `p_c = ${LV('p', W.pc)}`, TcL = `T_c = 101{,}03\\,{}^{\\circ}\\mathrm{C}`;
-  if (row.par === 'px' || row.par === 'Tx') {
-    const sat = row.par === 'px' ? W.satP(o.p) : W.satT(o.T);
+  if (par === 'px' || par === 'Tx') {
+    const sat = par === 'px' ? W.satP(o.p) : W.satT(o.T);
     B.h('Fase');
-    B.p(`Al dar el título, el estado está en la campana de saturación (${o.x <= 0 ? 'x = 0: líquido saturado' : o.x >= 1 ? 'x = 1: vapor saturado' : 'mezcla líquido-vapor'}). ` + (row.par === 'px' ? 'La temperatura es la de saturación a esa presión:' : 'La presión es la de saturación a esa temperatura:'));
-    B.e(row.par === 'px' ? `T = T_{sat}(${LV('p', o.p)}) = ${LV('T', sat.T)}` : `p = p_{sat}(${LV('T', o.T)}) = ${LV('p', sat.p)}`);
-    B.h(row.par === 'px' ? 'Tabla de saturación (por presiones)' : 'Tabla de saturación (por temperaturas)');
+    B.p(`Al dar el título, el estado está en la campana de saturación (${o.x <= 0 ? 'x = 0: líquido saturado' : o.x >= 1 ? 'x = 1: vapor saturado' : 'mezcla líquido-vapor'}). ` + (par === 'px' ? 'La temperatura es la de saturación a esa presión:' : 'La presión es la de saturación a esa temperatura:'));
+    B.e(par === 'px' ? `T = T_{sat}(${LV('p', o.p)}) = ${LV('T', sat.T)}` : `p = p_{sat}(${LV('T', o.T)}) = ${LV('p', sat.p)}`);
+    B.h(par === 'px' ? 'Tabla de saturación (por presiones)' : 'Tabla de saturación (por temperaturas)');
     B.e(tablaSat(sat));
     B.h('Propiedades de la mezcla');
     B.e(mezclaEqs(sat, o));
-  } else if (row.par === 'pT') {
+  } else if (par === 'pT') {
     B.h('Fase');
     if (o.p < W.pc) {
       const Ts = W.Tsat(o.p), liq = o.T < Ts;
@@ -509,7 +537,7 @@ function construirPasos(i) {
       B.h('Tabla a esa presión');
       if (t) interpT(B, filas, t, o, 'T');
     }
-  } else if (row.par === 'ph' || row.par === 'ps') {
+  } else if (par === 'ph' || par === 'ps') {
     const k = P.b, val = o[k];
     B.h('Fase');
     if (o.p < W.pc) {
@@ -539,7 +567,7 @@ function construirPasos(i) {
       B.h('Tabla a esa presión');
       if (t) interpT(B, filas, t, o, k);
     }
-  } else if (row.par === 'Ts') {
+  } else if (par === 'Ts') {
     B.h('Fase');
     if (o.T < W.Tc) {
       const sat = W.satT(o.T);
@@ -567,6 +595,30 @@ function construirPasos(i) {
       if (t) interpP(B, filas, t, o); else B.p('El valor queda fuera de las presiones de la tabla.');
     }
   }
+}
+function construirPasos(i) {
+  const bl = [];
+  const B = { h: (s) => bl.push({ t: 'h', s }), p: (s) => bl.push({ t: 'p', s }), e: (s) => bl.push({ t: 'e', s }) };
+  const row = state.rows[i], r = resueltos[i];
+  if (!row || !r || !r.o) return bl;
+  const o = r.o, P = PARES[row.par];
+  const dato = (k) => (k === 'p' ? `p = ${LV('p', o.p)}` : k === 'T' ? `T = ${LV('T', o.T)}` : `${k} = ${LV(k, P.base ? o[k] : num(k === P.a ? row.a : row.b))}`);
+  B.h(`Estado ${i + 1}: datos`);
+  B.p((!r.ref ? `Se conocen $${dato(P.a)}$ y $${dato(P.b)}$.` : r.ref.id ? `Se conocen $${dato('p')}$, el estado de entrada ${r.ref.j + 1} y el rendimiento isoentrópico, $\\eta_s = ${LX(limpio(r.ref.eta * 100))}\\,\\%$.` : `Se conoce $${dato('p')}$ y que ${P.b === 's' ? 'la entropía' : 'la entalpía'} es la misma que en el estado ${r.ref.j + 1} (${P.b === 's' ? 'proceso isoentrópico' : 'estrangulamiento'}):`) + ` Entalpía y entropía con la referencia ${state.ref === 'IIR' ? 'IIR (h = 200 kJ/kg y s = 1 kJ/(kg·K) en el líquido saturado a 0 °C)' : 'ASHRAE (h = 0 y s = 0 en el líquido saturado a −40 °C, como en las tablas de Çengel)'}.`);
+  if (r.ref && !r.ref.id) B.e(`${P.b}_{${i + 1}} = ${P.b}_{${r.ref.j + 1}} = ${LV(P.b, o[P.b])}`);
+  if (r.ref && r.ref.id) {
+    const { e, id, eta, sube } = r.ref, n = r.ref.j + 1, m = i + 1, lh = (x) => L('h', x), et = LX(fmt(eta, 4).replace(/0+$/, '').replace(/,$/, ''));
+    B.h(`Estado ideal ${m}s: misma entropía que el estado ${n}`);
+    B.p(`Con rendimiento isoentrópico, primero se calcula la salida ideal: el estado ${m}s, a $p = ${LV('p', o.p)}$ y con la entropía de la entrada.`);
+    B.e(`s_{${m}s} = s_{${n}} = ${LV('s', e.s)}`);
+    pasosPar(B, 'ps', id);
+    B.h('Entalpía real a la salida');
+    B.p(sube ? `La presión sube (${n}→${m}), así que es una bomba o un compresor: el trabajo real es mayor que el ideal.` : `La presión baja (${n}→${m}), así que es una turbina: el trabajo real es menor que el ideal.`);
+    B.e(sube ? `\\eta_s = \\frac{h_{${m}s} - h_{${n}}}{h_{${m}} - h_{${n}}} \\;\\Rightarrow\\; h_{${m}} = h_{${n}} + \\frac{h_{${m}s} - h_{${n}}}{\\eta_s} = ${lh(e.h)} + \\frac{${lh(id.h)} - ${lh(e.h)}}{${et}} = ${LV('h', o.h)}`
+      : `\\eta_s = \\frac{h_{${n}} - h_{${m}}}{h_{${n}} - h_{${m}s}} \\;\\Rightarrow\\; h_{${m}} = h_{${n}} - \\eta_s\\,(h_{${n}} - h_{${m}s}) = ${lh(e.h)} - ${et}\\cdot(${lh(e.h)} - ${lh(id.h)}) = ${LV('h', o.h)}`);
+    B.p(`Con $p$ y $h_{${m}}$ se busca el estado real.`);
+  }
+  pasosPar(B, P.base || row.par, o);
   B.h('Resultado');
   B.e(`\\begin{aligned}T &= ${LV('T', o.T)} & p &= ${LV('p', o.p)}\\\\ v &= ${LV('v', o.v)} & u &= ${LV('u', o.u)}\\\\ h &= ${LV('h', o.h)} & s &= ${LV('s', o.s)}` + (o.reg === 4 ? `\\\\ x &= ${L('x', o.x)}` : '') + '\\end{aligned}');
   B.p(`Comprobación: $u = h - p\\,v = ${L('h', o.h)} - ${LX(fsig(o.p * 1000, 6))}\\cdot ${L('v', o.v)} = ${LV('u', o.u)}$ (con p en kPa). Valores exactos de ${NOMBRE_EC}.`);
@@ -577,7 +629,7 @@ function inline(s) {
   return s.split('$').map((seg, k) => (k % 2 ? (window.katex ? katex.renderToString(seg, { throwOnError: false }) : esc(seg)) : seg)).join('');
 }
 const htmlBloques = (bl) => bl.map((b) => b.t === 'h' ? `<h4>${esc(b.s)}</h4>` : b.t === 'p' ? `<p>${inline(b.s)}</p>` : `<div class="eq">${window.katex ? katex.renderToString(b.s, { displayMode: true, throwOnError: false }) : esc(b.s)}</div>`).join('');
-const texBloques = (bl) => bl.map((b) => b.t === 'h' ? `\\subsection*{${b.s.replace(/→/g, '$\\to$')}}` : b.t === 'p' ? b.s.replace(/<\/?b>/g, '').split('$').map((seg, k) => (k % 2 ? seg : seg.replace(/%/g, '\\%').replace(/·/g, '$\\cdot$'))).join('$') : `\\[\n${b.s}\n\\]`).join('\n\n');
+const texBloques = (bl) => bl.map((b) => b.t === 'h' ? `\\subsection*{${b.s.replace(/→/g, '$\\to$').replace(/η_s/g, '$\\eta_s$')}}` : b.t === 'p' ? b.s.replace(/<\/?b>/g, '').split('$').map((seg, k) => (k % 2 ? seg : seg.replace(/%/g, '\\%').replace(/·/g, '$\\cdot$'))).join('$') : `\\[\n${b.s}\n\\]`).join('\n\n');
 function pintarPasos() {
   const i = state.ver, r = resueltos[i], o = r && r.o;
   $('kpis').innerHTML = o ? [['Fase', faseTxt(o), ''], ['T', F.T(o.T), '°C'], ['p', F.p(o.p), U()], ['h', fmt(o.h, 1), 'kJ/kg'], ['s', fmt(o.s, 4), 'kJ/(kg·K)'], ['v', F.v(o.v), 'm³/kg']].concat(o.reg === 4 ? [['x', F.x(o.x), '']] : []).map(([k, v, u]) => `<div class="kpi"><small>${k}</small><b>${v}${u ? ` <i>${u}</i>` : ''}</b></div>`).join('') : '';
@@ -745,14 +797,25 @@ $('copiar-bal').addEventListener('click', (ev) => copiar(ev.currentTarget, texBa
 $('ted').addEventListener('input', (ev) => {
   const t = ev.target, i = +t.dataset.i, c = t.dataset.c;
   if (!state.rows[i] || !c) return;
-  state.rows[i][c] = t.value;
+  const r = state.rows[i], antes = PARES[r.par];
+  r[c] = t.value;
+  if (c === 'par') {
+    const P = PARES[r.par], o = resueltos[i] && resueltos[i].o;
+    // al pasar a un par con referencia se propone el estado anterior; al volver, el valor que tenía
+    if (P.base && !antes.base) r.b = i > 0 ? String(i) : '';
+    if (!P.base && antes.base) r.b = o ? limpio(P.b === 'T' ? o.T - K : P.b === 'x' ? (o.reg === 4 ? o.x : 1) : o[P.b]) : '';
+    if (r.par === 'pis') r.c ||= '85'; else delete r.c;
+  }
   if (c === 'par') { pintarTabla(); const nx = $(`r${i}-a`); if (nx) nx.focus(); }
   state.ver = i;
   calcular();
 });
 $('ted').addEventListener('click', (ev) => {
   const d = ev.target.closest('[data-del]'); if (!d) return;
-  state.rows.splice(+d.dataset.del, 1); state.tipos = [];
+  const q = +d.dataset.del + 1;
+  state.rows.splice(q - 1, 1);
+  for (const r of state.rows) if (PARES[r.par].base) { const n = num(r.b); if (n === q) r.b = ''; else if (n > q) r.b = String(n - 1); }
+  state.tipos = [];
   if (state.ver >= state.rows.length) state.ver = Math.max(0, state.rows.length - 1);
   pintarTabla(); calcular();
 });
@@ -787,7 +850,7 @@ $('ref').addEventListener('change', (ev) => {
   $('cargando').textContent = 'Recalculando las líneas del diagrama…';
   setTimeout(() => { precalcular(); $('cargando').textContent = ''; calcular(); }, 20);
 });
-$('ej').addEventListener('change', (ev) => { if (!ev.target.value) return; cargarEjemplo(ev.target.value); ev.target.value = ''; sincronizar(); pintarTabla(); calcular(); });
+$('ej').addEventListener('change', (ev) => { const n = ev.target.value; if (!n) return; X.cambiar(() => { cargarEjemplo(n); sincronizar(); pintarTabla(); calcular(); }, true); ev.target.value = ''; });
 $('vista').addEventListener('change', (ev) => { state.vista = ev.target.value; guardar(); pin = null; lect.hidden = true; dibujar(); });
 $('unir').addEventListener('change', (ev) => { state.unir = ev.target.value; pintarBalance(); dibujar(); });
 for (const k of ['T', 's', 'x', 'v']) $('o-' + k).addEventListener('change', (ev) => { state.op[k] = ev.target.checked; guardar(); dibujar(); });
@@ -799,12 +862,45 @@ function sincronizar() {
   $('nota-ej').textContent = state.ej && ['ideal', 'real', 'subenf', 'bomba', 'valv'].includes(state.ej) ? ejemplo(state.ej).nota : '';
 }
 
+// ---------- informe en PDF, enlace y copia de los datos ----------
+function descripcion(r) {
+  const P = PARES[r.par], u = (k) => (unidad(k) ? ' ' + unidad(k) : ''), c = (v) => esc(String(v).replace('.', ','));
+  const a = `${P.a} = ${c(r.a)}${u(P.a)}`;
+  if (r.par === 'pis') return `${a}; desde el estado ${c(r.b)} con η<sub>s</sub> = ${c(r.c)} %`;
+  if (P.base) return `${a}; misma ${P.b} que el estado ${c(r.b)}`;
+  return `${a}; ${P.b} = ${c(r.b)}${u(P.b)}`;
+}
+Informe.boton($('acciones'), () => {
+  if (!D.listo) return 'Espera a que termine el cálculo.';
+  if (!resueltos.some((r) => r.o)) return 'Añade al menos un estado válido antes de exportar.';
+  const pasos = document.createElement('div');
+  // solo los estados resueltos, uno detrás de otro
+  pasos.innerHTML = resueltos.map((_, i) => htmlBloques(construirPasos(i))).join('');
+  const md = num(state.mdot), bal = $('pasos-bal').childElementCount > 0;
+  return {
+    titulo: 'Ciclo de R134a', nombre: 'r134a', pie: 'la calculadora de R134a',
+    filas: [['Referencia de h y s', state.ref], ['Estados', state.rows.map((r, i) => `${i + 1}. ${descripcion(r)}`).join('<br>')]].concat(md > 0 ? [['Dato', `${MLAB[state.mtipo]}: ${esc(state.mdot)}`]] : []),
+    figuras: [[svg, 'Diagrama presión-entalpía']], tituloFiguras: 'Diagrama',
+    tablas: [['Propiedades de los estados', $('tres')]].concat(bal ? [['Balance', $('tbal')]] : []),
+    kpis: bal ? [$('bal-kpis')] : [$('kpis')],
+    pasos: [['Balance paso a paso', $('pasos-bal')], ['Resolución de cada estado', pasos]],
+  };
+});
+const X = Extras.iniciar({
+  clave: 'r134a-v1', barra: $('acciones'), estado: () => state, valido: valida, poner: (d) => { cacheProc.clear(); pin = null; lect.hidden = true; start(d); },
+  huella: (d) => ({ rows: d.rows, unit: d.unit, unir: d.unir, tipos: d.tipos, mdot: d.mdot }), vacio: (d) => !d.rows.length,
+});
+
 function start(d) {
   state = DEF();
   if (!d || !Array.isArray(d.rows)) d = guardado();
   if (d && Array.isArray(d.rows)) Object.assign(state, d, { op: { ...state.op, ...(d.op || {}) }, tipos: Array.isArray(d.tipos) ? d.tipos : [] });
-  W.setRef(state.ref === 'IIR' ? 'IIR' : 'ASHRAE');
+  if (state.ref !== 'IIR') state.ref = 'ASHRAE';
+  if (!MLAB[state.mtipo]) state.mtipo = 'm';
+  W.setRef(state.ref);
   if (!(d && Array.isArray(d.rows))) cargarEjemplo('ideal');
+  // un ejemplo guardado sin tocar no cuenta como datos propios
+  if (state.ej && JSON.stringify(state.rows) === JSON.stringify(filasDe(ejemplo(state.ej)))) X.marcarEjemplo();
   sincronizar(); pintarTabla();
   resueltos = state.rows.map(() => ({ err: '…' }));
   dibujar();

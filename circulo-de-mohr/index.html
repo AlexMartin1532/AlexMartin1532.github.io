@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del círculo de Mohr paso a paso (2D y 3D)</title>
+<meta name="description" content="Dibuja el círculo de Mohr y calcula tensiones principales, cortante máximo, giro del elemento, Tresca y von Mises, en tensión plana y triaxial, con la resolución paso a paso, teoría y ejemplo resuelto.">
+<link rel="canonical" href="https://calculadorasingenieria.com/circulo-de-mohr/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del círculo de Mohr paso a paso (2D y 3D)">
+<meta property="og:description" content="Dibuja el círculo de Mohr y calcula tensiones principales, cortante máximo, giro del elemento, Tresca y von Mises, en tensión plana y triaxial, con la resolución paso a paso, teoría y ejemplo resuelto.">
+<meta property="og:url" content="https://calculadorasingenieria.com/circulo-de-mohr/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://calculadorasingenieria.com/comun/vistas/og-mohr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Calculadora del círculo de Mohr">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../comun/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../comun/sitio.css">
+<script src="../comun/tema.js"></script>
+<link href="../comun/fuentes/archivo.css" rel="stylesheet">
+<link rel="stylesheet" href="../comun/katex/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6f6f6f,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--soft:light-dark(#f5f5f5,#181818);--dome:light-dark(#fdecef,#2a1216);--blue:light-dark(#1d4ed8,#7aa2ff);--ora:light-dark(#c25e00,#f0a040);--teal:light-dark(#0e7490,#4fc3d9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{border-top:10px solid var(--ink);padding:22px 0 10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(32px,5.5vw,52px);line-height:1.05;margin:0;font-stretch:112%;font-weight:800;letter-spacing:-.01em}
+h1 span{color:var(--red)}
+.sub{color:var(--grey);margin:8px 0 0;max-width:75ch}
+.sub a{color:var(--ink)}
+main{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:20px;font-stretch:112%;font-weight:800;margin:0 0 10px;border-top:3px solid var(--ink);padding-top:8px}
+label{display:block;font-size:13px;color:var(--grey);margin-bottom:3px}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);background:var(--bg);border-radius:0}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+input[type=range]{border:0;padding:0;accent-color:var(--red);min-height:36px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-bottom:12px}
+.hint{font-size:13px;color:var(--grey);margin:0 0 10px}
+.scroll{overflow-x:auto;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--grey);font-weight:600;text-align:right;padding:4px 6px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+td{padding:6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.res td:first-child,.res th:first-child{text-align:left}
+.res td:first-child{font-weight:700}
+.res td:first-child i{font-style:normal;display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:0}
+.res tr[data-th]{cursor:pointer}.res tr[data-th]:hover td{background:var(--soft)}
+.res tr.sel td{background:var(--dome)}
+.chk{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:12px}
+.chk label{display:flex;gap:8px;align-items:center;margin:0;font-size:15px;color:var(--ink);cursor:pointer;min-height:36px}
+.chk input{width:20px;min-height:20px;accent-color:var(--red)}
+.leg{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:13px;color:var(--grey);margin-bottom:6px}
+.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:currentColor}
+.leg .lr{color:var(--red)}.leg .lb{color:var(--blue)}.leg .lo{color:var(--ora)}.leg .lt{color:var(--teal)}.leg .ld{color:var(--ink)}
+.figs{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:6px}
+.fig{position:relative}
+.fig h3{font-size:14px;margin:0 0 4px;color:var(--grey);font-weight:600}
+svg{display:block;width:100%;overflow:visible;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+svg text{font:12px Archivo,sans-serif;fill:var(--ink)}
+.sv{border:1.5px solid var(--line)}
+#sv-mohr{cursor:crosshair}
+.lect{position:absolute;top:28px;right:8px;background:var(--bg);border:1.5px solid var(--ink);padding:6px 9px;font-size:13px;line-height:1.45;min-width:150px;font-variant-numeric:tabular-nums;pointer-events:none}
+.lect b{font-size:14px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1.5px solid var(--ink);margin:6px 0 0}
+.seg button{min-height:40px;border:0;border-right:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;font-size:14px;padding:0 4px}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.modos{display:grid;grid-template-columns:1fr 1fr;margin-bottom:14px;border:1.5px solid var(--ink)}
+.modos button{min-height:46px;border:0;border-right:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:700;font-size:15px;padding:0 4px}
+.modos button:last-child{border-right:0}
+.modos button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.err{color:var(--red);font-weight:600;border:1.5px solid var(--red);padding:8px 10px;margin:0 0 12px}
+details{border-top:3px solid var(--ink);padding-top:8px;margin-top:18px}
+summary{cursor:pointer;font-weight:800;font-stretch:112%;font-size:20px;min-height:44px}
+.pasos-bar{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
+#copiar-tex{min-height:40px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 12px;font-size:14px}
+#copiar-tex:hover{background:var(--ink);color:var(--bg)}
+#tex-src{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;margin-top:8px}
+.pasos{overflow-x:auto}
+.pasos h4{margin:16px 0 6px;font-size:16px;color:var(--red)}
+.pasos p{margin:4px 0;font-variant-numeric:tabular-nums;max-width:75ch}
+.eq{overflow-x:auto;overflow-y:hidden;margin:6px 0 10px;padding:2px 0}
+.eq .katex-display{margin:0;text-align:left}
+.eq .katex-display>.katex{text-align:left}
+.katex{font-size:1.05em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));column-gap:14px;border-top:3px solid var(--ink);margin:4px 0 12px}
+.kpi{padding:8px 10px 10px 0}
+.kpi b{display:block;white-space:nowrap;font-size:clamp(19px,2vw,25px);font-stretch:112%;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi b i{font-style:normal;font-size:14px;font-weight:600}
+.kpi small{color:var(--grey);font-size:13px}
+.kpi.mal b{color:var(--red)}
+.guia{margin:14px 0 0;border-top:3px solid var(--ink)}
+.guia .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 28px;padding:6px 0 14px}
+.guia h3{font-size:15px;margin:14px 0 4px;color:var(--red);font-weight:800}
+.guia dl{margin:0}.guia dt{font-weight:700;margin-top:8px}.guia dd{margin:2px 0 0;font-size:15px}
+.guia dd span{color:var(--grey)}
+footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding:14px 0 30px}
+</style>
+</head>
+<body>
+<div class="sitebar"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../circulo-de-mohr/" aria-current=page>Mohr</a><a href="../tablas-vapor-agua/">Vapor</a><a href="../ciclo-refrigeracion-r134a/">R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos<span class="largo"> de aire</span></a></nav></div></div>
+<header><div class="wrap">
+  <h1>Círculo de Mohr y tensiones principales <span>paso a paso</span></h1>
+  <p class="sub">Escribe el estado de tensiones de un punto y obtén las tensiones y direcciones principales, el cortante máximo, el elemento girado y los criterios de Tresca y von Mises, con el círculo dibujado y la resolución paso a paso. Arrastra sobre el círculo para girar el elemento. También tienes la <a href="../calculadora-vigas/">calculadora de vigas</a> y la <a href="../calculadora-celosias/">de celosías</a>.</p>
+  <button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><span class="probar-nota">Rellena un problema típico y muestra el resultado, el paso a paso y la exportación.</span>
+</div></header>
+
+<div class="wrap"><details class="guia uso" id="uso">
+  <summary>Cómo usar la calculadora del círculo de Mohr, paso a paso</summary>
+  <ol>
+    <li><b>Elige el tipo de estado</b>«Tensión plana» si solo hay tensiones en el plano xy, como en la superficie de una pieza. «Triaxial (3D)» si conoces las seis componentes.</li>
+    <li><b>Escribe las tensiones</b>Tracción positiva y compresión negativa. τ<sub>xy</sub> es positiva si en la cara derecha del elemento va hacia arriba. Puedes usar coma o punto decimal.</li>
+    <li><b>Elige el eje τ como en clase</b>Positivo hacia abajo o hacia arriba. Los resultados son los mismos; cambia solo el dibujo.</li>
+    <li><b>Gira el elemento</b>Escribe θ, mueve la barra o arrastra el punto X′ sobre el círculo. También puedes pulsar una fila de la tabla «Planos» para ir a ese plano.</li>
+    <li><b>Lee los resultados</b>Arriba están las tensiones principales, el ángulo θ<sub>p1</sub>, el cortante máximo y la tensión de von Mises. Si escribes el límite elástico, sale el coeficiente de seguridad.</li>
+    <li><b>Mira los tres círculos</b>En tensión plana también cuenta σ<sub>z</sub> = 0: el cortante máximo absoluto puede ser mayor que el del plano xy.</li>
+    <li><b>Sigue la resolución</b>Está completa al final. «Copiar LaTeX» se lleva las ecuaciones, «Descargar PDF» genera un informe con todo y «Copiar enlace» crea un enlace que abre este mismo problema.</li>
+  </ol>
+  <p class="uso-nota">Los ángulos en el círculo son el doble que en el elemento. Si prefieres verlo ya relleno, pulsa «Probar con un ejemplo». Tus datos se guardan solos en este navegador.</p>
+</details></div>
+<div class="wrap"><details class="guia" id="guia">
+  <summary>Glosario: qué significa cada opción y cada resultado</summary>
+  <div class="cols">
+  <div>
+    <h3>Estado de tensiones</h3>
+    <dl>
+      <dt>Tensión plana</dt><dd>Solo hay tensiones en el plano xy: σ<sub>z</sub> = τ<sub>xz</sub> = τ<sub>yz</sub> = 0. Es el caso de chapas, paredes delgadas de depósitos, la superficie libre de una pieza o un punto de una viga (σ<sub>x</sub> de la flexión y τ<sub>xy</sub> del cortante o la torsión).</dd>
+      <dt>Triaxial (3D)</dt><dd>Las seis componentes del tensor. Salen tres tensiones principales σ<sub>1</sub> ≥ σ<sub>2</sub> ≥ σ<sub>3</sub>, tres direcciones perpendiculares entre sí y tres círculos de Mohr.</dd>
+      <dt>Signos</dt><dd>σ &gt; 0 es tracción y σ &lt; 0 compresión. τ<sub>xy</sub> &gt; 0 si en la cara de normal +x actúa hacia +y. Es el convenio de la mayoría de los libros.</dd>
+      <dt>θ · giro del elemento</dt><dd>Ángulo entre el eje x y el eje x′ del elemento girado, positivo en sentido antihorario. Puedes escribirlo, moverlo con la barra, arrastrar el punto X′ sobre el círculo o pulsar una fila de la tabla de planos.</dd>
+      <dt>Convenio del eje τ</dt><dd>Con τ positivo hacia abajo (Hibbeler, Gere, Beer) el giro 2θ en el círculo va en el mismo sentido que el giro θ del elemento, que es lo más cómodo. Con τ hacia arriba el dibujo sale reflejado y el sentido se invierte. Los resultados numéricos son los mismos. <span>Beer lo enuncia como «el cortante que hace girar el elemento en sentido horario se dibuja arriba», que da el mismo dibujo.</span></dd>
+      <dt>Unidades</dt><dd>Todas las tensiones en la unidad elegida (también f<sub>y</sub>). Cambiar la unidad solo cambia la etiqueta, no convierte los números.</dd>
+      <dt>Normal n (3D, opcional)</dt><dd>Tres números proporcionales a los cosenos directores del plano que quieres estudiar: (1, 1, 1) es el plano octaédrico. Da σ<sub>n</sub> y τ<sub>n</sub> en ese plano y lo marca en el diagrama.</dd>
+      <dt>f<sub>y</sub> · límite elástico (opcional)</dt><dd>Para el coeficiente de seguridad. Acero S235: 235 MPa, S275: 275, S355: 355; aluminio 6061-T6: unos 275 MPa.</dd>
+    </dl>
+  </div>
+  <div>
+    <h3>Resultados</h3>
+    <dl>
+      <dt>C y R</dt><dd>Centro C = (σ<sub>x</sub> + σ<sub>y</sub>)/2 y radio R = √(((σ<sub>x</sub> − σ<sub>y</sub>)/2)² + τ<sub>xy</sub>²). Cada punto del círculo es una cara del elemento: X es la cara x y Y la cara y, en los extremos de un diámetro.</dd>
+      <dt>Tensiones principales σ<sub>1</sub>, σ<sub>2</sub></dt><dd>La mayor y la menor tensión normal en el plano, C ± R. En esas caras no hay cortante. θ<sub>p1</sub> es el giro que lleva la cara x a σ<sub>1</sub>.</dd>
+      <dt>Cortante máximo en el plano</dt><dd>τ<sub>máx</sub> = R, en caras a 45° de las principales, donde la tensión normal vale C.</dd>
+      <dt>Cortante máximo absoluto</dt><dd>(σ<sub>máx</sub> − σ<sub>mín</sub>)/2 contando también σ<sub>z</sub> = 0. Si σ<sub>1</sub> y σ<sub>2</sub> tienen el mismo signo (por ejemplo, un depósito a presión) es mayor que R y actúa en un plano inclinado respecto a z. Es un error típico de examen olvidarlo.</dd>
+      <dt>Tres círculos</dt><dd>Cada pareja de tensiones principales da un círculo. Todos los planos posibles del punto caen en la zona entre el círculo grande y los dos pequeños.</dd>
+      <dt>Tresca y von Mises</dt><dd>Tensiones equivalentes que se comparan con f<sub>y</sub>: σ<sub>Tresca</sub> = σ<sub>máx</sub> − σ<sub>mín</sub> y σ<sub>VM</sub> = √(½[(σ<sub>1</sub>−σ<sub>2</sub>)² + (σ<sub>2</sub>−σ<sub>3</sub>)² + (σ<sub>3</sub>−σ<sub>1</sub>)²]). El coeficiente de seguridad es n = f<sub>y</sub>/σ<sub>eq</sub>. Valen para materiales dúctiles; para frágiles (fundición, hormigón) se usan otros criterios.</dd>
+      <dt>Método trigonométrico (3D)</dt><dd>Resuelve la cúbica σ³ − I<sub>1</sub>σ² + I<sub>2</sub>σ − I<sub>3</sub> = 0 sin tantear, con los invariantes del desviador J<sub>2</sub> y J<sub>3</sub>.</dd>
+      <dt>Elemento</dt><dd>Las flechas salen de la cara si la tensión es de tracción y entran si es de compresión; su largo es proporcional al valor. Las de cortante van a lo largo de la cara.</dd>
+    </dl>
+  </div>
+  </div>
+</details></div>
+
+<div class="wrap"><main class="movil">
+  <section aria-label="Datos">
+    <h2>Estado de tensiones</h2>
+    <div class="modos" role="group" aria-label="Tipo de estado">
+      <button type="button" data-modo="2d">Tensión plana</button><button type="button" data-modo="3d">Triaxial (3D)</button>
+    </div>
+    <div class="row">
+      <div><label for="ej">Ejemplos</label><select id="ej"><option value="">Elegir…</option>
+        <option value="hib">Tensión plana con giro de 30°</option>
+        <option value="torsion">Cortante puro (eje a torsión)</option>
+        <option value="uni">Tracción simple</option>
+        <option value="eje">Eje a flexión y torsión con S275</option>
+        <option value="dep">Depósito a presión de pared delgada</option>
+        <option value="tri">Estado triaxial con plano octaédrico</option>
+        <option value="tri2">Triaxial con σz principal</option>
+      </select></div>
+    </div>
+    <p class="hint" id="nota-ej"></p>
+    <div class="row">
+      <div><label for="u">Unidad de tensión</label><select id="u"><option value="MPa">MPa (N/mm²)</option><option value="kPa">kPa</option><option value="GPa">GPa</option><option value="ksi">ksi</option><option value="psi">psi</option><option value="kgcm">kgf/cm²</option></select></div>
+      <div class="c2"><label for="conv">Eje τ del círculo</label><select id="conv"><option value="abajo">Positivo hacia abajo</option><option value="arriba">Positivo hacia arriba</option></select></div>
+    </div>
+
+    <h2>Datos</h2>
+    <div class="row">
+      <div><label for="sx">σx</label><input id="sx" type="text" inputmode="decimal"></div>
+      <div><label for="sy">σy</label><input id="sy" type="text" inputmode="decimal"></div>
+      <div class="c3"><label for="sz">σz</label><input id="sz" type="text" inputmode="decimal"></div>
+    </div>
+    <div class="row">
+      <div><label for="txy">τxy</label><input id="txy" type="text" inputmode="decimal"></div>
+      <div class="c3"><label for="tyz">τyz</label><input id="tyz" type="text" inputmode="decimal"></div>
+      <div class="c3"><label for="txz">τxz</label><input id="txz" type="text" inputmode="decimal"></div>
+    </div>
+    <div class="c2">
+      <div class="row">
+        <div><label for="th">Giro θ (°, antihorario)</label><input id="th" type="text" inputmode="decimal"></div>
+        <div style="grid-column:span 2"><label for="thr">Mover θ</label><input id="thr" type="range" min="-90" max="90" step="0.5"></div>
+      </div>
+    </div>
+    <div class="c3">
+      <p class="hint">Opcional: plano de normal n (componentes, no hace falta que sea unitario).</p>
+      <div class="row">
+        <div><label for="nx">nx</label><input id="nx" type="text" inputmode="decimal" placeholder="1"></div>
+        <div><label for="ny">ny</label><input id="ny" type="text" inputmode="decimal" placeholder="1"></div>
+        <div><label for="nz">nz</label><input id="nz" type="text" inputmode="decimal" placeholder="1"></div>
+      </div>
+    </div>
+    <div class="row">
+      <div><label for="fy">Límite elástico fy (opcional)</label><input id="fy" type="text" inputmode="decimal" placeholder="Por ejemplo 275"></div>
+    </div>
+
+    <h2>Dibujo</h2>
+    <div class="chk">
+      <label class="c2"><input type="checkbox" id="o-c3"> Los tres círculos (con σz = 0)</label>
+      <label><input type="checkbox" id="o-ang"> Ángulos en el círculo</label>
+      <label><input type="checkbox" id="o-val"> Valores en el elemento</label>
+    </div>
+  </section>
+
+  <section aria-label="Resultados" id="res">
+    <div class="acciones" id="acciones"></div>
+    <div id="error" class="err antes" hidden role="alert"></div>
+    <div class="kpis antes" id="kpis"></div>
+    <div class="leg antes" id="leg"></div>
+    <div class="figs antes">
+      <div class="fig"><h3 id="t-mohr">Círculo de Mohr</h3><svg id="sv-mohr" class="sv" role="img" aria-label="Círculo de Mohr"></svg><div class="lect" id="lect" hidden aria-live="polite"></div></div>
+      <div class="fig"><h3 id="t-el">Elemento</h3><svg id="sv-el" class="sv" role="img" aria-label="Elemento con sus tensiones"></svg>
+        <div class="seg" id="vista" role="group" aria-label="Elemento que se dibuja"></div>
+      </div>
+    </div>
+    <p class="hint antes" id="avisos"></p>
+    <h2 id="t-tab">Planos</h2>
+    <p class="hint" id="h-tab"></p>
+    <div class="scroll"><table class="res" id="tab"></table></div>
+    <details id="det" open>
+      <summary>Resolución paso a paso</summary>
+      <div class="pasos-bar"><button type="button" id="copiar-tex">Copiar LaTeX</button></div>
+      <textarea id="tex-src" hidden readonly aria-label="Código LaTeX"></textarea>
+      <div class="pasos" id="pasos"></div>
+    </details>
+  </section>
+</main></div>
+<section class="teoria" id="teoria"><div>
+<h2>Cómo se construye el círculo de Mohr y se sacan las tensiones principales</h2>
+<p>Al girar el elemento de un punto cambian las tensiones de sus caras, aunque el estado es el mismo. El círculo de Mohr reúne en un dibujo las tensiones de todas las caras posibles: cada punto del círculo es una cara, con su tensión normal σ y su cortante τ.</p>
+<h3>1. Tensiones en una cara girada un ángulo θ</h3>
+<p>Con θ antihorario desde el eje x, el equilibrio de una cuña da:</p>
+<div class="ec" data-tex="\begin{aligned}\sigma_{x'} &= \frac{\sigma_x + \sigma_y}{2} + \frac{\sigma_x - \sigma_y}{2}\cos 2\theta + \tau_{xy}\sin 2\theta\\ \tau_{x'y'} &= -\frac{\sigma_x - \sigma_y}{2}\sin 2\theta + \tau_{xy}\cos 2\theta\end{aligned}">σx′ = (σx + σy)/2 + (σx − σy)/2·cos 2θ + τxy·sen 2θ;  τx′y′ = −(σx − σy)/2·sen 2θ + τxy·cos 2θ</div>
+<h3>2. Centro y radio</h3>
+<p>Al eliminar θ queda la ecuación de una circunferencia con el centro en el eje σ:</p>
+<div class="ec" data-tex="C = \frac{\sigma_x + \sigma_y}{2} \qquad R = \sqrt{\left(\frac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}">C = (σx + σy)/2;  R = √(((σx − σy)/2)² + τxy²)</div>
+<p>Para dibujarla basta marcar X (σ<sub>x</sub>, τ<sub>xy</sub>) e Y (σ<sub>y</sub>, −τ<sub>xy</sub>): el segmento XY es un diámetro.</p>
+<h3>3. Tensiones principales y cortante máximo</h3>
+<div class="ec" data-tex="\sigma_{1,2} = C \pm R \qquad \tan 2\theta_p = \frac{2\,\tau_{xy}}{\sigma_x - \sigma_y} \qquad \tau_{\text{máx}} = R">σ1,2 = C ± R;  tan 2θp = 2·τxy/(σx − σy);  τmáx = R</div>
+<p>En las caras principales no hay cortante. Las de cortante máximo están a 45° de ellas. Con tensión plana hay que comparar R con σ<sub>1</sub>/2 y |σ<sub>2</sub>|/2, porque la tercera tensión principal es cero.</p>
+<h3>4. Criterios de fallo para materiales dúctiles</h3>
+<div class="ec" data-tex="\sigma_{VM} = \sqrt{\sigma_1^2 - \sigma_1\sigma_2 + \sigma_2^2} \qquad \sigma_{Tresca} = \sigma_{\text{máx}} - \sigma_{\text{mín}} \qquad n = \frac{f_y}{\sigma_{eq}}">σVM = √(σ1² − σ1·σ2 + σ2²);  σTresca = σmáx − σmín;  n = fy/σeq</div>
+
+<h3>Ejemplo resuelto: tensión plana con giro de 30°</h3>
+<p>Un punto tiene σ<sub>x</sub> = −20 MPa, σ<sub>y</sub> = 90 MPa y τ<sub>xy</sub> = 60 MPa. Se piden las tensiones principales, el cortante máximo y las tensiones en una cara girada 30°. Es el ejemplo del botón «Probar con un ejemplo».</p>
+<ol>
+<li><b>Centro:</b> C = (−20 + 90)/2 = 35 MPa.</li>
+<li><b>Radio:</b> R = √((−55)² + 60²) = 81,39 MPa.</li>
+<li><b>Tensiones principales:</b> σ<sub>1</sub> = 35 + 81,39 = 116,39 MPa y σ<sub>2</sub> = 35 − 81,39 = −46,39 MPa.</li>
+<li><b>Direcciones:</b> tan 2θ<sub>p</sub> = 2 · 60/(−20 − 90) = −1,091, que da θ<sub>p</sub> = −23,7° y 66,3°. Al sustituir, σ<sub>1</sub> corresponde a 66,3°.</li>
+<li><b>Cortante máximo:</b> τ<sub>máx</sub> = R = 81,39 MPa, a 45° de las principales y con tensión normal de 35 MPa. Como σ<sub>1</sub> y σ<sub>2</sub> tienen signos distintos, también es el absoluto.</li>
+<li><b>Cara girada 30°:</b> σ<sub>x′</sub> = 35 − 55 · cos 60° + 60 · sen 60° = 59,46 MPa y τ<sub>x′y′</sub> = 55 · sen 60° + 60 · cos 60° = 77,63 MPa.</li>
+<li><b>Von Mises:</b> σ<sub>VM</sub> = √(116,39² + 116,39 · 46,39 + 46,39²) = 145,3 MPa.</li>
+</ol>
+<p class="autor">Hecha por Alejandro Martín, estudiante de ingeniería mecánica, con los mismos pasos que se piden en los exámenes. Si ves un error o echas en falta algo, escribe a <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>. <a href="../#sobre">Sobre el proyecto</a></p>
+</div></section>
+<footer><div class="wrap">Material elástico, lineal e isótropo en un punto. Ángulos positivos en sentido antihorario desde el eje x. Comprueba siempre con tus apuntes, que algunos libros usan otros convenios de signos.</div></footer>
+<div class="sitepie"><div class="wrap">Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <a href="../">Más calculadoras</a> · <a href="../legal/">Aviso legal y privacidad</a></div></div>
+
+
+<script src="../comun/katex/katex.min.js"></script>
+<script src="mohr.js"></script>
+<script src="../comun/extras.js"></script>
+<script src="../comun/informe.js"></script>
+<script src="app.js"></script>
+<script src="../comun/teoria.js" defer></script>
+<script src="../comun/ecuaciones.js" defer></script>
+</body>
+</html>

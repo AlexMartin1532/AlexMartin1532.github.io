@@ -2,7 +2,7 @@
 (function () {
   function pintar() {
     if (!window.katex) return;
-    document.querySelectorAll('.teoria [data-tex]').forEach(function (e) {
+    document.querySelectorAll('.teoria [data-tex]:not([data-ok])').forEach(function (e) {
       try { katex.render(e.getAttribute('data-tex'), e, { displayMode: true, throwOnError: false }); e.removeAttribute('data-tex'); } catch (_) {}
     });
   }

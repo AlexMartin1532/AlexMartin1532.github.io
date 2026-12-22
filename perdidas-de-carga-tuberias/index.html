@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de pérdidas de carga en tuberías y diagrama de Moody</title>
+<meta name="description" content="Calcula la pérdida de carga, el caudal o el diámetro de una tubería con Darcy-Weisbach y Colebrook, con accesorios, diagrama de Moody interactivo y resolución paso a paso.">
+<link rel="canonical" href="https://calculadorasingenieria.com/perdidas-de-carga-tuberias/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de pérdidas de carga en tuberías y diagrama de Moody">
+<meta property="og:description" content="Calcula la pérdida de carga, el caudal o el diámetro de una tubería con Darcy-Weisbach y Colebrook, con accesorios, diagrama de Moody interactivo y resolución paso a paso.">
+<meta property="og:url" content="https://calculadorasingenieria.com/perdidas-de-carga-tuberias/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://calculadorasingenieria.com/comun/vistas/og-tuberias.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Calculadora de pérdidas de carga en tuberías">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../comun/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../comun/sitio.css">
+<script src="../comun/tema.js"></script>
+<link href="../comun/fuentes/archivo.css" rel="stylesheet">
+<link rel="stylesheet" href="../comun/katex/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6f6f6f,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--soft:light-dark(#f5f5f5,#181818);--dome:light-dark(#fdecef,#2a1216);--blue:light-dark(#1d4ed8,#7aa2ff);--ora:light-dark(#c25e00,#f0a040);--teal:light-dark(#0e7490,#4fc3d9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{border-top:10px solid var(--ink);padding:22px 0 10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(32px,5.5vw,52px);line-height:1.05;margin:0;font-stretch:112%;font-weight:800;letter-spacing:-.01em}
+h1 span{color:var(--red)}
+.sub{color:var(--grey);margin:8px 0 0;max-width:75ch}
+.sub a{color:var(--ink)}
+main{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:20px;font-stretch:112%;font-weight:800;margin:0 0 10px;border-top:3px solid var(--ink);padding-top:8px}
+label{display:block;font-size:13px;color:var(--grey);margin-bottom:3px}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);background:var(--bg);border-radius:0}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+input[type=range]{border:0;padding:0;accent-color:var(--red);min-height:36px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-bottom:12px}
+.hint{font-size:13px;color:var(--grey);margin:0 0 10px}
+.scroll{overflow-x:auto;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--grey);font-weight:600;text-align:right;padding:4px 6px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+td{padding:6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.res td:first-child,.res th:first-child{text-align:left}
+.res td:first-child{font-weight:700}
+.res td:first-child i{font-style:normal;display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:0}
+.res tr[data-th]{cursor:pointer}.res tr[data-th]:hover td{background:var(--soft)}
+.res tr.sel td{background:var(--dome)}
+.chk{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:12px}
+.chk label{display:flex;gap:8px;align-items:center;margin:0;font-size:15px;color:var(--ink);cursor:pointer;min-height:36px}
+.chk input{width:20px;min-height:20px;accent-color:var(--red)}
+.leg{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:13px;color:var(--grey);margin-bottom:6px}
+.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:currentColor}
+.leg .lr{color:var(--red)}.leg .lb{color:var(--blue)}.leg .lo{color:var(--ora)}.leg .lt{color:var(--teal)}.leg .ld{color:var(--ink)}
+.figs{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:6px}
+.fig{position:relative}
+.fig h3{font-size:14px;margin:0 0 4px;color:var(--grey);font-weight:600}
+svg{display:block;width:100%;overflow:visible;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+svg text{font:12px Archivo,sans-serif;fill:var(--ink)}
+.sv{border:1.5px solid var(--line)}
+#sv-moody,#sv-curva{cursor:crosshair}
+.lect{position:absolute;top:28px;right:8px;background:var(--bg);border:1.5px solid var(--ink);padding:6px 9px;font-size:13px;line-height:1.45;min-width:150px;font-variant-numeric:tabular-nums;pointer-events:none}
+.lect b{font-size:14px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1.5px solid var(--ink);margin:6px 0 0}
+.seg button{min-height:40px;border:0;border-right:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;font-size:14px;padding:0 4px}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.modos{display:grid;grid-template-columns:1fr 1fr 1fr;margin-bottom:14px;border:1.5px solid var(--ink)}
+.modos button{min-height:46px;border:0;border-right:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:700;font-size:15px;padding:0 4px}
+.modos button:last-child{border-right:0}
+.modos button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.err{color:var(--red);font-weight:600;border:1.5px solid var(--red);padding:8px 10px;margin:0 0 12px}
+details{border-top:3px solid var(--ink);padding-top:8px;margin-top:18px}
+summary{cursor:pointer;font-weight:800;font-stretch:112%;font-size:20px;min-height:44px}
+.pasos-bar{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
+#copiar-tex{min-height:40px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 12px;font-size:14px}
+#copiar-tex:hover{background:var(--ink);color:var(--bg)}
+#tex-src{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;margin-top:8px}
+.pasos{overflow-x:auto}
+.pasos h4{margin:16px 0 6px;font-size:16px;color:var(--red)}
+.pasos p{margin:4px 0;font-variant-numeric:tabular-nums;max-width:75ch}
+.eq{overflow-x:auto;overflow-y:hidden;margin:6px 0 10px;padding:2px 0}
+.eq .katex-display{margin:0;text-align:left}
+.eq .katex-display>.katex{text-align:left}
+.katex{font-size:1.05em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));column-gap:14px;border-top:3px solid var(--ink);margin:4px 0 12px}
+.kpi{padding:8px 10px 10px 0}
+.kpi b{display:block;white-space:nowrap;font-size:clamp(19px,2vw,25px);font-stretch:112%;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi b i{font-style:normal;font-size:14px;font-weight:600}
+.kpi small{color:var(--grey);font-size:13px}
+.kpi.mal b{color:var(--red)}
+.guia{margin:14px 0 0;border-top:3px solid var(--ink)}
+.guia .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 28px;padding:6px 0 14px}
+.guia h3{font-size:15px;margin:14px 0 4px;color:var(--red);font-weight:800}
+.guia dl{margin:0}.guia dt{font-weight:700;margin-top:8px}.guia dd{margin:2px 0 0;font-size:15px}
+.guia dd span{color:var(--grey)}
+footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding:14px 0 30px}
+.acc{display:grid;gap:8px;margin-bottom:10px}
+.acc>div{display:grid;grid-template-columns:minmax(0,1fr) 52px 64px 40px;gap:6px;align-items:end}
+.acc input{text-align:right}
+.acc button{min-height:44px;border:1.5px solid var(--line);background:none;cursor:pointer;font-size:20px;line-height:1}
+.acc button:hover{border-color:var(--red);color:var(--red)}
+.mas{min-height:44px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 14px;margin-bottom:14px}
+.mas:hover{background:var(--ink);color:var(--bg)}
+.res td:first-child{white-space:normal}
+.res .tot td{border-top:1.5px solid var(--ink);font-weight:700}
+@media(max-width:600px){#tab{font-size:13px}#tab td,#tab th{padding:6px 3px}#tab th{font-size:11px}}
+.doble{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:12px}
+.guia .mini{font-size:14px;margin:6px 0}.guia .mini td,.guia .mini th{padding:4px 8px 4px 0;white-space:normal}.guia .mini td:first-child,.guia .mini th:first-child{text-align:left}
+.aviso{border-left:4px solid var(--ora);background:var(--soft);padding:8px 12px;font-size:14px;margin:0 0 12px}.aviso:empty{display:none}.aviso p{margin:4px 0}
+</style>
+
+</head>
+<body>
+<div class="sitebar"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../circulo-de-mohr/">Mohr</a><a href="../tablas-vapor-agua/">Vapor</a><a href="../ciclo-refrigeracion-r134a/">R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos<span class="largo"> de aire</span></a><a href="../perdidas-de-carga-tuberias/" aria-current=page>Tuberías</a></nav></div></div>
+<header><div class="wrap">
+  <h1>Pérdidas de carga en tuberías <span>paso a paso</span></h1>
+  <p class="sub">Calcula la pérdida de carga, el caudal o el diámetro de una tubería, con su rugosidad y sus accesorios. Verás el punto en el diagrama de Moody, la curva de la instalación y la resolución completa con Darcy-Weisbach y Colebrook.</p>
+  <button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><span class="probar-nota">Rellena un problema típico y muestra el resultado, el paso a paso y la exportación.</span>
+</div></header>
+
+<div class="wrap"><details class="guia uso" id="uso">
+  <summary>Cómo usar la calculadora de pérdidas de carga, paso a paso</summary>
+  <ol>
+    <li><b>Elige qué quieres calcular</b>«Pérdida» si conoces el caudal y el diámetro. «Caudal» si conoces el diámetro y la energía disponible. «Diámetro» si conoces el caudal y la pérdida que te puedes permitir.</li>
+    <li><b>Elige el fluido</b>Para agua y aire basta la temperatura. Con «Otro fluido» escribes tú la densidad y la viscosidad, dinámica o cinemática.</li>
+    <li><b>Describe la tubería</b>Longitud, diámetro interior y material. Si es un tubo comercial, elígelo en la lista y se rellena el diámetro.</li>
+    <li><b>Añade los accesorios</b>Entradas, codos, tes y válvulas, con su número. El coeficiente K sale solo y puedes cambiarlo por el de tus tablas.</li>
+    <li><b>Pon el desnivel</b>z<sub>2</sub> − z<sub>1</sub> es positivo si la tubería sube. Solo influye en las presiones, no en la pérdida por rozamiento.</li>
+    <li><b>Lee el diagrama de Moody</b>El punto rojo es tu tubería. Pasa el ratón o el dedo para leer f y ε/D en cualquier otro punto.</li>
+    <li><b>Sigue la resolución</b>Está completa al final. «Copiar LaTeX» se lleva las ecuaciones, «Descargar PDF» genera un informe con todo y «Copiar enlace» crea un enlace que abre este mismo problema.</li>
+  </ol>
+  <p class="uso-nota">Puedes usar coma o punto decimal. Si prefieres verlo ya relleno, pulsa «Probar con un ejemplo». Tus datos se guardan solos en este navegador.</p>
+</details></div>
+<div class="wrap"><details class="guia" id="guia">
+  <summary>Glosario: qué significa cada opción y cada resultado</summary>
+  <div class="cols">
+  <div>
+    <h3>Datos</h3>
+    <dl>
+      <dt>Diámetro interior D</dt><dd>El del hueco por el que pasa el fluido, no el nominal ni el exterior. Un tubo de acero DN 100 de serie media tiene 105,3 mm de diámetro interior.</dd>
+      <dt>Rugosidad ε</dt><dd>Altura media de las irregularidades de la pared, en mm. Los valores de la lista son de tubos nuevos; con los años suben por corrosión e incrustaciones.</dd>
+      <dt>Coeficiente K</dt><dd>Pérdida de un accesorio medida en alturas de velocidad: h = K·V²/2g. Los valores varían entre libros y fabricantes; si tu enunciado da otros, escríbelos.</dd>
+      <dt>Salida a un depósito</dt><dd>K = 1: el chorro pierde toda su energía cinética al frenarse dentro del depósito. En los problemas entre dos depósitos hay que contar entrada y salida.</dd>
+      <dt>Pérdida disponible h<sub>L</sub></dt><dd>Energía por unidad de peso que se puede gastar en rozamiento. Entre dos depósitos abiertos es la diferencia de altura entre sus superficies.</dd>
+      <dt>Caída de presión p<sub>1</sub> − p<sub>2</sub></dt><dd>La diferencia entre dos manómetros. Una parte vence el desnivel y el resto es pérdida: h<sub>L</sub> = (p<sub>1</sub> − p<sub>2</sub>)/ρg − (z<sub>2</sub> − z<sub>1</sub>).</dd>
+      <dt>Unidades</dt><dd>Cambiar la unidad solo cambia la etiqueta, no convierte el número que has escrito.</dd>
+      <dt>Fórmula de f</dt><dd>Colebrook-White es la de referencia y la del diagrama de Moody, pero hay que iterar. Haaland y Swamee-Jain dan f directamente, con una diferencia que suele ser menor del 3 %.</dd>
+    </dl>
+  </div>
+  <div>
+    <h3>Resultados</h3>
+    <dl>
+      <dt>Número de Reynolds Re</dt><dd>Compara inercia y viscosidad. Por debajo de 2300 el flujo es laminar; por encima de 4000, turbulento. En medio hay una transición en la que f no está bien definido.</dd>
+      <dt>Factor de fricción f</dt><dd>El de Darcy, que es el del diagrama de Moody. <span>Algunos libros de ingeniería química usan el de Fanning, que es la cuarta parte.</span></dd>
+      <dt>Pérdida lineal h<sub>f</sub></dt><dd>La del rozamiento con la pared a lo largo del tubo recto.</dd>
+      <dt>Pérdidas singulares h<sub>s</sub></dt><dd>Las que se concentran en codos, válvulas, entradas y salidas. También se llaman locales o menores, aunque en tubos cortos pueden ser las mayores.</dd>
+      <dt>Longitud equivalente</dt><dd>Metros de tubo recto que perderían lo mismo que los accesorios.</dd>
+      <dt>Δp por rozamiento</dt><dd>La pérdida h<sub>L</sub> pasada a presión, ρgh<sub>L</sub>. Si hay desnivel, la diferencia real entre manómetros es p<sub>1</sub> − p<sub>2</sub>, que lo incluye.</dd>
+      <dt>Potencia perdida</dt><dd>ρgQh<sub>L</sub>. Una bomba tendría que dar esa potencia al fluido solo para vencer el rozamiento, sin contar su rendimiento.</dd>
+      <dt>Curva de la instalación</dt><dd>Pérdida de carga para cada caudal. En régimen turbulento crece casi con Q²: con el doble de caudal, casi cuatro veces más pérdida.</dd>
+      <dt>Tubo comercial</dt><dd>Al calcular el diámetro, el primer tubo de la serie cuyo interior es igual o mayor que el necesario, y la pérdida que tendría.</dd>
+    </dl>
+  </div>
+  </div>
+</details></div>
+
+<div class="wrap"><main class="movil">
+  <section aria-label="Datos">
+    <h2>Qué quieres calcular</h2>
+    <div class="modos" role="group" aria-label="Qué quieres calcular">
+      <button type="button" data-modo="h">Pérdida</button><button type="button" data-modo="q">Caudal</button><button type="button" data-modo="d">Diámetro</button>
+    </div>
+    <div class="row"><div><label for="ej">Ejemplos</label><select id="ej"><option value="">Elegir…</option></select></div></div>
+    <p class="hint" id="nota-ej"></p>
+
+    <h2>Fluido</h2>
+    <div class="row"><div style="grid-column:span 2"><label for="fluido">Fluido</label><select id="fluido"></select></div><div id="c-temp"><label for="temp">Temperatura (°C)</label><input id="temp" type="text" inputmode="decimal"></div></div>
+    <p class="hint" id="props"></p>
+    <div id="c-otro">
+      <div class="row"><div id="c-rho"><label for="rho">Densidad ρ (kg/m³)</label><input id="rho" type="text" inputmode="decimal"></div><div id="c-visc"><label for="visc">Viscosidad</label><input id="visc" type="text" inputmode="decimal"></div></div>
+      <div class="row"><div><label for="vu">La viscosidad es</label><select id="vu"><option value="mu">Dinámica μ, en mPa·s (cP)</option><option value="nu">Cinemática ν, en mm²/s (cSt)</option></select></div></div>
+    </div>
+
+    <h2>Tubería</h2>
+    <div class="doble"><div id="c-Q"><label for="Q">Caudal Q</label><input id="Q" type="text" inputmode="decimal"></div><div><label for="qu" id="l-qu">Unidad</label><select id="qu"><option value="Ls">L/s</option><option value="m3h">m³/h</option><option value="m3s">m³/s</option><option value="Lmin">L/min</option><option value="v">m/s (velocidad)</option></select></div></div>
+    <div id="c-disp"><div class="doble"><div><label for="hu">Dato disponible</label><select id="hu"><option value="m">Pérdida hL, en m</option><option value="kPa">Caída p₁ − p₂, en kPa</option><option value="bar">Caída p₁ − p₂, en bar</option><option value="Pa">Caída p₁ − p₂, en Pa</option></select></div><div><label for="disp" id="l-disp">Valor</label><input id="disp" type="text" inputmode="decimal"></div></div></div>
+    <div id="c-tubo" class="row"><div><label for="tubo">Tubo comercial (rellena D)</label><select id="tubo"><option value="">Elegir…</option></select></div></div>
+    <div class="row"><div id="c-D"><label for="D">Diámetro interior D</label><input id="D" type="text" inputmode="decimal"></div><div id="c-du"><label for="du">Unidad</label><select id="du"><option value="mm">mm</option><option value="m">m</option><option value="in">pulgadas</option></select></div><div id="c-L"><label for="L">Longitud L (m)</label><input id="L" type="text" inputmode="decimal"></div></div>
+    <div class="row"><div id="c-serie"><label for="serie">Serie de tubos comerciales</label><select id="serie"></select></div></div>
+    <div class="row"><div style="grid-column:span 2"><label for="mat">Material</label><select id="mat"></select></div><div id="c-eps"><label for="eps">Rugosidad ε (mm)</label><input id="eps" type="text" inputmode="decimal"></div></div>
+    <div class="row"><div id="c-dz"><label for="dz">Desnivel z₂ − z₁ (m)</label><input id="dz" type="text" inputmode="decimal" placeholder="0"></div><div style="grid-column:span 2"><label for="met">Fórmula de f</label><select id="met"><option value="colebrook">Colebrook-White</option><option value="haaland">Haaland</option><option value="swamee">Swamee-Jain</option></select></div></div>
+
+    <h2>Accesorios</h2>
+    <div class="acc" id="acc"></div>
+    <button type="button" class="mas" id="mas">+ Añadir accesorio</button>
+  </section>
+
+  <section aria-label="Resultados" id="res">
+    <div class="acciones" id="acciones"></div>
+    <div id="error" class="err antes" hidden role="alert"></div>
+    <div class="kpis antes" id="kpis"></div>
+    <div class="aviso antes" id="avisos"></div>
+    <div class="figs antes"><div class="fig"><h3>Diagrama de Moody</h3><svg id="sv-moody" class="sv" role="img" aria-label="Diagrama de Moody con el punto de funcionamiento de la tubería"></svg><div class="lect" id="lect" hidden></div></div></div>
+    <h2>Reparto de la pérdida</h2>
+    <div class="scroll"><table class="res" id="tab"></table></div>
+    <div class="figs"><div class="fig"><h3>Curva de la instalación: pérdida de carga según el caudal</h3>
+      <div class="leg"><span class="lr">Total h<sub>L</sub></span><span class="lb">Solo accesorios h<sub>s</sub></span></div>
+      <svg id="sv-curva" class="sv" role="img" aria-label="Pérdida de carga en función del caudal"></svg><div class="lect" id="lect2" style="top:58px;right:auto;left:64px" hidden></div></div></div>
+    <h2>Factor de fricción según cada fórmula</h2>
+    <div class="scroll"><table class="res" id="tabf"></table></div>
+    <details id="det" open>
+      <summary>Resolución paso a paso</summary>
+      <div class="pasos-bar"><button type="button" id="copiar-tex">Copiar LaTeX</button></div>
+      <textarea id="tex-src" hidden readonly aria-label="Código LaTeX"></textarea>
+      <div class="pasos" id="pasos"></div>
+    </details>
+  </section>
+</main></div>
+<section class="teoria" id="teoria"><div>
+<h2>Cómo se calcula la pérdida de carga de una tubería</h2>
+<p>Un fluido que circula por un tubo pierde energía por el rozamiento con la pared y por los remolinos que se forman en codos, válvulas y cambios de sección. Esa energía, expresada en metros de columna del propio fluido, es la pérdida de carga h<sub>L</sub>.</p>
+<h3>1. Velocidad y número de Reynolds</h3>
+<div class="ec" data-tex="V = \frac{4Q}{\pi D^2} \qquad Re = \frac{\rho V D}{\mu} = \frac{V D}{\nu}">V = 4Q/(πD²);  Re = ρVD/μ = VD/ν</div>
+<p>Con Re menor que 2300 el flujo es laminar. Con Re mayor que 4000 es turbulento.</p>
+<h3>2. Factor de fricción</h3>
+<p>En régimen laminar tiene solución exacta y no depende de la rugosidad. En régimen turbulento se usa la ecuación de Colebrook-White, que es la que está dibujada en el diagrama de Moody:</p>
+<div class="ec" data-tex="f = \frac{64}{Re}\ \text{(laminar)} \qquad \frac{1}{\sqrt{f}} = -2\log_{10}\left(\frac{\varepsilon/D}{3{,}7} + \frac{2{,}51}{Re\sqrt{f}}\right)\ \text{(turbulento)}">f = 64/Re (laminar);  1/√f = −2·log(ε/(3,7D) + 2,51/(Re√f)) (turbulento)</div>
+<p>Como f está en los dos lados, se itera: se supone un valor, se calcula otro y se repite. Con tres o cuatro vueltas suele bastar.</p>
+<h3>3. Pérdidas lineales y singulares</h3>
+<div class="ec" data-tex="h_f = f\,\frac{L}{D}\,\frac{V^2}{2g} \qquad h_s = \sum K\,\frac{V^2}{2g} \qquad h_L = h_f + h_s">hf = f·(L/D)·V²/2g;  hs = ΣK·V²/2g;  hL = hf + hs</div>
+<h3>4. Ecuación de la energía entre dos puntos</h3>
+<div class="ec" data-tex="\frac{p_1}{\rho g} + \frac{V_1^2}{2g} + z_1 = \frac{p_2}{\rho g} + \frac{V_2^2}{2g} + z_2 + h_L">p1/ρg + V1²/2g + z1 = p2/ρg + V2²/2g + z2 + hL</div>
+<p>En un tubo de diámetro constante las velocidades se simplifican y queda p<sub>1</sub> − p<sub>2</sub> = ρg(h<sub>L</sub> + z<sub>2</sub> − z<sub>1</sub>).</p>
+<h3>5. Los tres problemas típicos</h3>
+<ul>
+<li><b>Hallar la pérdida</b> con Q y D conocidos: es directo. Solo hay que iterar en Colebrook.</li>
+<li><b>Hallar el caudal</b> con D y h<sub>L</sub> conocidos: sin la velocidad no hay Re, así que se supone f, se despeja V y se corrige f.</li>
+<li><b>Hallar el diámetro</b> con Q y h<sub>L</sub> conocidos: se supone f, se despeja D y se corrige f. Al final se elige el tubo comercial igual o mayor.</li>
+</ul>
+
+<h3>Ejemplo resuelto: agua por una tubería de acero</h3>
+<p>Circulan 10 L/s de agua a 20 °C (ρ = 998,2 kg/m³ y ν = 1,003·10<sup>−6</sup> m²/s) por 200 m de tubo de acero comercial de 100 mm de diámetro interior (ε = 0,045 mm), con dos codos roscados de 90° (K = 1,5) y una válvula de compuerta abierta (K = 0,15). Se pide la pérdida de carga. Es el ejemplo del botón «Probar con un ejemplo».</p>
+<ol>
+<li><b>Velocidad:</b> A = π · 0,1²/4 = 0,007854 m² y V = 0,01/0,007854 = 1,273 m/s.</li>
+<li><b>Reynolds:</b> Re = 1,273 · 0,1/(1,003·10<sup>−6</sup>) = 126 900. Es turbulento.</li>
+<li><b>Rugosidad relativa:</b> ε/D = 0,045/100 = 0,00045.</li>
+<li><b>Factor de fricción:</b> se empieza con el de tubo rugoso, 0,01631. Colebrook da 0,01974, después 0,01949 y se queda en f = 0,01951.</li>
+<li><b>Pérdida lineal:</b> h<sub>f</sub> = 0,01951 · (200/0,1) · 1,273²/(2 · 9,81) = 3,224 m.</li>
+<li><b>Pérdidas singulares:</b> ΣK = 2 · 1,5 + 0,15 = 3,15 y h<sub>s</sub> = 3,15 · 1,273²/(2 · 9,81) = 0,260 m.</li>
+<li><b>Total:</b> h<sub>L</sub> = 3,224 + 0,260 = 3,484 m, que son 998,2 · 9,81 · 3,484 = 34 120 Pa = 34,12 kPa.</li>
+<li><b>Potencia perdida:</b> P = 34 120 · 0,01 = 341 W.</li>
+</ol>
+<p class="autor">Hecha por Alejandro Martín, estudiante de ingeniería mecánica, con los mismos pasos que se piden en los exámenes. Si ves un error o echas en falta algo, escribe a <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>. <a href="../#sobre">Sobre el proyecto</a></p>
+</div></section>
+<footer><div class="wrap">Flujo permanente, incompresible y desarrollado en un tubo circular lleno, de diámetro constante. g = 9,81 m/s². Rugosidades y coeficientes K orientativos: usa los de tu enunciado o los del fabricante si los tienes.</div></footer>
+<div class="sitepie"><div class="wrap">Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <a href="../">Más calculadoras</a> · <a href="../legal/">Aviso legal y privacidad</a></div></div>
+
+
+<script src="../comun/katex/katex.min.js"></script>
+<script src="hidraulica.js"></script>
+<script src="../comun/extras.js"></script>
+<script src="../comun/informe.js"></script>
+<script src="app.js"></script>
+<script src="../comun/teoria.js" defer></script>
+<script src="../comun/ecuaciones.js" defer></script>
+</body>
+</html>

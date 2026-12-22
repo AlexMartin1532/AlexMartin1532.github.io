@@ -78,7 +78,7 @@
     }
     const W = I / ymax;
     pasos.push(`$$W = \\frac{I}{y_{\\text{máx}}} = \\frac{${tx(I / 1e4)}\\,\\text{cm}^4}{${tx(ymax / 10, 2)}\\,\\text{cm}} = \\mathbf{${tx(W / 1e3)}}\\,\\text{cm}^3$$`);
-    return { ok: true, tipo, nombre: NOMBRES[tipo], A: A / 100, I: I / 1e4, W: W / 1e3, ymax: ymax / 10, yc: yc / 10, pasos };
+    return { ok: true, tipo, nombre: NOMBRES[tipo], A: A / 100, I: I / 1e4, W: W / 1e3, ymax: ymax / 10, yc: yc / 10, ySup: yc / 10, yInf: (tipo === 'T' ? d.h - yc : ymax) / 10, pasos };
   }
 
   const api = { seccion, PERFILES, MATERIALES, CAMPOS, NOMBRES };

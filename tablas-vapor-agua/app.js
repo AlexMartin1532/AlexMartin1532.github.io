@@ -30,6 +30,14 @@ function fsig(x, n) {
 }
 const limpio = (x) => String(parseFloat(x.toPrecision(5))).replace('.', ',');
 let state;
+const guardar = () => { try { localStorage.setItem('vapor-v1', JSON.stringify(state)); } catch (e) { /* sin almacenamiento */ } };
+// Último trabajo guardado en este navegador, o null si no hay o no es válido
+function guardado() {
+  try {
+    const d = JSON.parse(localStorage.getItem('vapor-v1') || 'null');
+    return d && Array.isArray(d.rows) && FP[d.unit] && d.rows.every((r) => r && PARES[r.par]) ? d : null;
+  } catch (e) { return null; }
+}
 const U = () => state.unit;
 const pU = (pMPa) => pMPa / FP[U()];
 const F = {
@@ -568,6 +576,7 @@ function procesos() {
   return out;
 }
 function pintarBalance() {
+  guardar();
   const pr = procesos(), md = num(state.mdot), conM = isFinite(md) && md > 0;
   const ok = pr.filter((p) => !p.err), cerrado = state.unir === 'ciclo' && resueltos.length > 2;
   $('bal-hint').textContent = state.unir === 'no' ? 'Elige «Unir estados: en orden y cerrar ciclo» para tratar los estados como un ciclo, o «en orden» para una serie de procesos.' : `Cada proceso es un equipo en régimen estacionario: q − w = h_salida − h_entrada (kJ/kg). q > 0 entra calor, w > 0 sale trabajo.`;
@@ -671,17 +680,17 @@ $('add').addEventListener('click', () => {
   const nx = $(`r${state.ver}-a`); if (nx) nx.focus();
 });
 $('vaciar').addEventListener('click', () => { state.rows = []; state.tipos = []; state.ver = 0; pintarTabla(); calcular(); });
-$('tres').addEventListener('click', (ev) => { const tr = ev.target.closest('tr[data-ver]'); if (!tr) return; state.ver = +tr.dataset.ver; pintarResultados(); pintarPasos(); dibujar(); });
-$('ver').addEventListener('change', (ev) => { state.ver = +ev.target.value; pintarResultados(); pintarPasos(); dibujar(); });
+$('tres').addEventListener('click', (ev) => { const tr = ev.target.closest('tr[data-ver]'); if (!tr) return; state.ver = +tr.dataset.ver; guardar(); pintarResultados(); pintarPasos(); dibujar(); });
+$('ver').addEventListener('change', (ev) => { state.ver = +ev.target.value; guardar(); pintarResultados(); pintarPasos(); dibujar(); });
 $('up').addEventListener('change', (ev) => {
   const viejo = U(), nuevo = ev.target.value, f = FP[viejo] / FP[nuevo];
   for (const r of state.rows) { const P = PARES[r.par]; if (P.a === 'p') { const v = num(r.a); if (isFinite(v)) r.a = limpio(v * f); } }
   state.unit = nuevo; pintarTabla(); calcular();
 });
 $('ej').addEventListener('change', (ev) => { if (!ev.target.value) return; cargarEjemplo(ev.target.value); ev.target.value = ''; sincronizar(); pintarTabla(); calcular(); });
-$('vista').addEventListener('change', (ev) => { state.vista = ev.target.value; pin = null; lect.hidden = true; dibujar(); });
+$('vista').addEventListener('change', (ev) => { state.vista = ev.target.value; guardar(); pin = null; lect.hidden = true; dibujar(); });
 $('unir').addEventListener('change', (ev) => { state.unir = ev.target.value; pintarBalance(); dibujar(); });
-for (const k of ['p', 'x', 'h', 'v']) $('o-' + k).addEventListener('change', (ev) => { state.op[k] = ev.target.checked; dibujar(); });
+for (const k of ['p', 'x', 'h', 'v']) $('o-' + k).addEventListener('change', (ev) => { state.op[k] = ev.target.checked; guardar(); dibujar(); });
 $('copiar-tex').addEventListener('click', async (ev) => {
   ev.preventDefault(); ev.stopPropagation();
   const b = ev.currentTarget;
@@ -698,6 +707,7 @@ function sincronizar() {
 
 function start(d) {
   state = DEF();
+  if (!d || !Array.isArray(d.rows)) d = guardado();
   if (d && Array.isArray(d.rows)) Object.assign(state, d, { op: { ...state.op, ...(d.op || {}) }, tipos: Array.isArray(d.tipos) ? d.tipos : [] });
   else cargarEjemplo('rankine');
   sincronizar(); pintarTabla();

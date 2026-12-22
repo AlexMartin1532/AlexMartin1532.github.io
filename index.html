@@ -3,14 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculadoras de ingeniería paso a paso: vigas, celosías, tablas de vapor y ciclos</title>
-<meta name="description" content="Calculadoras de ingeniería mecánica y estructuras en español que explican la resolución paso a paso: vigas, celosías, tablas de vapor, R134a y ciclos de aire. Gratis y sin registro.">
+<title>Calculadoras de ingeniería paso a paso: vigas, celosías, Mohr y termodinámica</title>
+<meta name="description" content="Calculadoras de ingeniería mecánica y estructuras en español que explican la resolución paso a paso: vigas, celosías, círculo de Mohr, tablas de vapor, R134a y ciclos de aire. Gratis y sin registro.">
 <link rel="canonical" href="https://calculadorasingenieria.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Calculadoras de ingeniería paso a paso">
 <meta property="og:description" content="Calculadoras de ingeniería en español que explican la resolución paso a paso, como en un examen.">
 <meta property="og:url" content="https://calculadorasingenieria.com/">
 <meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://calculadorasingenieria.com/comun/vistas/og-portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Calculadoras de ingeniería paso a paso: vigas, celosías, círculo de Mohr y termodinámica">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="comun/favicon.svg" type="image/svg+xml">
 <link href="comun/fuentes/archivo.css" rel="stylesheet">
 <link rel="stylesheet" href="comun/sitio.css">
@@ -24,9 +29,17 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,syste
 .hero{padding:30px 0 22px;border-bottom:3px solid var(--ink)}
 h1{font-size:clamp(28px,4vw,48px);line-height:1.06;margin:0;font-stretch:112%;font-weight:850;letter-spacing:-.01em;max-width:26ch}
 h1 span{color:var(--red)}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px 40px;align-items:center}
+.hero .img{display:block;border:1.5px solid var(--ink);background:#fff;aspect-ratio:10/8;overflow:hidden}.hero .img img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.ejs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.ejs a{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border:1.5px solid var(--ink);color:var(--ink);font-weight:700;text-decoration:none}
+.ejs a:hover{background:var(--ink);color:var(--bg)}
+.ejs .ppal{background:var(--red);border-color:var(--red);color:#fff}
+.ejs a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero .img{display:none}.ejs .ppal{flex:1 1 100%;justify-content:center}}
 .lead{font-size:clamp(16px,1.8vw,19px);color:var(--grey);max-width:62ch;margin:14px 0 0}
 h2{font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:34px 0 14px;font-weight:700;color:var(--grey)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
 .card{display:flex;flex-direction:column;border:1.5px solid var(--ink);color:inherit;text-decoration:none;background:var(--bg);transition:transform .12s}
 .card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--red)}
 .card:focus-visible{outline:3px solid var(--red);outline-offset:3px}
@@ -35,8 +48,6 @@ h2{font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:34px 0 14
 .card h3{margin:0 0 6px;font-size:24px;font-stretch:112%;font-weight:800}
 .card p{margin:0;color:var(--grey);font-size:15px}
 .card .ir{margin-top:auto;padding:0 16px 14px;font-weight:700;color:var(--red)}
-.card.prox{border-style:dashed;border-color:var(--grey);pointer-events:none}
-.card.prox h3{color:var(--grey)}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:0;padding:0;list-style:none;counter-reset:p}
 .how li{border-top:3px solid var(--ink);padding-top:10px;counter-increment:p}
 .how li::before{content:counter(p,decimal-leading-zero);display:block;font-weight:850;font-size:28px;color:var(--red);font-stretch:112%}
@@ -60,18 +71,22 @@ svg .c{stroke:var(--red);fill:none;stroke-width:2.5;stroke-linejoin:round}
 </style>
 </head>
 <body>
-<div class="sitebar"><div class="wrap"><a class="marca" href="./">Calculadoras de ingeniería <b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="calculadora-vigas/">Vigas</a><a href="calculadora-celosias/">Celosías</a><a href="tablas-vapor-agua/">Vapor</a><a href="ciclo-refrigeracion-r134a/">R134a</a><a href="ciclos-otto-diesel-brayton/">Ciclos de aire</a></nav></div></div>
+<div class="sitebar"><div class="wrap"><a class="marca" href="./">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="calculadora-vigas/">Vigas</a><a href="calculadora-celosias/">Celosías</a><a href="circulo-de-mohr/">Mohr</a><a href="tablas-vapor-agua/">Vapor</a><a href="ciclo-refrigeracion-r134a/">R134a</a><a href="ciclos-otto-diesel-brayton/">Ciclos<span class="largo"> de aire</span></a></nav></div></div>
 <main class="wrap">
   <section class="hero">
-    <h1>Problemas de vigas, celosías y termodinámica resueltos <span>como en el examen</span></h1>
+    <div>
+    <h1>Problemas de estructuras y termodinámica resueltos <span>como en el examen</span></h1>
     <p class="lead">No solo el resultado: cada calculadora escribe la resolución completa, para que entiendas de dónde sale cada número. Gratis, en español y sin registro. Hecha por un estudiante de ingeniería mecánica.</p>
+    <p class="ejs"><a class="ppal" href="calculadora-vigas/?ejemplo">▶ Ver una viga resuelta</a><a href="calculadora-celosias/?ejemplo">Celosía</a><a href="circulo-de-mohr/?ejemplo">Círculo de Mohr</a><a href="tablas-vapor-agua/?ejemplo">Ciclo Rankine</a></p>
+    </div>
+    <a class="img" href="calculadora-vigas/?ejemplo" tabindex="-1" aria-hidden="true"><img src="comun/vistas/vigas.webp" width="1000" height="800" alt=""></a>
   </section>
 
-  <h2>Calculadoras</h2>
+  <h2>Estructuras</h2>
   <div class="grid">
     <a class="card" href="calculadora-vigas/">
       <svg viewBox="0 0 300 120" aria-hidden="true"><path class="k" d="M30 70h240"/><path class="k" d="M60 70l-10 16h20zM240 70l-10 16h20z"/><path class="r" d="M150 22v38"/><path class="r" d="M144 52l6 10 6-10z"/><path d="M60 70 Q150 104 240 70" stroke="currentColor" fill="none" stroke-width="1.5" stroke-dasharray="4 4" opacity=".45"/></svg>
-      <div class="t"><h3>Vigas</h3><p>Biapoyadas, en voladizo e hiperestáticas. Reacciones, diagramas N, V y M, flecha y tensión, con perfiles IPE y HEB.</p></div>
+      <div class="t"><h3>Vigas</h3><p>Biapoyadas, en voladizo, continuas y con rótulas. Reacciones, diagramas N, V y M, flecha y tensiones, con perfiles IPE, HEB, HEA y UPN.</p></div>
       <span class="ir">Abrir →</span>
     </a>
     <a class="card" href="calculadora-celosias/">
@@ -79,6 +94,15 @@ svg .c{stroke:var(--red);fill:none;stroke-width:2.5;stroke-linejoin:round}
       <div class="t"><h3>Celosías</h3><p>Pratt, Howe, Warren o dibujo libre. Esfuerzos por el método de los nudos y de Ritter, pandeo de Euler y cables.</p></div>
       <span class="ir">Abrir →</span>
     </a>
+    <a class="card" href="circulo-de-mohr/">
+      <svg viewBox="0 0 300 120" aria-hidden="true"><path class="k" d="M50 60h210M120 12v98" stroke-width="1.5"/><circle class="c" cx="165" cy="60" r="44"/><path class="k" d="M134 29L196 91"/><circle class="r" cx="134" cy="29" r="4"/><circle class="r" cx="196" cy="91" r="4"/><circle class="r" cx="209" cy="60" r="4"/><circle class="r" cx="121" cy="60" r="4"/></svg>
+      <div class="t"><h3>Círculo de Mohr</h3><p>Tensiones principales, cortante máximo y giro del elemento, en 2D y 3D, con los criterios de Tresca y von Mises.</p></div>
+      <span class="ir">Abrir →</span>
+    </a>
+  </div>
+
+  <h2>Termodinámica</h2>
+  <div class="grid">
     <a class="card" href="tablas-vapor-agua/">
       <svg viewBox="0 0 300 120" aria-hidden="true"><path class="k" d="M40 106V12M40 106h230"/><path class="k" d="M68 106C92 40 130 16 152 16C176 16 212 62 244 106"/><path class="c" d="M73 96V82L104 40H197Q212 30 226 18V96H73Z"/><circle class="r" cx="73" cy="96" r="3.5"/><circle class="r" cx="73" cy="82" r="3.5"/><circle class="r" cx="226" cy="18" r="3.5"/><circle class="r" cx="226" cy="96" r="3.5"/></svg>
       <div class="t"><h3>Tablas de vapor</h3><p>Agua según IAPWS-IF97 con diagrama T-s interactivo. Estados, título e interpolación en las tablas explicada.</p></div>
@@ -94,24 +118,20 @@ svg .c{stroke:var(--red);fill:none;stroke-width:2.5;stroke-linejoin:round}
       <div class="t"><h3>Ciclos de aire</h3><p>Otto, Diesel, mixto y Brayton con regenerador. Estados, calor, trabajo, rendimiento y diagramas p-v y T-s.</p></div>
       <span class="ir">Abrir →</span>
     </a>
-    <div class="card prox" aria-disabled="true">
-      <svg viewBox="0 0 300 120" aria-hidden="true"><circle cx="150" cy="60" r="38" stroke="currentColor" fill="none" stroke-width="2" opacity=".35"/><path d="M90 60h120M150 20v80" stroke="currentColor" opacity=".25"/></svg>
-      <div class="t"><h3>Próximamente</h3><p>Círculo de Mohr y más.</p></div>
-    </div>
   </div>
 
   <h2>Así se ve el resultado</h2>
   <div class="vistas">
     <figure>
-      <a class="img" href="calculadora-vigas/?ejemplo"><img src="comun/vistas/vigas.webp" width="1000" height="898" loading="lazy" alt="Resultados de una viga biapoyada: reacciones, momento máximo, flecha y diagramas de cortante y momento flector"></a>
-      <figcaption><b>Diagramas de cortante y flector</b>Viga biapoyada de 6 m con carga puntual y repartida. <a href="calculadora-vigas/?ejemplo">Abrir este ejemplo →</a></figcaption>
+      <a class="img" href="calculadora-celosias/?ejemplo"><img src="comun/vistas/celosia.webp" width="1000" height="800" loading="lazy" alt="Celosía Pratt de 12 m con el esfuerzo de cada barra: tracción en azul y compresión en rojo"></a>
+      <figcaption><b>Esfuerzos en cada barra</b>Celosía Pratt de 12 m: tracción en azul y compresión en rojo. <a href="calculadora-celosias/?ejemplo">Abrir este ejemplo →</a></figcaption>
     </figure>
     <figure>
-      <a class="img" href="calculadora-vigas/?ejemplo#det"><img src="comun/vistas/pasos.webp" width="1000" height="892" loading="lazy" alt="Resolución paso a paso de la viga: resultante de la carga repartida, ecuaciones de equilibrio y leyes de cortante y flector por tramos"></a>
-      <figcaption><b>Resolución paso a paso</b>Las mismas ecuaciones que escribirías en el examen, copiables en LaTeX o en PDF. <a href="calculadora-vigas/?ejemplo#det">Abrir este ejemplo →</a></figcaption>
+      <a class="img" href="calculadora-vigas/?ejemplo#det"><img src="comun/vistas/pasos.webp" width="1000" height="800" loading="lazy" alt="Resolución paso a paso de la viga: resultante de la carga repartida, ecuaciones de equilibrio y leyes de cortante y flector por tramos"></a>
+      <figcaption><b>Resolución paso a paso</b>Las mismas ecuaciones que escribirías en el examen, para copiar en LaTeX o descargar en PDF. <a href="calculadora-vigas/?ejemplo#det">Abrir este ejemplo →</a></figcaption>
     </figure>
     <figure>
-      <a class="img" href="tablas-vapor-agua/?ejemplo"><img src="comun/vistas/ts.webp" width="1000" height="712" loading="lazy" alt="Diagrama T-s del agua con la campana de saturación, isóbaras y un ciclo Rankine entre 10 kPa y 10 MPa"></a>
+      <a class="img" href="tablas-vapor-agua/?ejemplo"><img src="comun/vistas/ts.webp" width="1000" height="800" loading="lazy" alt="Diagrama T-s del agua con la campana de saturación, isóbaras y un ciclo Rankine entre 10 kPa y 10 MPa"></a>
       <figcaption><b>Diagrama T-s del ciclo Rankine</b>Estados del agua sobre la campana, con isóbaras y títulos. <a href="tablas-vapor-agua/?ejemplo">Abrir este ejemplo →</a></figcaption>
     </figure>
   </div>
@@ -120,7 +140,7 @@ svg .c{stroke:var(--red);fill:none;stroke-width:2.5;stroke-linejoin:round}
   <ol class="how">
     <li><b>Introduce los datos</b> del problema, o pulsa «Probar con un ejemplo» para ver uno típico resuelto en un clic.</li>
     <li><b>Mira los resultados</b> al momento: reacciones, diagramas y comprobaciones.</li>
-    <li><b>Sigue la resolución</b> paso a paso y cópiala en LaTeX. En la de vigas también puedes descargarla en PDF.</li>
+    <li><b>Sigue la resolución</b> paso a paso, cópiala en LaTeX o descárgala en PDF. También puedes compartir el problema con un enlace.</li>
   </ol>
 
   <h2 id="sobre">Sobre el proyecto</h2>

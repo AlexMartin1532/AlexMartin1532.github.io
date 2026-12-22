@@ -11,6 +11,11 @@
 <meta property="og:description" content="Tablas de vapor de agua online (IAPWS-IF97): estados con dos propiedades, título, entalpía y entropía, interpolación de las tablas explicada paso a paso, diagrama T-s y ciclo Rankine resuelto.">
 <meta property="og:url" content="https://calculadorasingenieria.com/tablas-vapor-agua/">
 <meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://calculadorasingenieria.com/comun/vistas/og-vapor.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tablas de vapor: ciclo Rankine en el diagrama T-s">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../comun/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../comun/sitio.css">
 <script src="../comun/tema.js"></script>
@@ -47,7 +52,7 @@ td{padding:3px;border-bottom:1px solid var(--line);vertical-align:bottom}
 .ed td:first-child{font-weight:800;width:2em;text-align:center;color:var(--red);vertical-align:middle}
 .ed label{margin:0;font-size:12px}
 .ed input,.ed select{min-height:40px;padding:6px}
-.ed .par{width:7.2em}
+.ed .par{width:8.2em}.ed td{vertical-align:top}
 .del{border:0;background:none;cursor:pointer;min-height:40px;min-width:36px;font-size:20px;color:var(--grey)}
 .del:hover{color:var(--red)}
 .rerr td{border-bottom:0;color:var(--red);font-size:13px;padding-top:0}
@@ -102,7 +107,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 </style>
 </head>
 <body>
-<div class="sitebar"><div class="wrap"><a class="marca" href="../">Calculadoras de ingeniería <b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../tablas-vapor-agua/" aria-current=page>Vapor</a><a href="../ciclo-refrigeracion-r134a/">R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos de aire</a></nav></div></div>
+<div class="sitebar"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../circulo-de-mohr/">Mohr</a><a href="../tablas-vapor-agua/" aria-current=page>Vapor</a><a href="../ciclo-refrigeracion-r134a/">R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos<span class="largo"> de aire</span></a></nav></div></div>
 <header><div class="wrap">
   <h1>Tablas de vapor de agua con <span>interpolación paso a paso</span></h1>
   <p class="sub">Define estados del agua con dos propiedades, míralos sobre el diagrama temperatura-entropía y sigue cómo se leen e interpolan en las tablas. Pasa el ratón o toca el diagrama para leer cualquier punto. También tienes la <a href="../calculadora-vigas/">calculadora de vigas</a> y la <a href="../calculadora-celosias/">de celosías</a>.</p>
@@ -115,9 +120,9 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
     <li><b>Elige la unidad de presión</b>kPa, bar o MPa. Todas las presiones son absolutas.</li>
     <li><b>Escribe los estados</b>En cada fila elige el par de propiedades que conoces (p y T, p y x, p y s…) y escribe los dos valores, con coma o punto decimal. «+ Estado» añade una fila y «Vaciar lista» empieza de cero.</li>
     <li><b>Para un solo estado</b>Deja una única fila: en «Propiedades de los estados» salen la fase, T, p, v, u, h, s y el título.</li>
-    <li><b>Para un ciclo</b>Escribe los estados en el orden en que los recorre el agua y elige «En orden y cerrar ciclo». Si un proceso es isoentrópico, usa el par «p y s» con la s del estado anterior, que puedes copiar de la tabla.</li>
+    <li><b>Para un ciclo</b>Escribe los estados en el orden en que los recorre el agua y elige «En orden y cerrar ciclo». Si un proceso es isoentrópico, elige «p, misma s» y el estado de partida; en una válvula, «p, misma h»; y en una turbina o bomba real, «p, rend. ηs».</li>
     <li><b>Lee el diagrama y el balance</b>Pasa el ratón o toca el diagrama T-s para leer cualquier punto. En «Balance del ciclo» están el calor y el trabajo de cada equipo y el rendimiento; con el caudal ṁ salen también las potencias.</li>
-    <li><b>Sigue la resolución</b>En «Resolución paso a paso» elige un estado y verás cómo se decide la fase y se interpola en la tabla. «Copiar LaTeX» se lleva las ecuaciones.</li>
+    <li><b>Sigue la resolución</b>En «Resolución paso a paso» elige un estado y verás cómo se decide la fase y se interpola en la tabla. «Copiar LaTeX» se lleva las ecuaciones, «Descargar PDF» genera un informe con todo y «Copiar enlace» crea un enlace que abre este mismo problema.</li>
   </ol>
   <p class="uso-nota">Dentro de la campana, p y T no bastan para fijar el estado: usa el título x, h o s como segundo dato. Si prefieres verlo ya relleno, pulsa «Probar con un ejemplo». Tus datos se guardan solos en este navegador.</p>
 </details></div>
@@ -132,6 +137,8 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
       <dt>T · temperatura</dt><dd>En °C, de 0,01 °C (punto triple) a 800 °C.</dd>
       <dt>x · título</dt><dd>Fracción en masa de vapor en una mezcla líquido-vapor: 0 es líquido saturado y 1 vapor saturado.</dd>
       <dt>h · entalpía y s · entropía</dt><dd>Específicas, en kJ/kg y kJ/(kg·K). El origen es el de las tablas habituales: u = 0 y s = 0 para el líquido saturado en el punto triple.</dd>
+      <dt>p, misma s · p, misma h</dt><dd>El segundo dato se toma de otro estado sin copiarlo: si cambias ese estado, este se recalcula. La misma s sirve para turbinas y bombas ideales (isoentrópicos) y la misma h, para válvulas.</dd>
+      <dt>p, rend. ηs</dt><dd>Para un equipo real: elige el estado de entrada y escribe el rendimiento isoentrópico en %. Si la presión sube, se trata como bomba o compresor, y si baja, como turbina. La resolución calcula antes el estado ideal «s».</dd>
       <dt>Unir estados</dt><dd>Dibuja el proceso entre estados consecutivos. Si dos estados tienen la misma presión, la línea sigue la isóbara (como en un intercambiador de calor o una caldera). Si no, se dibuja una recta discontinua, que solo indica el orden. Con «cerrar ciclo» el último estado se une con el primero.</dd>
     </dl>
     <h3>Diagrama T-s</h3>
@@ -189,6 +196,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
   </section>
 
   <section aria-label="Diagrama y resultados" id="res">
+    <div class="acciones" id="acciones"></div>
     <div class="leg"><span class="ld">Campana</span><span class="lb">Isóbaras</span><span class="lx">Título x</span><span class="lo">Isoentálpicas (kJ/kg)</span><span class="lt">Isócoras (m³/kg)</span></div>
     <div class="fig">
       <svg id="sv" role="img" aria-label="Diagrama temperatura-entropía del agua con la campana de saturación y los estados"></svg>
@@ -244,8 +252,8 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 <li><b>Bomba</b> (isoentrópica): w<sub>b</sub> ≈ v<sub>1</sub> (p<sub>2</sub> − p<sub>1</sub>) = 0,0010103 · (10 000 − 10) = 10,09 kJ/kg, así que h<sub>2</sub> ≈ 201,9 kJ/kg (con IF97 exacto, 201,88 kJ/kg).</li>
 <li><b>Estado 3</b>, vapor sobrecalentado a 10 MPa y 500 °C: h<sub>3</sub> = 3375,06 kJ/kg, s<sub>3</sub> = 6,5993 kJ/(kg·K).</li>
 <li><b>Turbina</b> (isoentrópica hasta 10 kPa): x<sub>4</sub> = (6,5993 − 0,6492) / 7,4997 = 0,7934 y h<sub>4</sub> = 191,81 + 0,7934 · 2392,07 = 2089,6 kJ/kg.</li>
-<li><b>Balance:</b> q<sub>entra</sub> = h<sub>3</sub> − h<sub>2</sub> = 3173,2 kJ/kg; w<sub>turbina</sub> = h<sub>3</sub> − h<sub>4</sub> = 1285,4 kJ/kg; w<sub>neto</sub> = 1285,4 − 10,1 = 1275,4 kJ/kg.</li>
-<li><b>Rendimiento:</b> η = 1275,4 / 3173,2 = 40,2 %, frente al 58,7 % de un ciclo de Carnot entre las mismas temperaturas.</li>
+<li><b>Balance:</b> q<sub>entra</sub> = h<sub>3</sub> − h<sub>2</sub> = 3173,2 kJ/kg; w<sub>turbina</sub> = h<sub>3</sub> − h<sub>4</sub> = 1285,4 kJ/kg; w<sub>neto</sub> = 1285,4 − 10,1 = 1275,3 kJ/kg.</li>
+<li><b>Rendimiento:</b> η = 1275,3 / 3173,2 = 40,2 %, frente al 58,7 % de un ciclo de Carnot entre las mismas temperaturas.</li>
 </ol>
 <p class="autor">Hecha por Alejandro Martín, estudiante de ingeniería mecánica, con los mismos pasos que se piden en los exámenes. Si ves un error o echas en falta algo, escribe a <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>. <a href="../#sobre">Sobre el proyecto</a></p>
 </div></section>
@@ -254,7 +262,10 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 
 <script src="../comun/katex/katex.min.js"></script>
 <script src="if97.js"></script>
+<script src="../comun/extras.js"></script>
+<script src="../comun/informe.js"></script>
 <script src="app.js"></script>
 <script src="../comun/teoria.js" defer></script>
+<script src="../comun/ecuaciones.js" defer></script>
 </body>
 </html>

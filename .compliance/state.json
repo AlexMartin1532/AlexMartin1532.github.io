@@ -30,7 +30,7 @@
     },
     "lssi-cookies": {
       "status": "pass",
-      "evidence": "Solo localStorage de preferencias/estado (tema, vigas-v1, cerchas-v1, aire-v1, vapor-v1, r134a-v1); informado",
+      "evidence": "Solo localStorage de preferencias/estado (tema, vigas-v1, cerchas-v1, mohr-v1, aire-v1, vapor-v1, r134a-v1 y sus copias -previo); informado",
       "remediation": ""
     }
   },

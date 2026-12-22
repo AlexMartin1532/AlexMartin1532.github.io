@@ -11,6 +11,11 @@
 <meta property="og:description" content="Calcula paso a paso el rendimiento de los ciclos Otto, Diesel, mixto y Brayton: estados, calor, trabajo, presión media efectiva y diagramas p-v y T-s, con aire frío o calores específicos variables.">
 <meta property="og:url" content="https://calculadorasingenieria.com/ciclos-otto-diesel-brayton/">
 <meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://calculadorasingenieria.com/comun/vistas/og-aire.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Calculadora de ciclos de aire: diagrama p-v">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../comun/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../comun/sitio.css">
 <script src="../comun/tema.js"></script>
@@ -117,7 +122,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 </style>
 </head>
 <body>
-<div class="sitebar"><div class="wrap"><a class="marca" href="../">Calculadoras de ingeniería <b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../tablas-vapor-agua/">Vapor</a><a href="../ciclo-refrigeracion-r134a/">R134a</a><a href="../ciclos-otto-diesel-brayton/" aria-current=page>Ciclos de aire</a></nav></div></div>
+<div class="sitebar"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../circulo-de-mohr/">Mohr</a><a href="../tablas-vapor-agua/">Vapor</a><a href="../ciclo-refrigeracion-r134a/">R134a</a><a href="../ciclos-otto-diesel-brayton/" aria-current=page>Ciclos<span class="largo"> de aire</span></a></nav></div></div>
 <header><div class="wrap">
   <h1>Ciclos Otto, Diesel y Brayton: <span>rendimiento paso a paso</span></h1>
   <p class="sub">Elige un ciclo de aire estándar, escribe sus datos y obtén los estados, el calor y el trabajo de cada proceso, el rendimiento y los diagramas p-v y T-s, con la resolución paso a paso. También tienes las <a href="../tablas-vapor-agua/">tablas de vapor</a>, la <a href="../calculadora-vigas/">calculadora de vigas</a> y la <a href="../calculadora-celosias/">de celosías</a>.</p>
@@ -133,7 +138,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
     <li><b>Escribe los datos del ciclo</b>En Otto, Diesel y mixto, la relación de compresión r y el aporte de calor, que puedes dar de varias formas. En Brayton, la relación de presiones, la temperatura de entrada a la turbina y los rendimientos (100 % si son ideales; ε = 0 sin regenerador).</li>
     <li><b>Añade el tamaño, si lo necesitas</b>Con la cilindrada y las rpm, o con el caudal en el Brayton, se calcula la potencia.</li>
     <li><b>Lee los resultados</b>Arriba, el rendimiento, el trabajo neto y los calores; después, los diagramas p-v y T-s y las tablas de estados y procesos. Toca una fila de «Estados» para resaltarla en los diagramas.</li>
-    <li><b>Sigue la resolución</b>Está completa al final, con las interpolaciones en la tabla del aire. «Copiar LaTeX» se lleva las ecuaciones.</li>
+    <li><b>Sigue la resolución</b>Está completa al final, con las interpolaciones en la tabla del aire. «Copiar LaTeX» se lleva las ecuaciones, «Descargar PDF» genera un informe con todo y «Copiar enlace» crea un enlace que abre este mismo problema.</li>
   </ol>
   <p class="uso-nota">Tus datos se guardan en este navegador: al volver encontrarás el último ciclo que calculaste. Si prefieres verlo ya relleno, pulsa «Probar con un ejemplo».</p>
 </details></div>
@@ -251,6 +256,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
   </section>
 
   <section aria-label="Diagramas y resultados" id="res">
+    <div class="acciones" id="acciones"></div>
     <div id="error" class="err" hidden role="alert"></div>
     <div class="kpis" id="kpis"></div>
     <div class="leg"><span class="lr">Entra calor</span><span class="lbl">Sale calor</span><span class="ld">Compresión y expansión</span><span class="lo" id="leg-reg" hidden>Regenerador (interno)</span><span class="lx">Líneas auxiliares</span></div>
@@ -300,7 +306,10 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 <script src="../comun/katex/katex.min.js"></script>
 <script src="aire.js"></script>
 <script src="ciclos.js"></script>
+<script src="../comun/extras.js"></script>
+<script src="../comun/informe.js"></script>
 <script src="app.js"></script>
 <script src="../comun/teoria.js" defer></script>
+<script src="../comun/ecuaciones.js" defer></script>
 </body>
 </html>

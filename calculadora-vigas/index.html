@@ -4,13 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calcular flecha y momento flector de una viga paso a paso | Calculadora de vigas</title>
-<meta name="description" content="Calcula paso a paso la flecha, las reacciones y los diagramas de cortante y momento flector de vigas biapoyadas, en voladizo e hiperestáticas, con perfiles IPE y HEB. Gratis, en español, con teoría y ejemplo resuelto.">
+<meta name="description" content="Calcula paso a paso la flecha, las reacciones y los diagramas de cortante y momento flector de vigas biapoyadas, en voladizo, continuas e hiperestáticas, con perfiles IPE, HEB, HEA y UPN. Gratis, en español, con teoría y ejemplo resuelto.">
 <link rel="canonical" href="https://calculadorasingenieria.com/calculadora-vigas/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Calcular flecha y momento flector de una viga paso a paso | Calculadora de vigas">
-<meta property="og:description" content="Calcula paso a paso la flecha, las reacciones y los diagramas de cortante y momento flector de vigas biapoyadas, en voladizo e hiperestáticas, con perfiles IPE y HEB. Gratis, en español, con teoría y ejemplo resuelto.">
+<meta property="og:description" content="Calcula paso a paso la flecha, las reacciones y los diagramas de cortante y momento flector de vigas biapoyadas, en voladizo, continuas e hiperestáticas, con perfiles IPE, HEB, HEA y UPN. Gratis, en español, con teoría y ejemplo resuelto.">
 <meta property="og:url" content="https://calculadorasingenieria.com/calculadora-vigas/">
 <meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://calculadorasingenieria.com/comun/vistas/og-vigas.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Calculadora de vigas: diagramas de cortante y flector">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../comun/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../comun/sitio.css">
 <script src="../comun/tema.js"></script>
@@ -37,13 +42,9 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outli
 .seg{display:flex;margin-bottom:12px;border:1.5px solid var(--ink)}
 .seg button{flex:1;min-height:44px;border:0;background:none;cursor:pointer;font-weight:600}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.seg.tipos{display:grid;grid-template-columns:1fr 1fr}
+.seg.tipos{display:grid;grid-template-columns:1fr 1fr}.seg .ancho{grid-column:1/-1}
+.lista{display:grid;gap:8px;margin-bottom:8px}.lista>div{display:grid;grid-template-columns:22px minmax(0,1.3fr) minmax(0,1fr) 44px;gap:8px;align-items:center;font-weight:700}.lista input,.lista select{font-weight:400}
 .kpi.ko b{color:var(--red)}.kpi.ok b{color:var(--ink)}
-.acciones{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.acciones span{font-size:13px;color:var(--grey)}
-#pdf{min-height:44px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;font-weight:700;padding:0 16px}
-#pdf:hover{background:var(--red);border-color:var(--red)}
-#pdf:disabled{opacity:.6;cursor:progress}
 .carga{border-left:4px solid var(--ink);background:var(--soft);padding:10px 10px 2px;margin-bottom:10px;position:relative}
 .carga .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:700}
 .carga .row{margin-bottom:8px}
@@ -77,7 +78,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 .eq .katex-display{margin:0;text-align:left}
 .eq .katex-display>.katex{text-align:left}
 .katex{font-size:1.05em}
-.pasos-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pasos-bar{display:inline-flex;width:calc(100% - 26px);vertical-align:middle;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 #copiar-tex{min-height:40px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 12px;font-size:14px}
 #copiar-tex:hover{background:var(--ink);color:var(--bg)}
 #tex-src{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;margin-top:8px}
@@ -91,7 +92,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 
 </head>
 <body>
-<div class="sitebar"><div class="wrap"><a class="marca" href="../">Calculadoras de ingeniería <b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../calculadora-vigas/" aria-current=page>Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../tablas-vapor-agua/">Vapor</a><a href="../ciclo-refrigeracion-r134a/">R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos de aire</a></nav></div></div>
+<div class="sitebar"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../calculadora-vigas/" aria-current=page>Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../circulo-de-mohr/">Mohr</a><a href="../tablas-vapor-agua/">Vapor</a><a href="../ciclo-refrigeracion-r134a/">R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos<span class="largo"> de aire</span></a></nav></div></div>
 <header><div class="wrap">
   <h1>Calculadora de vigas: flecha, cortante y flector <span>paso a paso</span></h1>
   <p class="sub">Reacciones, diagramas de cortante y flector, momento máximo y flecha, con la resolución escrita como en un examen. Para estructuras de barras, usa la <a href="../calculadora-celosias/" style="color:var(--ink)">calculadora de celosías</a>.</p>
@@ -100,12 +101,12 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 <div class="wrap"><details class="guia uso" id="uso">
   <summary>Cómo usar la calculadora de vigas, paso a paso</summary>
   <ol>
-    <li><b>Elige el tipo de viga</b>Biapoyada, voladizo, empotrada-apoyada o biempotrada. Escribe la longitud L en metros y, si los apoyos no están en los extremos, su posición x medida desde la izquierda.</li>
-    <li><b>Pon las cargas</b>Pulsa «+ Puntual», «+ Repartida» o «+ Momento» y rellena su valor y su posición. Hacia abajo es positivo; una carga hacia arriba se escribe con signo menos. La × quita una carga.</li>
+    <li><b>Elige el tipo de viga</b>Biapoyada, voladizo, empotrada-apoyada, biempotrada o continua. Con «Continua o con rótulas» pones tantos apoyos y rótulas como quieras. Escribe la longitud L en metros y, si los apoyos no están en los extremos, su posición x medida desde la izquierda.</li>
+    <li><b>Pon las cargas</b>Pulsa «+ Puntual», «+ Repartida», «+ Triangular» o «+ Momento» y rellena su valor y su posición. Hacia abajo es positivo; una carga hacia arriba se escribe con signo menos. La × quita una carga.</li>
     <li><b>Elige material y sección</b>Hacen falta para la flecha y la tensión. Si solo buscas reacciones y diagramas, elige «Sin sección».</li>
     <li><b>Lee los resultados</b>Se actualizan solos al escribir. Arriba están las reacciones y los valores máximos con su posición; debajo, los diagramas de cortante, flector y la deformada.</li>
-    <li><b>Comprueba si cumple</b>Un aprovechamiento η de hasta el 100 % indica que la tensión no supera la resistencia de cálculo.</li>
-    <li><b>Sigue la resolución y llévatela</b>Al final está el cálculo completo. «Copiar LaTeX» copia las ecuaciones y «Descargar PDF» genera un informe con todo.</li>
+    <li><b>Comprueba si cumple</b>Se comprueban la tensión normal (aprovechamiento η de hasta el 100 %), la tensión cortante y la flecha frente al límite que elijas.</li>
+    <li><b>Sigue la resolución y llévatela</b>Al final está el cálculo completo. «Copiar LaTeX» copia las ecuaciones, «Descargar PDF» genera un informe con todo y «Copiar enlace» crea un enlace que abre este mismo problema.</li>
   </ol>
   <p class="uso-nota">Tus datos se guardan en este navegador: al volver encontrarás la última viga que calculaste. Si prefieres verlo ya relleno, pulsa «Probar con un ejemplo».</p>
 </details></div>
@@ -120,6 +121,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
       <dt>Voladizo</dt><dd>Viga con un solo extremo empotrado, que impide desplazamientos y giro (reacciones R<sub>A</sub>, H<sub>A</sub> y momento M<sub>A</sub>), y el otro libre. Puedes elegir si el empotramiento está a la izquierda o a la derecha.</dd>
       <dt>Empotrada-apoyada</dt><dd>Un extremo empotrado (A) y un apoyo móvil (B) donde tú digas. Tiene una reacción más de las que da el equilibrio: es <b>hiperestática de grado 1</b>. La ecuación que falta sale de la deformada: la flecha en B es cero.</dd>
       <dt>Biempotrada</dt><dd>Los dos extremos empotrados. Hiperestática de grado 2 en vertical: se añaden las condiciones de giro y flecha nulos en ambos extremos. Si hay cargas inclinadas, el axil se reparte entre los dos empotramientos.</dd>
+      <dt>Continua o con rótulas</dt><dd>Viga con los apoyos que quieras. Con más apoyos de los necesarios es hiperestática. Una <b>rótula</b> (viga Gerber) deja girar un trozo respecto al otro: ahí el flector es cero, lo que da una ecuación más. Si faltan apoyos, es un mecanismo y se avisa.</dd>
       <dt>Longitud L</dt><dd>Largo total de la viga, en metros. Todas las posiciones x se miden desde el extremo izquierdo.</dd>
     </dl>
     <h3>Cargas</h3>
@@ -127,6 +129,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
       <dt>Carga puntual P</dt><dd>Fuerza concentrada en un punto x, en kN. Positiva hacia abajo.</dd>
       <dt>Ángulo de la carga</dt><dd>Inclinación medida desde el eje de la viga. 90° es vertical; con menos de 90° empuja hacia la derecha y con más hacia la izquierda. Se descompone en P<sub>y</sub> = P·sen θ, que da cortante y flector, y P<sub>x</sub> = P·cos θ, que da esfuerzo axil.</dd>
       <dt>Carga repartida q</dt><dd>Carga uniforme en kN/m entre dos posiciones. Para las reacciones se sustituye por su resultante q·(b − a), en el centro del tramo.</dd>
+      <dt>Carga triangular o trapezoidal</dt><dd>Repartida que varía en línea recta desde q inicial hasta q final. Con uno de los dos a cero es triangular. Su resultante es el área, y en un triángulo pasa a un tercio de la base desde el lado mayor.</dd>
       <dt>Momento</dt><dd>Par aplicado en un punto, en kN·m. Positivo en sentido antihorario. No cambia el cortante, pero produce un salto en el diagrama de flector.</dd>
     </dl>
   </div>
@@ -135,7 +138,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
     <dl>
       <dt>Material y E</dt><dd>E es el módulo de elasticidad (rigidez del material) en GPa: acero 210, aluminio 70, hormigón unos 30, madera C24 unos 11. Con «Otro» puedes escribirlo.</dd>
       <dt>Límite elástico f<sub>y</sub> y γ<sub>M</sub></dt><dd>Tensión a partir de la cual el material deja de ser elástico (S235, S275 y S355 en acero; aleaciones 6063, 6061 y 6082 en aluminio; f<sub>m,k</sub> en madera). Se divide por el coeficiente parcial γ<sub>M</sub> (1,05 en acero) para obtener la resistencia de cálculo f<sub>yd</sub>. El hormigón armado no se comprueba así.</dd>
-      <dt>Sección</dt><dd>Forma de la viga vista en corte. Con sus medidas en mm se calculan A, I y W. Los perfiles IPE (doble T estrecha) y HEB (doble T ancha) usan las medidas de catálogo.</dd>
+      <dt>Sección</dt><dd>Forma de la viga vista en corte. Con sus medidas en mm se calculan A, I y W. Los perfiles IPE (doble T estrecha), HEB y HEA (doble T ancha, normal y ligera) y UPN (en U) usan las medidas de catálogo.</dd>
       <dt>A · área</dt><dd>Superficie de la sección, en cm².</dd>
       <dt>I · momento de inercia</dt><dd>Mide cuánto se resiste la sección a doblarse, en cm⁴. Cuanto más material lejos del eje neutro, mayor I y menor flecha.</dd>
       <dt>W · módulo resistente</dt><dd>W = I / y<sub>máx</sub>, en cm³. Relaciona el momento flector con la tensión máxima: σ = M / W.</dd>
@@ -150,8 +153,9 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
       <dt>M máx y V máx</dt><dd>Mayor valor absoluto de cada diagrama y su posición. Se muestran con su signo.</dd>
       <dt>σ máx</dt><dd>Tensión normal máxima, en MPa. Sin axil es la de flexión, σ = |M|<sub>máx</sub> / W; con cargas inclinadas se suma también el axil, σ = N/A ± M/W. Compárala con el límite elástico del material (por ejemplo 275 MPa en acero S275).</dd>
       <dt>Aprovechamiento η</dt><dd>η = σ<sub>máx</sub> / f<sub>yd</sub>. Cumple si no pasa del 100 %. El coeficiente de seguridad n = f<sub>y</sub> / σ<sub>máx</sub> dice cuántas veces cabe la tensión en el límite elástico. <span>Las cargas se usan tal cual: para un estado límite último, mayóralas antes (1,35 permanentes, 1,50 variables).</span></dd>
+      <dt>τ máx</dt><dd>Tensión cortante máxima, τ = V·S / (I·b), casi siempre en el eje neutro. En metales se compara con f<sub>yd</sub>/√3 (von Mises) y en madera con su resistencia a cortante.</dd>
       <dt>M<sub>B</sub>, H<sub>B</sub></dt><dd>Momento y reacción horizontal del empotramiento B en la viga biempotrada, con los mismos convenios que en A.</dd>
-      <dt>Flecha máx y deformada</dt><dd>Desplazamiento vertical máximo en mm, que se obtiene integrando EI·y'' = M(x). <span>L/flecha indica lo exigente que es: en vigas de edificación suele pedirse L/300 o más.</span></dd>
+      <dt>Flecha máx y deformada</dt><dd>Desplazamiento vertical máximo en mm, que se obtiene integrando EI·y'' = M(x). Se compara con la flecha admisible, por ejemplo L/300. <span>L es la distancia entre los apoyos de ese vano; en un voladizo se toma el doble de su longitud, como en el CTE. El CTE pide comprobarla con las cargas sin mayorar.</span></dd>
       <dt>Resolución paso a paso</dt><dd>El cálculo completo en ecuaciones. Con «Copiar LaTeX» te llevas el código para tu documento.</dd>
       <dt>Descargar PDF</dt><dd>Informe en A4 con los datos, los resultados, los diagramas y la resolución completa, listo para entregar o imprimir.</dd>
     </dl>
@@ -160,7 +164,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 </details></div>
 
 
-<div class="wrap"><main>
+<div class="wrap"><main class="movil">
   <section aria-label="Datos de la viga">
     <h2>Datos</h2>
     <div class="seg tipos" role="group" aria-label="Tipo de viga">
@@ -168,6 +172,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
       <button id="t-voladizo" type="button">Voladizo</button>
       <button id="t-empapoyada" type="button">Empotrada-apoyada</button>
       <button id="t-biempotrada" type="button">Biempotrada</button>
+      <button id="t-general" type="button" class="ancho">Continua o con rótulas</button>
     </div>
     <div class="row">
       <div><label for="L">Longitud L (m)</label><input id="L" type="text" inputmode="decimal" autocomplete="off"></div>
@@ -186,6 +191,12 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
     <div id="apoyos-emp" class="row">
       <div><label for="xR">Apoyo móvil B, x (m)</label><input id="xR" type="text" inputmode="decimal" autocomplete="off" placeholder="= L"></div>
     </div>
+    <div id="apoyos-gen" hidden>
+      <p class="hint">Apoyos y su posición x en metros. Los empotramientos solo pueden ir en los extremos. Una rótula une dos trozos de viga y no transmite momento.</p>
+      <div class="lista" id="gen-ap"></div>
+      <div class="lista" id="gen-ro"></div>
+      <div class="add"><button type="button" data-gen="ap">+ Apoyo</button><button type="button" data-gen="ro">+ Rótula</button></div>
+    </div>
     <p class="hint" id="hint-hiper" hidden>Viga hiperestática: las reacciones se obtienen con el equilibrio y las condiciones de la deformada (método de la doble integración).</p>
     <h2>Cargas</h2>
     <p class="hint">Cargas hacia abajo positivas. Ángulo de la carga puntual medido desde la viga: 90° es vertical; menos de 90° la inclina hacia la derecha. Momentos antihorarios positivos. x se mide desde el extremo izquierdo.</p>
@@ -193,10 +204,11 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
     <div class="add">
       <button type="button" data-add="P">+ Puntual</button>
       <button type="button" data-add="q">+ Repartida</button>
+      <button type="button" data-add="t">+ Triangular</button>
       <button type="button" data-add="M">+ Momento</button>
     </div>
-    <h2>Sección y material</h2>
-    <p class="hint">Para la flecha y la tensión máxima. Las medidas de la sección van en mm.</p>
+    <details class="plegar" id="pl-sec" open><summary><h2>Sección y material <span class="res" id="sec-res"></span></h2></summary>
+    <p class="hint">Para la flecha y las tensiones. Las medidas de la sección van en mm.</p>
     <div class="row">
       <div><label for="mat">Material</label><select id="mat"></select></div>
       <div><label for="E">E (GPa)</label><input id="E" type="text" inputmode="decimal" autocomplete="off"></div>
@@ -212,13 +224,16 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
     </div>
     <div id="sec-campos"></div>
     <div class="secprev" id="sec-prev"><svg id="sv-sec" viewBox="0 0 340 270" role="img" aria-label="Dibujo acotado de la sección"></svg><div id="sec-props"></div></div>
+    <div class="row"><div><label for="lim">Flecha admisible</label><select id="lim"><option value="300">L/300 (caso general)</option><option value="400">L/400 (tabiques ordinarios)</option><option value="500">L/500 (tabiques frágiles)</option><option value="250">L/250</option><option value="200">L/200</option><option value="0">No comprobar</option></select></div></div>
+    <p class="hint">Los tres primeros son los límites del CTE DB-SE. L es la distancia entre apoyos, o el doble del voladizo.</p>
+    </details>
   </section>
 
   <section aria-label="Resultados" id="res">
-    <div class="acciones"><span id="pdf-msg" role="status"></span><button type="button" id="pdf">Descargar PDF</button></div>
-    <div id="errores"></div>
-    <div class="kpis" id="kpis"></div>
-    <div class="fig"><h3>Viga y cargas</h3><svg id="sv-viga" height="150"></svg></div>
+    <div class="acciones" id="acciones"></div>
+    <div id="errores" class="antes"></div>
+    <div class="kpis antes" id="kpis"></div>
+    <div class="fig antes"><h3>Viga y cargas</h3><svg id="sv-viga" height="150"></svg></div>
     <div class="fig" id="fig-N" hidden><h3>Axil N(x) · kN <span style="font-weight:400;color:var(--grey)">(positivo: tracción)</span></h3><svg id="sv-N" height="110"></svg></div>
     <div class="fig"><h3>Cortante V(x) · kN</h3><svg id="sv-V" height="150"></svg></div>
     <div class="fig"><h3>Flector M(x) · kN·m <span style="font-weight:400;color:var(--grey)">(positivo: tracción abajo)</span></h3><svg id="sv-M" height="150"></svg></div>
@@ -236,7 +251,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 <h3>1. Reacciones en los apoyos</h3>
 <p>En una viga isostática bastan las ecuaciones de la estática. Cada carga repartida se sustituye por su resultante, aplicada en el centro de gravedad de la carga:</p>
 <div class="ec" data-tex="\begin{gathered} \sum F_y = 0:\quad R_A + R_B = \sum P_i + \int q(x)\,dx \\ \sum M_A = 0:\quad R_B\,L = \sum P_i\,x_i + \int q(x)\,x\,dx \end{gathered}">ΣFy = 0: RA + RB = ΣPi + ∫q dx;  ΣMA = 0: RB·L = ΣPi·xi + ∫q·x dx</div>
-<p>En vigas hiperestáticas (empotrada-apoyada o biempotrada) faltan ecuaciones, y la incógnita que sobra sale de imponer la compatibilidad de deformaciones: giro o flecha nulos en el apoyo.</p>
+<p>En una viga con rótulas (viga Gerber) cada rótula añade una ecuación: el momento flector en ella es cero. En vigas hiperestáticas (continuas, empotrada-apoyada o biempotrada) faltan ecuaciones, y la incógnita que sobra sale de imponer la compatibilidad de deformaciones: giro o flecha nulos en el apoyo.</p>
 <h3>2. Cortante y momento flector</h3>
 <p>Con las cargas hacia abajo positivas, las leyes de esfuerzos cumplen:</p>
 <div class="ec" data-tex="\frac{dV}{dx} = -q(x) \qquad\qquad \frac{dM}{dx} = V(x)">dV/dx = −q(x);  dM/dx = V(x)</div>
@@ -245,6 +260,8 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 <div class="ec" data-tex="\sigma_{\max} = \frac{|M|_{\max}}{W} \;\le\; \frac{f_y}{\gamma_M}">σmáx = |M|máx / W ≤ fy / γM</div>
 <p>Si hay cargas inclinadas, aparece también un esfuerzo axil N y su tensión se suma a la de flexión:</p>
 <div class="ec" data-tex="\sigma = \frac{N}{A} \pm \frac{M}{W}">σ = N/A ± M/W</div>
+<p>El cortante produce además una tensión tangencial, máxima en el eje neutro en las secciones habituales:</p>
+<div class="ec" data-tex="\tau_{\max} = \frac{|V|_{\max}\,S}{I\,b} \;\le\; \frac{f_y}{\sqrt{3}\,\gamma_M}">τmáx = |V|máx·S / (I·b) ≤ fy / (√3·γM)</div>
 <h3>4. Flecha</h3>
 <p>Se integra dos veces la ecuación de la elástica y las constantes salen de las condiciones de apoyo (flecha nula en los apoyos y, en un empotramiento, también giro nulo):</p>
 <div class="ec" data-tex="E I \, y&#x27;&#x27;(x) = M(x)">E·I·y&#x27;&#x27;(x) = M(x)</div>
@@ -264,22 +281,25 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 </ol>
 <p class="autor">Hecha por Alejandro Martín, estudiante de ingeniería mecánica, con los mismos pasos que se piden en los exámenes. Si ves un error o echas en falta algo, escribe a <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>. <a href="../#sobre">Sobre el proyecto</a></p>
 </div></section>
-<footer><div class="wrap">Vigas isostáticas e hiperestáticas (biempotrada y empotrada-apoyada), sección constante. Comprueba siempre los resultados con tus apuntes. La flecha se obtiene integrando EI·y'' = M(x) tramo a tramo.</div></footer>
+<footer><div class="wrap">Vigas isostáticas e hiperestáticas, continuas y con rótulas, de sección constante. Comprueba siempre los resultados con tus apuntes. La flecha se obtiene integrando EI·y'' = M(x) tramo a tramo.</div></footer>
 <div class="sitepie"><div class="wrap">Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <a href="../">Más calculadoras</a> · <a href="../legal/">Aviso legal y privacidad</a></div></div>
 
 <script src="engine.js"></script>
 <script src="secciones.js"></script>
+<script src="../comun/extras.js"></script>
+<script src="../comun/informe.js"></script>
 <script>
 {
 const $ = (id) => document.getElementById(id);
 const fmt = Vigas.fmt;
-const NOMBRES = { P: 'Carga puntual', q: 'Carga repartida', M: 'Momento' };
+const NOMBRES = { P: 'Carga puntual', q: 'Carga repartida', t: 'Carga triangular o trapezoidal', M: 'Momento' };
 const CAMPOS = {
   P: [['P', 'P (kN)'], ['x', 'x (m)'], ['ang', 'ángulo (°)']],
   q: [['q', 'q (kN/m)'], ['a', 'desde (m)'], ['b', 'hasta (m)']],
+  t: [['q1', 'q inicial (kN/m)'], ['q2', 'q final (kN/m)'], ['a', 'desde (m)'], ['b', 'hasta (m)']],
   M: [['M', 'M (kN·m)'], ['x', 'x (m)']],
 };
-let state = { tipo: 'biapoyada', L: '6', xA: '', xB: '', xR: '', lado: 'izq', mat: 'acero', E: '210', grado: 'S275', fy: '275', gM: '1.05', sec: 'IPE', n: '300', dims: {}, I: '', W: '', cargas: [{ tipo: 'P', P: '10', x: '2', ang: '90' }, { tipo: 'q', q: '5', a: '0', b: '6' }] };
+let state = { tipo: 'biapoyada', L: '6', xA: '', xB: '', xR: '', lado: 'izq', mat: 'acero', E: '210', grado: 'S275', fy: '275', gM: '1.05', sec: 'IPE', n: '300', dims: {}, I: '', W: '', A: '', lim: '300', ap: [], ro: [], cargas: [{ tipo: 'P', P: '10', x: '2', ang: '90' }, { tipo: 'q', q: '5', a: '0', b: '6' }] };
 const INICIAL = JSON.stringify(state);
 let uid = 0;
 
@@ -290,14 +310,23 @@ function pintarCargas() {
       <div class="row">${CAMPOS[c.tipo].map(([k, l]) => `<div><label for="c${i}-${k}">${l}</label><input id="c${i}-${k}" data-i="${i}" data-k="${k}" type="text" inputmode="decimal" autocomplete="off" value="${esc(coma(c[k]))}"></div>`).join('')}</div>
     </div>`).join('') || '<p class="hint">Sin cargas. Añade alguna abajo.</p>';
 }
+// Lista de apoyos y rótulas de la viga continua
+const APG = { fijo: 'Fijo', movil: 'Móvil', empotr: 'Empotramiento' };
+function pintarGeneral() {
+  $('gen-ap').innerHTML = state.ap.map((a, i) => `<div><span>${i + 1}</span><select data-ga="${i}" data-c="t" aria-label="Tipo del apoyo ${i + 1}">${Object.entries(APG).map(([k, n]) => `<option value="${k}"${a.t === k ? ' selected' : ''}>${n}</option>`).join('')}</select><input data-ga="${i}" data-c="x" type="text" inputmode="decimal" autocomplete="off" value="${esc(coma(a.x))}" aria-label="Posición x del apoyo ${i + 1} en metros"><button class="del" type="button" data-gdel="ap" data-i="${i}" aria-label="Quitar apoyo ${i + 1}">×</button></div>`).join('');
+  $('gen-ro').innerHTML = state.ro.map((x, i) => `<div><span></span><span>Rótula ${i + 1}</span><input data-gr="${i}" type="text" inputmode="decimal" autocomplete="off" value="${esc(coma(x))}" aria-label="Posición x de la rótula ${i + 1} en metros"><button class="del" type="button" data-gdel="ro" data-i="${i}" aria-label="Quitar rótula ${i + 1}">×</button></div>`).join('');
+}
 function pintarDatos() {
   for (const k of ['L', 'E', 'xA', 'xB', 'xR']) $(k).value = coma(state[k]);
-  for (const t of ['biapoyada', 'voladizo', 'empapoyada', 'biempotrada']) $('t-' + t).setAttribute('aria-pressed', state.tipo === t);
+  for (const t of ['biapoyada', 'voladizo', 'empapoyada', 'biempotrada', 'general']) $('t-' + t).setAttribute('aria-pressed', state.tipo === t);
   for (const t of ['izq', 'der']) $('l-' + t).setAttribute('aria-pressed', (state.lado || 'izq') === t);
   $('apoyos-bi').hidden = state.tipo !== 'biapoyada';
   $('apoyos-vol').hidden = state.tipo !== 'voladizo' && state.tipo !== 'empapoyada';
   $('apoyos-emp').hidden = state.tipo !== 'empapoyada';
   $('hint-hiper').hidden = state.tipo !== 'empapoyada' && state.tipo !== 'biempotrada';
+  $('apoyos-gen').hidden = state.tipo !== 'general';
+  if (state.tipo === 'general') pintarGeneral();
+  $('lim').value = state.lim;
   $('xR').placeholder = state.lado === 'der' ? '0' : '= L';
   pintarCargas();
   pintarSeccion();
@@ -314,9 +343,12 @@ function calcular() {
   if (state.xA !== '' && state.xA != null) viga.xA = num(state.xA);
   if (state.tipo === 'biapoyada' && state.xB !== '' && state.xB != null) viga.xB = num(state.xB);
   if (state.tipo === 'empapoyada' && state.xR !== '' && state.xR != null) viga.xB = num(state.xR);
+  if (state.tipo === 'general') { viga.apoyos = state.ap.map((a) => ({ t: a.t, x: num(a.x) })); viga.rotulas = state.ro.map(num); }
+  viga.lim = +state.lim || 0;
   const mat = Secciones.MATERIALES[state.mat];
   if (mat && mat.gM && state.grado !== 'ninguno') {
     viga.fy = num(state.fy); viga.gM = num(state.gM);
+    if (mat.fv) viga.fv = mat.fv;
     const g = mat.grados.find(([n]) => n === state.grado);
     viga.nombreMaterial = g ? `${mat.nombre} ${g[0]}` : mat.nombre;
   }
@@ -325,6 +357,7 @@ function calcular() {
     if (isFinite(E) && E > 0) { viga.E = E; viga.I = sc.I; }
     if (sc.W) viga.W = sc.W;
     if (sc.A) viga.A = sc.A;
+    if (sc.S) { viga.S = sc.S; viga.bw = sc.bw; viga.pasoS = sc.pasoS; viga.puntoTau = sc.puntoTau; }
     if (sc.ySup) { viga.ySup = sc.ySup; viga.yInf = sc.yInf; }
     viga.pasosSeccion = sc.pasos; viga.nombreSeccion = sc.nombre;
   }
@@ -337,19 +370,31 @@ function calcular() {
   if (!r.ok) { ultimo = null; return; }
   ultimo = r;
   const R = r.reacciones;
-  const k = [['R<sub>A</sub>', fmt(R.RA) + ' <i>kN</i>']];
-  if (r.tipo !== 'biapoyada') k.push(['M<sub>A</sub> (empotr.)', fmt(R.MA) + ' <i>kN·m</i>']);
-  if (r.tipo !== 'voladizo') k.push(['R<sub>B</sub>', fmt(R.RB) + ' <i>kN</i>']);
-  if (r.tipo === 'biempotrada') k.push(['M<sub>B</sub> (empotr.)', fmt(R.MB) + ' <i>kN·m</i>']);
-  if (r.hayAxil) k.push(['H<sub>A</sub>', fmt(R.H) + ' <i>kN</i>']);
-  if (r.hayAxil && r.tipo === 'biempotrada') k.push(['H<sub>B</sub>', fmt(R.HB) + ' <i>kN</i>']);
+  const k = [];
+  if (r.tipo === 'general') r.reac.forEach((a) => {
+    k.push([`R<sub>${a.n}</sub>`, fmt(a.R) + ' <i>kN</i>']);
+    if (a.t === 'empotr') k.push([`M<sub>${a.n}</sub> (empotr.)`, fmt(a.M) + ' <i>kN·m</i>']);
+    if (r.hayAxil && a.t !== 'movil') k.push([`H<sub>${a.n}</sub>`, fmt(a.H) + ' <i>kN</i>']);
+  });
+  else {
+    k.push(['R<sub>A</sub>', fmt(R.RA) + ' <i>kN</i>']);
+    if (r.tipo !== 'biapoyada') k.push(['M<sub>A</sub> (empotr.)', fmt(R.MA) + ' <i>kN·m</i>']);
+    if (r.tipo !== 'voladizo') k.push(['R<sub>B</sub>', fmt(R.RB) + ' <i>kN</i>']);
+    if (r.tipo === 'biempotrada') k.push(['M<sub>B</sub> (empotr.)', fmt(R.MB) + ' <i>kN·m</i>']);
+    if (r.hayAxil) k.push(['H<sub>A</sub>', fmt(R.H) + ' <i>kN</i>']);
+    if (r.hayAxil && r.tipo === 'biempotrada') k.push(['H<sub>B</sub>', fmt(R.HB) + ' <i>kN</i>']);
+  }
   k.push(
     ['M máx', fmt(r.Mmax.valor) + ' <i>kN·m</i>', `en x = ${fmt(r.Mmax.x)} m`, 1],
     ['V máx', fmt(r.Vmax.valor) + ' <i>kN</i>', `en x = ${fmt(r.Vmax.x)} m`]);
   if (r.sigma) k.push([r.sigma.conAxil ? 'σ máx (axil + flexión)' : r.hayAxil ? 'σ de flexión, sin axil' : 'σ máx (flexión)', fmt(r.sigma.valor, 1) + ' <i>MPa</i>', `en x = ${fmt(r.sigma.x)} m`]);
   const cp = r.comprobacion;
   if (cp) k.push(['Aprovechamiento η', fmt(cp.eta * 100, 1) + ' <i>%</i>', cp.cumple ? `Cumple · n = ${fmt(cp.n)}` : `No cumple: σ > f<sub>yd</sub> = ${fmt(cp.fyd, 1)} MPa`, cp.cumple ? 'ok' : 'ko']);
-  if (r.flecha) k.push(['Flecha máx', fmt(Math.abs(r.flecha.valor_mm), 2) + ' <i>mm</i>', `en x = ${fmt(r.flecha.x)} m`]);
+  if (r.tau) k.push(['τ máx (cortante)', fmt(r.tau.valor, 1) + ' <i>MPa</i>', r.tau.adm ? `${r.tau.cumple ? 'Cumple' : 'No cumple'} · límite ${fmt(r.tau.adm, 1)} MPa` : `en x = ${fmt(r.tau.x)} m`, r.tau.adm ? (r.tau.cumple ? 'ok' : 'ko') : 0]);
+  if (r.flecha) {
+    const ad = r.flecha.adm;
+    k.push(['Flecha máx', fmt(Math.abs(r.flecha.valor_mm), 2) + ' <i>mm</i>', `en x = ${fmt(r.flecha.x)} m${ad ? `<br>${ad.cumple ? 'Cumple' : 'No cumple'} L/${ad.lim}` : ''}${r.flecha.rel > 1e-12 ? ` · es L/${Math.round(1 / r.flecha.rel)}` : ''}`, ad ? (ad.cumple ? 'ok' : 'ko') : 0]);
+  }
   $('kpis').innerHTML = k.map(([t, v, s, m]) => `<div class="kpi${m === 1 ? ' main' : m ? ' ' + m : ''}"><small>${t}</small><b>${v}</b>${s ? `<small>${s}</small>` : ''}</div>`).join('');
   pintarPasos(r.pasos);
   dibujar();
@@ -443,8 +488,21 @@ function dibujarViga(svg, r, cargas) {
       poner(a, [y0 + 38], ap.n, 1);
     }
   });
+  (r.rotulas || []).forEach((x) => { s += `<circle cx="${sx(x)}" cy="${y0}" r="6.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/>`; });
   cargas.forEach((c) => {
-    if (c.tipo === 'q') {
+    if (c.tipo === 't') {
+      // altura proporcional a la carga; hacia arriba (negativa) también sobre la viga, con la flecha invertida
+      const a = sx(c.a), b = sx(c.b), n = Math.max(3, Math.round((b - a) / 26)), qm = Math.max(Math.abs(c.q1), Math.abs(c.q2), 1e-9);
+      const q = (f) => c.q1 + (c.q2 - c.q1) * f, al = (f) => (34 * Math.abs(q(f))) / qm;
+      const cero = c.q1 * c.q2 < 0 ? [c.q1 / (c.q1 - c.q2)] : [];
+      s += `<polyline points="${[0, ...cero, 1].map((f) => `${(a + (b - a) * f).toFixed(1)},${(y0 - 6 - al(f)).toFixed(1)}`).join(' ')}" fill="none" stroke="var(--blue)" stroke-width="2"/>`;
+      for (let j = 0; j <= n; j++) { const f = j / n, x = a + (b - a) * f, h = al(f); if (h > 9) s += q(f) > 0 ? flechaSVG(x, y0 - 6 - h, x, y0 - 6, 'var(--blue)') : flechaSVG(x, y0 - 6, x, y0 - 6 - h, 'var(--blue)'); }
+      [[0, c.q1], [1, c.q2]].forEach(([f, v]) => {
+        if (!v) return;
+        const t = fmt(v, 1) + ' kN/m', y = y0 - 12 - al(f), p = poner(a + (b - a) * f, [y, y - 14, y - 28], t, 1);
+        s += `<text x="${p.x}" y="${p.y}" text-anchor="middle" style="font-weight:700;fill:var(--blue)">${t}</text>`;
+      });
+    } else if (c.tipo === 'q') {
       const a = sx(c.a), b = sx(c.b), n = Math.max(2, Math.round((b - a) / 26));
       s += `<line x1="${a}" x2="${b}" y1="${y0 - 34}" y2="${y0 - 34}" stroke="var(--blue)" stroke-width="2"/>`;
       for (let j = 0; j <= n; j++) s += flechaSVG(a + ((b - a) * j) / n, y0 - 34, a + ((b - a) * j) / n, y0 - 6, 'var(--blue)');
@@ -482,13 +540,13 @@ function dibujar() {
   const seg = (f) => curva(r, f, r.tramos);
   $('fig-N').hidden = !r.hayAxil;
   if (r.hayAxil) diagrama($('sv-N'), seg((t) => t.N), r.L, 'var(--ink)');
-  diagrama($('sv-V'), seg((t, x) => t.V[0] + t.V[1] * x), r.L, 'var(--blue)');
-  diagrama($('sv-M'), seg((t, x) => t.M[0] + t.M[1] * x + t.M[2] * x * x), r.L, 'var(--red)');
+  diagrama($('sv-V'), seg((t, x) => Vigas.pol(t.V, x)), r.L, 'var(--blue)');
+  diagrama($('sv-M'), seg((t, x) => Vigas.pol(t.M, x)), r.L, 'var(--red)');
   $('fig-y').hidden = !r.flecha;
   if (r.flecha) {
     const pts = []; for (let j = 0; j <= 200; j++) { const x = (r.L * j) / 200; pts.push([x, r.y(x)]); }
     // solo la flecha máxima y la de los extremos libres
-    diagrama($('sv-y'), pts, r.L, 'var(--ink)', [r.flecha.x, 0, r.L].map((x) => [x, r.y(x)]));
+    diagrama($('sv-y'), pts, r.L, 'var(--ink)', [r.flecha.x, 0, r.L, ...r.rotulas].map((x) => [x, r.y(x)]));
   }
 }
 
@@ -496,7 +554,7 @@ const DIMS_DEF = { rect: { b: '100', h: '200' }, rhueca: { b: '100', h: '200', t
 {
   const S = Secciones;
   $('mat').innerHTML = Object.entries(S.MATERIALES).map(([k, m]) => `<option value="${k}">${m.nombre}${m.E ? ` (${m.E} GPa)` : ''}</option>`).join('');
-  $('sec').innerHTML = [['IPE', 'Perfil IPE'], ['HEB', 'Perfil HEB'], ['rect', 'Rectangular'], ['rhueca', 'Rectangular hueca'], ['circ', 'Circular maciza'], ['tubo', 'Tubo circular'], ['dobleT', 'Doble T a medida'], ['T', 'Sección en T'], ['manual', 'Introducir I a mano'], ['ninguna', 'Sin sección (no calcular flecha)']].map(([k, n]) => `<option value="${k}">${n}</option>`).join('');
+  $('sec').innerHTML = [['IPE', 'Perfil IPE'], ['HEB', 'Perfil HEB'], ['HEA', 'Perfil HEA'], ['UPN', 'Perfil UPN'], ['rect', 'Rectangular'], ['rhueca', 'Rectangular hueca'], ['circ', 'Circular maciza'], ['tubo', 'Tubo circular'], ['dobleT', 'Doble T a medida'], ['T', 'Sección en T'], ['manual', 'Introducir I a mano'], ['ninguna', 'Sin sección (no calcular flecha)']].map(([k, n]) => `<option value="${k}">${n}</option>`).join('');
 }
 function seccionActual() {
   const t = state.sec;
@@ -506,7 +564,7 @@ function seccionActual() {
     if (!(I > 0)) return state.I === '' || state.I == null ? null : { ok: false, errores: ['Sección: I debe ser un número positivo.'] };
     return { ok: true, nombre: 'introducida a mano', I, W: W > 0 ? W : null, A: A > 0 ? A : null, pasos: [`I = <b>${fmt(I, 1)} cm⁴</b>${W > 0 ? `, W = <b>${fmt(W, 1)} cm³</b>` : ''}${A > 0 ? `, A = <b>${fmt(A)} cm²</b>` : ''} (datos introducidos)`] };
   }
-  if (t === 'IPE' || t === 'HEB') return Secciones.seccion(t, { n: +state.n });
+  if (Secciones.PERFILES[t]) return Secciones.seccion(t, { n: +state.n });
   const d = state.dims[t] || DIMS_DEF[t];
   return Secciones.seccion(t, Object.fromEntries(Object.entries(d).map(([k, v]) => [k, num(v)])));
 }
@@ -533,7 +591,7 @@ function pintarSeccion() {
   pintarGrado();
   const t = state.sec;
   let h = '';
-  if (t === 'IPE' || t === 'HEB') {
+  if (Secciones.PERFILES[t]) {
     const ns = Object.keys(Secciones.PERFILES[t]);
     if (!ns.includes(String(state.n))) state.n = t === 'IPE' ? '300' : '200';
     h = `<div class="row"><div><label for="sec-n">Tamaño</label><select id="sec-n">${ns.map((n) => `<option value="${n}"${String(state.n) === n ? ' selected' : ''}>${t} ${n}</option>`).join('')}</select></div></div>`;
@@ -548,17 +606,22 @@ function pintarSeccion() {
 }
 function pintarPropsSeccion() {
   const sc = seccionActual(), t = state.sec;
+  pintarResumenSeccion();
   $('sec-prev').hidden = !sc || !sc.ok;
   if (!sc || !sc.ok) return;
   $('sec-props').innerHTML = `${sc.A ? `A = <b>${fmt(sc.A)} cm²</b> · ` : ''}I = <b>${fmt(sc.I, 1)} cm⁴</b>${sc.W ? ` · W = <b>${fmt(sc.W, 1)} cm³</b>` : ''}`;
   dibujarSeccion(sc, t);
+}
+function pintarResumenSeccion() {
+  const t = state.sec;
+  $('sec-res').textContent = t === 'ninguna' ? 'Sin sección' : Secciones.PERFILES[t] ? `${t} ${state.n}` : t === 'manual' ? 'I a mano' : Secciones.NOMBRES[t];
 }
 function dibujarSeccion(sc, t) {
   const svg = $('sv-sec');
   const W = 340, Hs = 270;
   if (t === 'manual') { svg.innerHTML = `<text x="${W / 2}" y="${Hs / 2}" text-anchor="middle" style="fill:var(--grey);font-size:14px">Sección introducida a mano: sin dibujo</text>`; return; }
   let g;
-  if (t === 'IPE' || t === 'HEB') { const [h, b, tw, tf, r] = Secciones.PERFILES[t][state.n]; g = { k: 'I', h, b, tw, tf, r }; }
+  if (Secciones.PERFILES[t]) { const [h, b, tw, tf, r] = Secciones.PERFILES[t][state.n]; g = { k: t === 'UPN' ? 'U' : 'I', h, b, tw, tf, r }; }
   else { const d = state.dims[t] || {}; g = Object.fromEntries(Object.entries(d).map(([k, v]) => [k, num(v)])); g.k = t === 'dobleT' ? 'I' : t; }
   const n = (v) => fmt(v, v % 1 ? 1 : 0);
   const Hm = g.h || g.d, Bm = g.b || g.d;
@@ -580,11 +643,12 @@ function dibujarSeccion(sc, t) {
   else if (g.k === 'rhueca') { const tt = e(g.t); s += `<path d="M${x0} ${y0}h${w}v${hh}h${-w}z M${x0 + tt} ${y0 + tt}v${hh - 2 * tt}h${w - 2 * tt}v${-(hh - 2 * tt)}z" fill-rule="evenodd" ${F}/>`; flechaA(x1 + 26, y0 + hh * 0.3, x1 - tt / 2, y0 + hh * 0.3, `t = ${n(g.t)}`); }
   else if (g.k === 'circ') s += `<circle cx="${cx}" cy="${cy}" r="${w / 2}" ${F}/>`;
   else if (g.k === 'tubo') { const tt = e(g.t); s += `<path d="M${cx - w / 2} ${cy}a${w / 2} ${w / 2} 0 1 0 ${w} 0a${w / 2} ${w / 2} 0 1 0 ${-w} 0z M${cx - w / 2 + tt} ${cy}a${w / 2 - tt} ${w / 2 - tt} 0 1 0 ${w - 2 * tt} 0a${w / 2 - tt} ${w / 2 - tt} 0 1 0 ${-(w - 2 * tt)} 0z" fill-rule="evenodd" ${F}/>`; const a = Math.PI / 4, rr = w / 2 - tt / 2; flechaA(cx + w / 2 + 18, cy - w / 2 + 6, cx + rr * Math.cos(a), cy - rr * Math.sin(a), `t = ${n(g.t)}`); }
-  else if (g.k === 'I' || g.k === 'T') {
-    const tf = e(g.tf), tw = e(g.tw), xw = cx - tw / 2;
+  else if (g.k === 'I' || g.k === 'T' || g.k === 'U') {
+    const tf = e(g.tf), tw = e(g.tw), xw = g.k === 'U' ? x0 : cx - tw / 2;
     let d = `M${x0} ${y0}h${w}v${tf}h${-(w - tw) / 2}v${hh - tf - (g.k === 'I' ? tf : 0)}`;
     d += g.k === 'I' ? `h${(w - tw) / 2}v${tf}h${-w}v${-tf}h${(w - tw) / 2}` : `h${-tw}`;
     d += `v${-(hh - tf - (g.k === 'I' ? tf : 0))}h${-(w - tw) / 2}z`;
+    if (g.k === 'U') d = `M${x0} ${y0}h${w}v${tf}h${-(w - tw)}v${hh - 2 * tf}h${w - tw}v${tf}h${-w}z`;
     s += `<path d="${d}" ${F}/>`;
     // tf a la derecha del ala superior
     aux(x1 + 2, y0, x1 + 20, y0); aux(x1 + 2, y0 + tf, x1 + 20, y0 + tf);
@@ -644,118 +708,56 @@ $('copiar-tex').addEventListener('click', async (e) => {
   setTimeout(() => { b.textContent = 'Copiar LaTeX'; }, 2000);
 });
 
-// ---- Informe en PDF ----
-const COLORES = { '--ink': '#111', '--red': '#e4002b', '--blue': '#1d4ed8', '--grey': '#6f6f6f', '--line': '#e3e3e3', '--bg': '#fff', '--soft': '#f5f5f5' };
-const sinVars = (h) => h.replace(/var\((--[a-z]+)\)/g, (_, v) => COLORES[v] || '#111');
-let descargas = null;
-Promise.resolve(window.claude?.use?.('downloads')).then((d) => { descargas = d || null; }).catch(() => {});
-function cargarScript(src) {
-  return new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = ko; document.head.appendChild(sc); });
-}
-async function html2pdfListo() {
-  if (!window.html2pdf) {
-    await cargarScript('../comun/html2pdf/html2pdf.bundle.min.js');
-  }
-  return window.html2pdf;
-}
-function svgPlano(id) {
-  const sv = $(id);
-  if (!sv || sv.closest('[hidden]')) return '';
-  const vb = sv.getAttribute('viewBox');
-  const w = vb ? +vb.split(' ')[2] : sv.clientWidth || 600, h = vb ? +vb.split(' ')[3] : +sv.getAttribute('height');
-  const dw = vb ? w : 700, dh = Math.round((h * dw) / w);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${dw}" height="${dh}" viewBox="0 0 ${w} ${h}" overflow="visible"><style>text{font-family:Archivo,Arial,sans-serif;font-size:12px;fill:#111}</style>${sinVars(sv.innerHTML)}</svg>`;
-  // como imagen: el generador de PDF la coloca sin recortes
-  return `<img alt="" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}" width="${dw}" height="${dh}" style="display:block;margin:0 auto;max-width:none">`;
-}
+// ---- Informe en PDF y enlace para compartir ----
 const TIPOS = { biapoyada: 'Biapoyada (isostática)', voladizo: 'Voladizo (isostática)', empapoyada: 'Empotrada-apoyada (hiperestática de grado 1)', biempotrada: 'Biempotrada (hiperestática de grado 2)' };
 const APOYOS = { fijo: 'apoyo fijo', movil: 'apoyo móvil', empotr: 'empotramiento' };
-function informeHTML() {
+function textoCarga(c) {
+  if (c.tipo === 'P') return `Puntual P = ${fmt(c.P)} kN en x = ${fmt(c.x)} m${isFinite(c.ang) && Math.abs(c.ang - 90) > 1e-9 ? `, a ${fmt(c.ang, 1)}°` : ''}`;
+  if (c.tipo === 'M') return `Momento M = ${fmt(c.M)} kN·m en x = ${fmt(c.x)} m`;
+  return `Repartida ${c.tipo === 'q' ? `q = ${fmt(c.q)} kN/m` : `de ${fmt(c.q1)} a ${fmt(c.q2)} kN/m`} entre x = ${fmt(c.a)} y ${fmt(c.b)} m`;
+}
+Informe.boton($('acciones'), () => {
+  if (!ultimo) return 'Corrige los datos antes de exportar.';
   const r = ultimo, m = Secciones.MATERIALES[state.mat], sc = seccionActual();
-  const cargas = cargasNum().map((c, i) => `${i + 1}. ${c.tipo === 'P' ? `Puntual P = ${fmt(c.P)} kN en x = ${fmt(c.x)} m${isFinite(c.ang) && Math.abs(c.ang - 90) > 1e-9 ? `, a ${fmt(c.ang, 1)}°` : ''}` : c.tipo === 'q' ? `Repartida q = ${fmt(c.q)} kN/m entre x = ${fmt(c.a)} y ${fmt(c.b)} m` : `Momento M = ${fmt(c.M)} kN·m en x = ${fmt(c.x)} m`}`);
-  const filas = [
-    ['Tipo de viga', TIPOS[r.tipo]],
-    ['Longitud', `L = ${fmt(r.L)} m`],
-    ['Apoyos', r.apoyos.map((a) => `${a.n}: ${APOYOS[a.t]} en x = ${fmt(a.x)} m`).join('<br>')],
-    ['Cargas', cargas.join('<br>') || 'Sin cargas'],
-    ['Material', `${esc(m.nombre)} · E = ${esc(coma(state.E))} GPa${r.comprobacion ? ` · f<sub>y</sub> = ${fmt(r.comprobacion.fy, 0)} MPa · γ<sub>M</sub> = ${fmt(r.comprobacion.gM)}` : ''}`],
-    ['Sección', sc && sc.ok ? `${esc(sc.nombre || '')}${state.sec === 'IPE' || state.sec === 'HEB' ? ' ' + esc(state.n) : ''} · ${esc($('sec-props').textContent)}` : 'Sin sección'],
-  ];
-  const kpis = [...$('kpis').children].map((k) => `<div class="k${k.classList.contains('ko') ? ' ko' : ''}">${k.innerHTML}</div>`).join('');
-  const figs = [['sv-viga', 'Viga y cargas'], ['sv-N', 'Axil N(x) · kN'], ['sv-V', 'Cortante V(x) · kN'], ['sv-M', 'Flector M(x) · kN·m (positivo: tracción abajo)'], ['sv-y', 'Deformada y(x) · mm']]
-    .map(([id, t]) => { const s = svgPlano(id); return s ? `<div class="f"><h3>${t}</h3>${s}</div>` : ''; }).join('').replace('<div class="f">', '<div class="f"><h2>Diagramas</h2>');
-  const sec = svgPlano('sv-sec');
-  return `<div class="informe">
-  <h1>Cálculo de viga <span>paso a paso</span></h1>
-  <p class="meta">${new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
-  <h2>Datos</h2>
-  <table>${filas.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table>
-  ${sec ? `<div class="f sec">${sec}</div>` : ''}
-  <h2>Resultados</h2>
-  <div class="kp">${kpis}</div>
-  ${figs}
-  <h2>Resolución paso a paso</h2>
-  <div class="pasos">${$('pasos').innerHTML}</div>
-  <p class="pie">Generado con la calculadora de vigas paso a paso. Comprueba siempre los resultados con tus apuntes.</p>
-</div>`;
-}
-const CSS_INFORME = `.informe{width:700px;background:#fff;color:#111;font:14px/1.5 Archivo,Arial,sans-serif;padding:0 2px}
-.informe h1{font-size:30px;margin:0;color:#111;border-top:8px solid #111;padding-top:12px}.informe h1 span{color:#e4002b}
-.informe .meta{color:#666;margin:4px 0 6px}
-.informe h2{font-size:18px;color:#111;border-top:3px solid #111;padding-top:6px;margin:18px 0 8px}
-.informe h3{font-size:13px;margin:10px 0 4px}
-.informe table{border-collapse:collapse;width:100%}.informe th{text-align:left;width:120px;vertical-align:top;padding:4px 8px 4px 0;color:#666;font-weight:600}.informe td{padding:4px 0;border-bottom:1px solid #e3e3e3}
-.informe .sec{margin-top:8px}.informe .sec svg{display:block;margin:0 auto}
-.informe .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 14px}
-.informe .k small{display:block;color:#666;font-size:12px}.informe .k b{display:block;font-size:20px;font-weight:800;line-height:1.15;color:#111}.informe .k b i{font-style:normal;font-size:13px}.informe .k.ko b{color:#e4002b}
-.informe .f{break-inside:avoid}
-.informe .pasos{overflow:visible}.informe .pasos h4{color:#e4002b;margin:14px 0 4px;font-size:15px}.informe .pasos p{margin:4px 0}
-.informe .eq{overflow:visible;margin:4px 0 8px}.informe .eq .katex-display{margin:0;text-align:left}
-.informe .pie{color:#666;font-size:12px;border-top:1px solid #e3e3e3;margin-top:18px;padding-top:6px}`;
-async function exportarPDF() {
-  const b = $('pdf'), msg = (t) => { $('pdf-msg').textContent = t; };
-  if (!ultimo) { msg('Corrige los datos antes de exportar.'); return; }
-  b.disabled = true; msg('Generando PDF…');
-  const caja = document.createElement('div');
-  caja.style.cssText = 'position:absolute;left:-10000px;top:0';
-  caja.innerHTML = `<style>${CSS_INFORME}</style>${informeHTML()}`;
-  document.body.appendChild(caja);
-  try {
-    // ecuaciones más anchas que la página: se reduce su tamaño para que quepan
-    caja.querySelectorAll('.eq').forEach((e) => { if (e.scrollWidth > e.clientWidth + 1) e.style.fontSize = Math.max(55, Math.floor((e.clientWidth / e.scrollWidth) * 100)) + '%'; });
-    const h2p = await html2pdfListo();
-    if (!h2p) throw new Error('no se pudo cargar el generador de PDF');
-    const nombre = `viga-${ultimo.tipo}-${new Date().toLocaleDateString('sv')}.pdf`;
-    const blob = await h2p().set({
-      margin: [12, 12, 14, 12], filename: nombre, image: { type: 'jpeg', quality: 0.96 },
-      html2canvas: { scale: 2, backgroundColor: '#ffffff', useCORS: true },
-      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-      pagebreak: { mode: ['css', 'legacy'], avoid: ['.eq', 'p', 'h4', 'tr', '.f', '.k'] },
-    }).from(caja.querySelector('.informe')).outputPdf('blob');
-    if (descargas) {
-      try { await descargas.save({ filename: nombre, data: blob }); msg('PDF guardado.'); }
-      catch (e) { msg(e && e.code === 'declined' ? 'Descarga cancelada.' : 'No se pudo guardar el PDF.'); }
-    } else {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob); a.download = nombre;
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-      msg('PDF descargado.');
-    }
-  } catch (e) {
-    msg('No se pudo generar el PDF: ' + (e && e.message ? e.message : 'error desconocido') + '.');
-  } finally { caja.remove(); b.disabled = false; }
-}
-$('pdf').addEventListener('click', exportarPDF);
+  const sec = sc && sc.ok ? Informe.dibujo($('sv-sec')) : '';
+  return {
+    titulo: 'Cálculo de viga', nombre: `viga-${r.tipo === 'general' ? 'continua' : r.tipo}`, pie: 'la calculadora de vigas',
+    filas: [
+      ['Tipo de viga', TIPOS[r.tipo] || `${r.rotulas.length ? 'Con rótulas' : 'Continua'} (${r.hiper ? `hiperestática de grado ${r.grado}` : 'isostática'})`],
+      ['Longitud', `L = ${fmt(r.L)} m`],
+      ['Apoyos', [...r.apoyos.map((a) => `${a.n}: ${APOYOS[a.t]} en x = ${fmt(a.x)} m`), ...r.rotulas.map((x) => `Rótula en x = ${fmt(x)} m`)].join('<br>')],
+      ['Cargas', cargasNum().map((c, i) => `${i + 1}. ${textoCarga(c)}`).join('<br>') || 'Sin cargas'],
+      ['Material', `${esc(m.nombre)} · E = ${esc(coma(state.E))} GPa${r.comprobacion ? ` · f<sub>y</sub> = ${fmt(r.comprobacion.fy, 0)} MPa · γ<sub>M</sub> = ${fmt(r.comprobacion.gM)}` : ''}`],
+      ['Sección', sc && sc.ok ? `${esc(sc.nombre || '')}${Secciones.PERFILES[state.sec] ? ' ' + esc(state.n) : ''} · ${esc($('sec-props').textContent)}` : 'Sin sección'],
+    ],
+    extra: sec ? `<div class="f">${sec}</div>` : '',
+    kpis: [$('kpis')],
+    figuras: [[$('sv-viga'), 'Viga y cargas'], [$('sv-N'), 'Axil N(x) · kN'], [$('sv-V'), 'Cortante V(x) · kN'], [$('sv-M'), 'Flector M(x) · kN·m (positivo: tracción abajo)'], [$('sv-y'), 'Deformada y(x) · mm']],
+    pasos: [['Resolución paso a paso', $('pasos')]],
+  };
+});
+const valida = (s) => !!(s && Array.isArray(s.cargas) && s.cargas.every((c) => c && CAMPOS[c.tipo]) && ['biapoyada', 'voladizo', 'empapoyada', 'biempotrada', 'general'].includes(s.tipo)
+  && (s.ap === undefined || (Array.isArray(s.ap) && s.ap.every((a) => a && APG[a.t]))) && (s.ro === undefined || Array.isArray(s.ro))
+  && (!s.mat || Secciones.MATERIALES[s.mat]) && (!s.sec || ['manual', 'ninguna'].includes(s.sec) || Secciones.NOMBRES[s.sec]));
 
 // eventos
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.id.startsWith('t-')) { state.tipo = b.id.slice(2); pintarDatos(); }
+  if (b.id.startsWith('t-')) {
+    state.tipo = b.id.slice(2);
+    // la primera vez se propone una viga de dos vanos iguales
+    if (state.tipo === 'general' && !state.ap.length) { const l = num(state.L) || 6; state.ap = [{ t: 'fijo', x: '0' }, { t: 'movil', x: String(+(l / 2).toFixed(2)) }, { t: 'movil', x: String(l) }]; }
+    pintarDatos();
+  }
   else if (b.id.startsWith('l-')) { state.lado = b.id.slice(2); pintarDatos(); }
+  else if (b.dataset.gen) {
+    const l = num(state.L) || 1;
+    if (b.dataset.gen === 'ap') state.ap.push({ t: state.ap.length ? 'movil' : 'fijo', x: String(l) }); else state.ro.push(String(+(l / 4).toFixed(2)));
+    pintarGeneral();
+  } else if (b.dataset.gdel) { state[b.dataset.gdel].splice(+b.dataset.i, 1); pintarGeneral(); }
   else if (b.dataset.add) {
     const Ln = num(state.L) || 1, t = b.dataset.add;
-    state.cargas.push(t === 'P' ? { tipo: 'P', P: '10', x: String(+(Ln / 2).toFixed(2)), ang: '90' } : t === 'q' ? { tipo: 'q', q: '5', a: '0', b: String(Ln) } : { tipo: 'M', M: '10', x: String(+(Ln / 2).toFixed(2)) });
+    state.cargas.push(t === 'P' ? { tipo: 'P', P: '10', x: String(+(Ln / 2).toFixed(2)), ang: '90' } : t === 'q' ? { tipo: 'q', q: '5', a: '0', b: String(Ln) } : t === 't' ? { tipo: 't', q1: '0', q2: '10', a: '0', b: String(Ln) } : { tipo: 'M', M: '10', x: String(+(Ln / 2).toFixed(2)) });
     pintarCargas();
   } else if (b.dataset.del) { state.cargas.splice(+b.dataset.del, 1); pintarCargas(); }
   else return;
@@ -764,6 +766,9 @@ document.addEventListener('click', (e) => {
 document.addEventListener('input', (e) => {
   const t = e.target;
   if (t.dataset.k) state.cargas[+t.dataset.i][t.dataset.k] = t.value;
+  else if (t.dataset.ga) state.ap[+t.dataset.ga][t.dataset.c] = t.value;
+  else if (t.dataset.gr) state.ro[+t.dataset.gr] = t.value;
+  else if (t.id === 'lim') state.lim = t.value;
   else if (t.dataset.dim) { (state.dims[state.sec] ||= {})[t.dataset.dim] = t.value; pintarPropsSeccion(); }
   else if (t.id === 'mat') { state.mat = t.value; const m = Secciones.MATERIALES[t.value]; if (m.E) state.E = String(m.E); state.grado = m.grados[0]?.[0] ?? (m.gM ? 'otro' : 'ninguno'); if (m.gM) state.gM = String(m.gM); ponerGrado(); pintarSeccion(); }
   else if (t.id === 'sec') { state.sec = t.value; pintarSeccion(); }
@@ -777,24 +782,29 @@ document.addEventListener('input', (e) => {
 function guardar() { try { localStorage.setItem('vigas-v1', JSON.stringify(state)); } catch (_) {} }
 window.claude?.hot?.snapshot?.(() => state);
 function start(d) {
-  if (d && d.cargas) state = d;
-  else { try { const s = JSON.parse(localStorage.getItem('vigas-v1')); if (s && Array.isArray(s.cargas)) state = s; } catch (_) {} }
+  if (valida(d)) state = d;
+  else { try { const s = JSON.parse(localStorage.getItem('vigas-v1')); if (valida(s)) state = s; } catch (_) {} }
   // estados guardados antes de existir el selector de sección
   if (!state.sec) { state.sec = state.I ? 'manual' : 'IPE'; state.n ||= '300'; }
   state.dims ||= {}; state.mat ||= 'otro';
   // estados guardados antes de existir la comprobación frente a f_y
   if (state.grado === undefined) { const m = Secciones.MATERIALES[state.mat]; state.grado = m.grados[0]?.[0] ?? (m.gM ? 'otro' : 'ninguno'); state.gM = m.gM ? String(m.gM) : ''; ponerGrado(); }
-  state.xR ??= '';
+  state.xR ??= ''; state.lim ??= '300'; state.ap ||= []; state.ro ||= [];
   pintarDatos(); calcular();
 }
-function probarEjemplo() { start(JSON.parse(INICIAL)); guardar(); }
+const poner = (d) => { start(d); guardar(); };
+function probarEjemplo() { X.cambiar(() => poner(JSON.parse(INICIAL)), true); }
 $('probar').addEventListener('click', () => { probarEjemplo(); document.querySelector('main').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 if (/[?&]ejemplo\b/.test(location.search)) setTimeout(probarEjemplo, 80);
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+if (matchMedia('(max-width:860px)').matches) $('pl-sec').open = false;
+const X = Extras.iniciar({ clave: 'vigas-v1', estado: () => state, poner, valido: valida, barra: $('acciones') });
+if (JSON.stringify(state) === INICIAL) X.marcarEjemplo();
 const ro = new ResizeObserver(() => dibujar()); ro.observe($('sv-M'));
 }
 </script>
 <script src="../comun/katex/katex.min.js" defer onload="window.dispatchEvent(new Event('katex-listo'))"></script>
 <script src="../comun/teoria.js" defer></script>
+<script src="../comun/ecuaciones.js" defer></script>
 </body>
 </html>

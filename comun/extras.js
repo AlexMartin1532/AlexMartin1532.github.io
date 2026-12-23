@@ -42,14 +42,14 @@
 
   // Historial: tras cada gesto se compara el estado con el anterior y, si ha cambiado, se guarda un paso
   function historial(op) {
-    var TOPE = 200, pasado = [], futuro = [], actual = null, quien = null, cuando = 0, suelto = null, aviso = null, reloj;
+    var TOPE = 200, pasado = [], futuro = [], actual = null, quien = null, cuando = 0, suelto = null, previa = null, aviso = null, reloj;
     var foto = function () { try { return JSON.stringify(op.estado()) || null; } catch (_) { return null; } };
     var ref = function (e) { return e && (e.id || e); };
     function mirar(e) {
-      var s = foto(), teclea = e && e.type === 'input', t = teclea ? ref(e.target) : null, ahora = Date.now();
+      var s = foto(), t = e && /^(input|keyup)$/.test(e.type) ? ref(e.target) : null, ahora = Date.now();
       if (s === null) return;
       if (actual === null) { actual = s; return; }
-      if (s === actual) { if (teclea) suelto = e.target; return; } // texto que la página aún no ha recogido
+      if (s === actual) return;
       suelto = null;
       // lo que se escribe seguido en un mismo campo es un solo paso
       if (!(t && t === quien && ahora - cuando < 1000 && pasado.length)) { pasado.push(actual); if (pasado.length > TOPE) pasado.shift(); }
@@ -65,12 +65,16 @@
       if (!de.length) { decir('No hay nada que ' + t + '.'); return; }
       var foco = document.activeElement, id = foco && foco.id;
       a.push(actual);
+      if (foco && foco.blur) foco.blur(); // hay páginas que no reescriben el campo que tiene el cursor
       (op.restaurar || op.poner)(JSON.parse(de.pop()));
       actual = foto(); quien = null; suelto = null;
       if (id && document.activeElement !== foco) { var n = document.getElementById(id); if (n) n.focus({ preventScroll: true }); }
       decir(t === 'deshacer' ? 'Cambio deshecho.' : 'Cambio rehecho.');
     }
     ['pointerdown', 'keydown', 'beforeinput', 'change', 'click'].forEach(function (n) { addEventListener(n, function () { if (actual === null) actual = foto(); }, true); });
+    // texto escrito que la página aún no ha recogido (espera a «change»): lo deshace el propio campo
+    addEventListener('input', function () { previa = foto(); }, true);
+    addEventListener('input', function (e) { suelto = foto() === previa ? e.target : null; });
     ['input', 'change', 'click', 'pointerup', 'keyup'].forEach(function (n) { addEventListener(n, function (e) { setTimeout(function () { mirar(e); }, 0); }); });
     addEventListener('keydown', function (e) {
       if (!(e.ctrlKey || e.metaKey) || e.altKey || e.defaultPrevented) return;

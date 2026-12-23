@@ -1,7 +1,7 @@
 // Ayudas para teclado y lectores de pantalla, comunes a todas las páginas (lo carga tema.js):
 // filas de tabla que se eligen, zonas que se deslizan y títulos de los desplegables.
 (function () {
-  var FILAS = 'tr[data-ver],tr[data-n],tr[data-th]', ZONAS = '.scroll,.eq,.ec,.pasos';
+  var FILAS = 'tr[data-ver],tr[data-n],tr[data-th],tr[data-i],tr[data-r]', ZONAS = '.scroll,.eq,.ec,.pasos';
   var pend = false;
 
   // Una fila que se elige con el ratón también se elige con Intro o Espacio
@@ -14,7 +14,7 @@
   }
   document.addEventListener('keydown', function (e) {
     var f = e.target;
-    if ((e.key !== 'Enter' && e.key !== ' ') || !f.matches || !f.matches(FILAS)) return;
+    if (e.defaultPrevented || (e.key !== 'Enter' && e.key !== ' ') || !f.matches || !f.matches(FILAS)) return;
     e.preventDefault();
     var t = f.closest('table'), n = t.rows ? [].indexOf.call(t.rows, f) : -1, id = t.id;
     f.click();

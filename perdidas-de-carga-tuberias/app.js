@@ -115,7 +115,7 @@ function dibujarMoody() {
   if (!sol) { svg.setAttribute('height', 0); return; }
   const s = sol, W = Math.max(280, svg.clientWidth || 700), Ht = Math.round(Math.max(330, Math.min(540, W * 0.68))), chico = W < 520;
   svg.setAttribute('height', Ht); svg.setAttribute('viewBox', `0 0 ${W} ${Ht}`);
-  const l = 46, r = W - (chico ? 52 : 66), t = 14, b = Ht - 42;
+  const l = 46, r = W - (chico ? 64 : 66), t = 14, b = Ht - 42;
   const R0 = 10 ** Math.min(Math.log10(600), Math.floor(Math.log10(s.Re))), R1 = 10 ** Math.max(8, Math.ceil(Math.log10(s.Re) + 0.05));
   const f1 = Math.max(0.1, 1.7 * s.f, s.rr > 0.05 ? 1.2 * H.friccion(4000, s.rr) : 0), f0 = Math.min(0.0055, 0.9 * s.f);
   const lx = Math.log(R1 / R0), ly = Math.log(f1 / f0);

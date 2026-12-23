@@ -127,10 +127,10 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
   <summary>Cómo usar la calculadora de vibraciones, paso a paso</summary>
   <ol>
     <li><b>Elige el tipo de vibración</b>«Libre» si no hay amortiguador ni fuerza, «Amortiguada» si solo hay amortiguador y «Forzada» si algo hace vibrar el sistema de forma continua.</li>
-    <li><b>Escribe la masa y la rigidez</b>Si no te dan k, elige de dónde sale: deflexión estática, muelles en serie o en paralelo, o una viga.</li>
-    <li><b>Añade el amortiguamiento</b>Con el coeficiente c, con ζ o con dos amplitudes medidas en un registro.</li>
+    <li><b>Escribe la masa y la rigidez</b>Si no te dan <span data-tex="k">k</span>, elige de dónde sale: deflexión estática, muelles en serie o en paralelo, o una viga.</li>
+    <li><b>Añade el amortiguamiento</b>Con el coeficiente <span data-tex="c">c</span>, con <span data-tex="\zeta">ζ</span> o con dos amplitudes medidas en un registro.</li>
     <li><b>Define la excitación</b>En la vibración forzada, elige la causa y escribe la frecuencia en rad/s, Hz o rpm. También puedes pulsar sobre la curva de resonancia para cambiarla.</li>
-    <li><b>Pon las condiciones iniciales</b>x₀ y v₀ en t = 0. Si te piden la posición en un instante, escríbelo en «Calcular en t».</li>
+    <li><b>Pon las condiciones iniciales</b><span data-tex="x_0">x₀</span> y <span data-tex="v_0">v₀</span> en <span data-tex="t = 0">t = 0</span>. Si te piden la posición en un instante, escríbelo en «Calcular en t».</li>
     <li><b>Mira el movimiento</b>La animación va sincronizada con la gráfica. Pulsa en la gráfica para llevarla a un instante y cambia la velocidad con la barra.</li>
     <li><b>Sigue la resolución</b>Está completa al final. «Copiar LaTeX» se lleva las ecuaciones, «Descargar PDF» genera un informe y «Copiar enlace» crea un enlace que abre este mismo problema.</li>
   </ol>
@@ -142,28 +142,28 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
   <div>
     <h3>Datos</h3>
     <dl>
-      <dt>m · masa</dt><dd>Masa que vibra, en kg. En una máquina, la masa total, con la parte desequilibrada incluida.</dd>
-      <dt>k · rigidez</dt><dd>Fuerza que hace falta para deformar el muelle una unidad de longitud. Si no la conoces, sácala de la deflexión estática (k = mg/δ<sub>st</sub>), de varios muelles o de una viga.</dd>
-      <dt>c · amortiguamiento</dt><dd>Amortiguador viscoso: su fuerza es proporcional a la velocidad. Se mide en N·s/m.</dd>
-      <dt>ζ · factor de amortiguamiento</dt><dd>Cociente entre c y el amortiguamiento crítico. Una estructura de acero suele estar entre 0,01 y 0,05; la suspensión de un coche, entre 0,2 y 0,4.</dd>
-      <dt>Dos amplitudes medidas</dt><dd>Máximo de un ciclo y máximo n ciclos después, en un registro real. De ahí sale el decremento logarítmico y ζ.</dd>
-      <dt>Fuerza armónica</dt><dd>Una fuerza F<sub>0</sub>·cos ωt (o seno) sobre la masa. Coseno o seno cambia solo el transitorio y el origen de tiempos.</dd>
-      <dt>Masa giratoria desequilibrada</dt><dd>Motores, ventiladores o lavadoras: una masa m<sub>0</sub> gira a una distancia e del eje. La fuerza m<sub>0</sub>eω² crece con la velocidad.</dd>
-      <dt>Movimiento de la base</dt><dd>El suelo se mueve con amplitud Y: un coche sobre una carretera ondulada o un aparato sobre un suelo que vibra.</dd>
-      <dt>x₀ y v₀</dt><dd>Desplazamiento y velocidad de la masa en t = 0, medidos desde el equilibrio estático y positivos hacia arriba.</dd>
+      <dt><span data-tex="m">m</span> · masa</dt><dd>Masa que vibra, en kg. En una máquina, la masa total, con la parte desequilibrada incluida.</dd>
+      <dt><span data-tex="k">k</span> · rigidez</dt><dd>Fuerza que hace falta para deformar el muelle una unidad de longitud. Si no la conoces, sácala de la deflexión estática (<span data-tex="k = \dfrac{m\,g}{\delta_{st}}">k = mg/δ<sub>st</sub></span>), de varios muelles o de una viga.</dd>
+      <dt><span data-tex="c">c</span> · amortiguamiento</dt><dd>Amortiguador viscoso: su fuerza es proporcional a la velocidad. Se mide en <span data-tex="\text{N}\cdot\text{s/m}">N·s/m</span>.</dd>
+      <dt><span data-tex="\zeta">ζ</span> · factor de amortiguamiento</dt><dd>Cociente entre <span data-tex="c">c</span> y el amortiguamiento crítico. Una estructura de acero suele estar entre 0,01 y 0,05; la suspensión de un coche, entre 0,2 y 0,4.</dd>
+      <dt>Dos amplitudes medidas</dt><dd>Máximo de un ciclo y máximo <span data-tex="n">n</span> ciclos después, en un registro real. De ahí sale el decremento logarítmico y <span data-tex="\zeta">ζ</span>.</dd>
+      <dt>Fuerza armónica</dt><dd>Una fuerza <span data-tex="F_0\cos\omega t">F<sub>0</sub>·cos ωt</span> (o seno) sobre la masa. Coseno o seno cambia solo el transitorio y el origen de tiempos.</dd>
+      <dt>Masa giratoria desequilibrada</dt><dd>Motores, ventiladores o lavadoras: una masa <span data-tex="m_0">m<sub>0</sub></span> gira a una distancia <span data-tex="e">e</span> del eje. La fuerza <span data-tex="m_0\,e\,\omega^2">m<sub>0</sub>eω²</span> crece con la velocidad.</dd>
+      <dt>Movimiento de la base</dt><dd>El suelo se mueve con amplitud <span data-tex="Y">Y</span>: un coche sobre una carretera ondulada o un aparato sobre un suelo que vibra.</dd>
+      <dt><span data-tex="x_0">x₀</span> y <span data-tex="v_0">v₀</span></dt><dd>Desplazamiento y velocidad de la masa en <span data-tex="t = 0">t = 0</span>, medidos desde el equilibrio estático y positivos hacia arriba.</dd>
     </dl>
   </div>
   <div>
     <h3>Resultados</h3>
     <dl>
-      <dt>ω<sub>n</sub>, f<sub>n</sub> y T<sub>n</sub></dt><dd>Frecuencia natural en rad/s, en Hz, y periodo. Es la frecuencia con la que vibra el sistema si lo dejas solo y sin amortiguamiento.</dd>
-      <dt>ω<sub>d</sub></dt><dd>Frecuencia de la vibración libre amortiguada, ω<sub>n</sub>√(1 − ζ²). Con ζ pequeño es casi igual que ω<sub>n</sub>.</dd>
-      <dt>δ · decremento logarítmico</dt><dd>Logaritmo del cociente entre dos máximos seguidos.</dd>
+      <dt><span data-tex="\omega_n">ω<sub>n</sub></span>, <span data-tex="f_n">f<sub>n</sub></span> y <span data-tex="T_n">T<sub>n</sub></span></dt><dd>Frecuencia natural en rad/s, en Hz, y periodo. Es la frecuencia con la que vibra el sistema si lo dejas solo y sin amortiguamiento.</dd>
+      <dt><span data-tex="\omega_d">ω<sub>d</sub></span></dt><dd>Frecuencia de la vibración libre amortiguada, <span data-tex="\omega_d = \omega_n\sqrt{1 - \zeta^2}">ω<sub>d</sub> = ω<sub>n</sub>√(1 − ζ²)</span>. Con <span data-tex="\zeta">ζ</span> pequeño es casi igual que <span data-tex="\omega_n">ω<sub>n</sub></span>.</dd>
+      <dt><span data-tex="\delta">δ</span> · decremento logarítmico</dt><dd>Logaritmo del cociente entre dos máximos seguidos.</dd>
       <dt>Transitorio y permanente</dt><dd>El transitorio depende de las condiciones iniciales y se apaga. El permanente tiene la frecuencia de la excitación y se mantiene.</dd>
-      <dt>r · relación de frecuencias</dt><dd>r = ω/ω<sub>n</sub>. Cerca de 1 hay resonancia; por encima de √2, el montaje aísla.</dd>
-      <dt>X y φ</dt><dd>Amplitud del régimen permanente y retraso de la masa respecto a la excitación.</dd>
-      <dt>Factor de amplificación</dt><dd>X/δ<sub>0</sub>: cuántas veces mayor es la amplitud que la deformación que daría F<sub>0</sub> aplicada despacio.</dd>
-      <dt>T<sub>R</sub> · transmisibilidad</dt><dd>Parte de la fuerza que llega al suelo, F<sub>T</sub>/F<sub>0</sub>. Si se mueve la base, es X/Y, y la fórmula es la misma.</dd>
+      <dt><span data-tex="r">r</span> · relación de frecuencias</dt><dd><span data-tex="r = \dfrac{\omega}{\omega_n}">r = ω/ω<sub>n</sub></span>. Cerca de 1 hay resonancia; por encima de <span data-tex="\sqrt{2}">√2</span>, el montaje aísla.</dd>
+      <dt><span data-tex="X">X</span> y <span data-tex="\varphi">φ</span></dt><dd>Amplitud del régimen permanente y retraso de la masa respecto a la excitación.</dd>
+      <dt>Factor de amplificación</dt><dd><span data-tex="\dfrac{X}{\delta_0}">X/δ<sub>0</sub></span>: cuántas veces mayor es la amplitud que la deformación que daría <span data-tex="F_0">F<sub>0</sub></span> aplicada despacio.</dd>
+      <dt><span data-tex="T_R">T<sub>R</sub></span> · transmisibilidad</dt><dd>Parte de la fuerza que llega al suelo, <span data-tex="\dfrac{F_T}{F_0}">F<sub>T</sub>/F<sub>0</sub></span>. Si se mueve la base, es <span data-tex="\dfrac{X}{Y}">X/Y</span>, y la fórmula es la misma.</dd>
       <dt>Plano de fases</dt><dd>Velocidad frente a desplazamiento. Sin amortiguamiento es una elipse cerrada; con amortiguamiento, una curva que acaba en el origen.</dd>
     </dl>
   </div>
@@ -277,41 +277,42 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 </main></div>
 <section class="teoria" id="teoria"><div>
 <h2>Cómo se resuelve una vibración de un grado de libertad</h2>
-<p>Un sistema tiene un grado de libertad si basta una coordenada para saber dónde está. Muchas máquinas y estructuras se pueden estudiar así: una masa m, un muelle de rigidez k y un amortiguador c. Si x se mide desde el equilibrio estático, el peso se compensa con la deformación inicial del muelle y desaparece de la ecuación:</p>
+<p>Un sistema tiene un grado de libertad si basta una coordenada para saber dónde está. Muchas máquinas y estructuras se pueden estudiar así: una masa <span data-tex="m">m</span>, un muelle de rigidez <span data-tex="k">k</span> y un amortiguador <span data-tex="c">c</span>. Si <span data-tex="x">x</span> se mide desde el equilibrio estático, el peso se compensa con la deformación inicial del muelle y desaparece de la ecuación:</p>
 <div class="ec" data-tex="m\,\ddot{x} + c\,\dot{x} + k\,x = F(t)">m·ẍ + c·ẋ + k·x = F(t)</div>
 <h3>1. Vibración libre sin amortiguar</h3>
-<p>Con c = 0 y F = 0, la masa oscila siempre con la misma amplitud y con su frecuencia natural:</p>
+<p>Con <span data-tex="c = 0">c = 0</span> y <span data-tex="F = 0">F = 0</span>, la masa oscila siempre con la misma amplitud y con su frecuencia natural:</p>
 <div class="ec" data-tex="\omega_n = \sqrt{\frac{k}{m}} \qquad x(t) = X\cos(\omega_n t - \varphi) \qquad X = \sqrt{x_0^2 + \left(\frac{\dot{x}_0}{\omega_n}\right)^2}">ωn = √(k/m);  x(t) = X·cos(ωn·t − φ);  X = √(x0² + (v0/ωn)²)</div>
 <h3>2. Vibración libre amortiguada</h3>
-<p>El factor de amortiguamiento compara c con el valor crítico, que separa los movimientos con y sin oscilación:</p>
+<p>El factor de amortiguamiento compara <span data-tex="c">c</span> con el valor crítico, que separa los movimientos con y sin oscilación:</p>
 <div class="ec" data-tex="\zeta = \frac{c}{2\sqrt{k\,m}} \qquad \omega_d = \omega_n\sqrt{1 - \zeta^2} \qquad x(t) = X\,e^{-\zeta\omega_n t}\cos(\omega_d t - \varphi)">ζ = c/(2√(k·m));  ωd = ωn·√(1 − ζ²);  x(t) = X·e^(−ζωn·t)·cos(ωd·t − φ)</div>
 <ul>
-<li><b>ζ &lt; 1, subamortiguado:</b> oscila y se va apagando. Es el caso más habitual.</li>
-<li><b>ζ = 1, crítico:</b> vuelve al equilibrio lo más rápido posible sin oscilar.</li>
-<li><b>ζ &gt; 1, sobreamortiguado:</b> tampoco oscila, y tarda más.</li>
+<li><b><span data-tex="\zeta &lt; 1">ζ &lt; 1</span>, subamortiguado:</b> oscila y se va apagando. Es el caso más habitual.</li>
+<li><b><span data-tex="\zeta = 1">ζ = 1</span>, crítico:</b> vuelve al equilibrio lo más rápido posible sin oscilar.</li>
+<li><b><span data-tex="\zeta &gt; 1">ζ &gt; 1</span>, sobreamortiguado:</b> tampoco oscila, y tarda más.</li>
 </ul>
-<p>Para medir ζ en un sistema real se comparan dos máximos separados n ciclos:</p>
+<p>Para medir <span data-tex="\zeta">ζ</span> en un sistema real se comparan dos máximos separados <span data-tex="n">n</span> ciclos:</p>
 <div class="ec" data-tex="\delta = \frac{1}{n}\ln\frac{x_1}{x_{n+1}} \qquad \zeta = \frac{\delta}{\sqrt{4\pi^2 + \delta^2}}">δ = (1/n)·ln(x1/xn+1);  ζ = δ/√(4π² + δ²)</div>
 <h3>3. Vibración forzada y resonancia</h3>
-<p>Con una fuerza F<sub>0</sub>·cos ωt, la vibración libre se apaga y queda un movimiento con la frecuencia de la fuerza. Con r = ω/ω<sub>n</sub>:</p>
+<p>Con una fuerza <span data-tex="F_0\cos\omega t">F<sub>0</sub>·cos ωt</span>, la vibración libre se apaga y queda un movimiento con la frecuencia de la fuerza. Con <span data-tex="r = \omega/\omega_n">r = ω/ω<sub>n</sub></span>:</p>
 <div class="ec" data-tex="X = \frac{F_0/k}{\sqrt{(1 - r^2)^2 + (2\zeta r)^2}} \qquad \tan\varphi = \frac{2\zeta r}{1 - r^2}">X = (F0/k)/√((1 − r²)² + (2ζr)²);  tan φ = 2ζr/(1 − r²)</div>
-<p>Cuando r se acerca a 1, el denominador se hace pequeño y la amplitud se dispara: es la resonancia. En r = 1 solo la limita el amortiguamiento, con X = F<sub>0</sub>/(2ζk).</p>
+<p>Cuando <span data-tex="r">r</span> se acerca a 1, el denominador se hace pequeño y la amplitud se dispara: es la resonancia. En <span data-tex="r = 1">r = 1</span> solo la limita el amortiguamiento:</p>
+<div class="ec" data-tex="X = \frac{F_0}{2\,\zeta\,k}">X = F<sub>0</sub>/(2ζk)</div>
 <h3>4. Aislar una máquina</h3>
 <p>La fuerza que llega al suelo pasa por el muelle y por el amortiguador:</p>
 <div class="ec" data-tex="T_R = \frac{F_T}{F_0} = \sqrt{\frac{1 + (2\zeta r)^2}{(1 - r^2)^2 + (2\zeta r)^2}}">TR = √((1 + (2ζr)²)/((1 − r²)² + (2ζr)²))</div>
-<p>Todas las curvas pasan por T<sub>R</sub> = 1 en r = √2. Para aislar hay que trabajar por encima, con apoyos blandos. Ahí el amortiguamiento empeora el aislamiento, pero hace falta para pasar por la resonancia al arrancar.</p>
+<p>Todas las curvas pasan por <span data-tex="T_R = 1">T<sub>R</sub> = 1</span> en <span data-tex="r = \sqrt{2}">r = √2</span>. Para aislar hay que trabajar por encima, con apoyos blandos. Ahí el amortiguamiento empeora el aislamiento, pero hace falta para pasar por la resonancia al arrancar.</p>
 
 <h3>Ejemplo resuelto: masa de 10 kg con una fuerza armónica</h3>
-<p>Una masa de 10 kg está sobre un muelle de 4000 N/m y un amortiguador de 40 N·s/m. Se le aplica una fuerza de 100 N de amplitud a 30 rad/s. Se piden la amplitud en régimen permanente, el desfase y la fuerza que llega al suelo. Es el ejemplo del botón «Probar con un ejemplo».</p>
+<p>Una masa de <span data-tex="10\,\text{kg}">10 kg</span> está sobre un muelle de <span data-tex="4000\,\text{N/m}">4000 N/m</span> y un amortiguador de <span data-tex="40\,\text{N}\cdot\text{s/m}">40 N·s/m</span>. Se le aplica una fuerza de <span data-tex="100\,\text{N}">100 N</span> de amplitud a <span data-tex="30\,\text{rad/s}">30 rad/s</span>. Se piden la amplitud en régimen permanente, el desfase y la fuerza que llega al suelo. Es el ejemplo del botón «Probar con un ejemplo».</p>
 <ol>
-<li><b>Frecuencia natural:</b> ω<sub>n</sub> = √(4000/10) = 20 rad/s, es decir, 3,18 Hz.</li>
-<li><b>Amortiguamiento:</b> c<sub>c</sub> = 2 · 10 · 20 = 400 N·s/m y ζ = 40/400 = 0,1.</li>
-<li><b>Relación de frecuencias:</b> r = 30/20 = 1,5.</li>
-<li><b>Deformación estática de F<sub>0</sub>:</b> δ<sub>0</sub> = 100/4000 = 0,025 m = 25 mm.</li>
-<li><b>Amplitud:</b> X = 25/√((1 − 2,25)² + 0,3²) = 25 · 0,778 = 19,4 mm.</li>
-<li><b>Desfase:</b> tan φ = 0,3/(−1,25). Como el denominador es negativo, φ está en el segundo cuadrante: φ = 166,5°. La masa se mueve casi al contrario que la fuerza.</li>
-<li><b>Fuerza transmitida:</b> T<sub>R</sub> = √(1 + 0,3²) · 0,778 = 0,812, así que llegan al suelo 81,2 N.</li>
-<li><b>Si la velocidad bajara a 20 rad/s</b> (r = 1), la amplitud sería 25/(2 · 0,1) = 125 mm, más de seis veces mayor.</li>
+<li><b>Frecuencia natural:</b> <div class="ec" data-tex="\omega_n = \sqrt{\frac{k}{m}} = \sqrt{\frac{4000}{10}} = 20\,\text{rad/s}">ω<sub>n</sub> = √(k/m) = √(4000/10) = 20 rad/s</div> <div class="ec" data-tex="f_n = \frac{\omega_n}{2\pi} = \frac{20}{2\pi} = 3{,}18\,\text{Hz}">f<sub>n</sub> = ω<sub>n</sub>/(2π) = 3,18 Hz</div></li>
+<li><b>Amortiguamiento:</b> <div class="ec" data-tex="c_c = 2\,m\,\omega_n = 2 \cdot 10 \cdot 20 = 400\,\text{N}\cdot\text{s/m}">c<sub>c</sub> = 2·m·ω<sub>n</sub> = 2 · 10 · 20 = 400 N·s/m</div> <div class="ec" data-tex="\zeta = \frac{c}{c_c} = \frac{40}{400} = 0{,}1">ζ = c/c<sub>c</sub> = 40/400 = 0,1</div></li>
+<li><b>Relación de frecuencias:</b> <div class="ec" data-tex="r = \frac{\omega}{\omega_n} = \frac{30}{20} = 1{,}5">r = ω/ω<sub>n</sub> = 30/20 = 1,5</div></li>
+<li><b>Deformación estática de <span data-tex="F_0">F<sub>0</sub></span>:</b> <div class="ec" data-tex="\delta_0 = \frac{F_0}{k} = \frac{100}{4000} = 0{,}025\,\text{m} = 25\,\text{mm}">δ<sub>0</sub> = F<sub>0</sub>/k = 100/4000 = 0,025 m = 25 mm</div></li>
+<li><b>Amplitud:</b> <div class="ec" data-tex="X = \frac{\delta_0}{\sqrt{(1 - r^2)^2 + (2\zeta r)^2}} = \frac{25}{\sqrt{(1 - 2{,}25)^2 + 0{,}3^2}} = 25 \cdot 0{,}7779 = 19{,}45\,\text{mm}">X = δ<sub>0</sub>/√((1 − r²)² + (2ζr)²) = 25/√((1 − 2,25)² + 0,3²) = 25 · 0,7779 = 19,45 mm</div></li>
+<li><b>Desfase:</b> <div class="ec" data-tex="\tan\varphi = \frac{2\zeta r}{1 - r^2} = \frac{0{,}3}{-1{,}25} = -0{,}24">tan φ = 2ζr/(1 − r²) = 0,3/(−1,25) = −0,24</div> Como el denominador es negativo, <span data-tex="\varphi">φ</span> está en el segundo cuadrante: <span data-tex="\varphi = 166{,}5^\circ">φ = 166,5°</span>. La masa se mueve casi al contrario que la fuerza.</li>
+<li><b>Fuerza transmitida:</b> <div class="ec" data-tex="T_R = \sqrt{1 + (2\zeta r)^2} \cdot 0{,}7779 = \sqrt{1 + 0{,}3^2} \cdot 0{,}7779 = 0{,}8122">T<sub>R</sub> = √(1 + 0,3²) · 0,7779 = 0,8122</div> <div class="ec" data-tex="F_T = T_R\,F_0 = 0{,}8122 \cdot 100 = 81{,}2\,\text{N}">F<sub>T</sub> = T<sub>R</sub>·F<sub>0</sub> = 0,8122 · 100 = 81,2 N</div></li>
+<li><b>Si la frecuencia bajara a <span data-tex="20\,\text{rad/s}">20 rad/s</span></b> (<span data-tex="r = 1">r = 1</span>): <div class="ec" data-tex="X = \frac{\delta_0}{2\zeta} = \frac{25}{2 \cdot 0{,}1} = 125\,\text{mm}">X = δ<sub>0</sub>/(2ζ) = 25/(2 · 0,1) = 125 mm</div> Es más de seis veces mayor.</li>
 </ol>
 <p class="autor">Hecha por Alejandro Martín, estudiante de ingeniería mecánica, con los mismos pasos que se piden en los exámenes. Si ves un error o echas en falta algo, escribe a <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>. <a href="../#sobre">Sobre el proyecto</a></p>
 </div></section>

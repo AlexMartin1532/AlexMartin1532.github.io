@@ -157,14 +157,14 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
   <div>
     <h3>Resultados</h3>
     <dl>
-      <dt>G · centro de gravedad</dt><dd>Punto (x<sub>G</sub>, y<sub>G</sub>) medido desde el origen O del dibujo. En una viga de un solo material, el eje neutro de la flexión pasa por él.</dd>
-      <dt>I<sub>x</sub>, I<sub>y</sub> · momentos de inercia</dt><dd>Respecto a los ejes horizontal y vertical que pasan por G. I<sub>x</sub> mide la resistencia a doblarse con cargas verticales. <span>También se llaman segundos momentos de área.</span></dd>
-      <dt>I<sub>xy</sub> · producto de inercia</dt><dd>Vale cero si la sección tiene un eje de simetría paralelo a x o a y. Puede ser negativo.</dd>
-      <dt>I<sub>1</sub>, I<sub>2</sub> y θ<sub>1</sub></dt><dd>Inercias máxima y mínima, y ángulo desde x hasta el eje de la máxima. En esos ejes el producto de inercia es cero.</dd>
-      <dt>d<sub>x</sub>, d<sub>y</sub></dt><dd>Distancias desde G hasta el centro de gravedad de cada pieza. Son las que se elevan al cuadrado en el teorema de Steiner.</dd>
-      <dt>i · radio de giro</dt><dd>i = √(I/A). El mínimo, i<sub>2</sub>, es el que se usa para la esbeltez en pandeo.</dd>
-      <dt>W · módulo resistente elástico</dt><dd>Inercia dividida entre la distancia a la fibra más alejada. Con él, σ = M/W. Las distancias se miden hasta el borde de las piezas macizas, sin descontar huecos.</dd>
-      <dt>I<sub>p</sub> · inercia polar</dt><dd>I<sub>p</sub> = I<sub>x</sub> + I<sub>y</sub>. Solo coincide con el módulo de torsión en círculos y tubos circulares.</dd>
+      <dt>G · centro de gravedad</dt><dd>Punto <span data-tex="(x_G,\; y_G)">(x<sub>G</sub>, y<sub>G</sub>)</span> medido desde el origen O del dibujo. En una viga de un solo material, el eje neutro de la flexión pasa por él.</dd>
+      <dt><span data-tex="I_x">I<sub>x</sub></span>, <span data-tex="I_y">I<sub>y</sub></span> · momentos de inercia</dt><dd>Respecto a los ejes horizontal y vertical que pasan por G. <span data-tex="I_x">I<sub>x</sub></span> mide la resistencia a doblarse con cargas verticales. <span>También se llaman segundos momentos de área.</span></dd>
+      <dt><span data-tex="I_{xy}">I<sub>xy</sub></span> · producto de inercia</dt><dd>Vale cero si la sección tiene un eje de simetría paralelo a x o a y. Puede ser negativo.</dd>
+      <dt><span data-tex="I_1">I<sub>1</sub></span>, <span data-tex="I_2">I<sub>2</sub></span> y <span data-tex="\theta_1">θ<sub>1</sub></span></dt><dd>Inercias máxima y mínima, y ángulo desde x hasta el eje de la máxima. En esos ejes el producto de inercia es cero.</dd>
+      <dt><span data-tex="d_x">d<sub>x</sub></span>, <span data-tex="d_y">d<sub>y</sub></span></dt><dd>Distancias desde G hasta el centro de gravedad de cada pieza. Son las que se elevan al cuadrado en el teorema de Steiner.</dd>
+      <dt><span data-tex="i">i</span> · radio de giro</dt><dd><span data-tex="\displaystyle i = \sqrt{\frac{I}{A}}">i = √(I/A)</span>. El mínimo, <span data-tex="i_2">i<sub>2</sub></span>, es el que se usa para la esbeltez en pandeo.</dd>
+      <dt><span data-tex="W">W</span> · módulo resistente elástico</dt><dd>Inercia dividida entre la distancia a la fibra más alejada. Con él, <span data-tex="\sigma = M/W">σ = M/W</span>. Las distancias se miden hasta el borde de las piezas macizas, sin descontar huecos.</dd>
+      <dt><span data-tex="I_p">I<sub>p</sub></span> · inercia polar</dt><dd><span data-tex="I_p = I_x + I_y">I<sub>p</sub> = I<sub>x</sub> + I<sub>y</sub></span>. Solo coincide con el módulo de torsión en círculos y tubos circulares.</dd>
       <dt>Elipse de inercia</dt><dd>Sus semiejes son los radios de giro principales. Es alargada en la dirección en la que el material está más lejos de G.</dd>
     </dl>
   </div>
@@ -250,30 +250,30 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 <p>Si la sección tiene un eje de simetría, G está sobre él y esa coordenada no hace falta calcularla.</p>
 <h3>2. Inercia propia de cada pieza</h3>
 <div class="scroll"><table><thead><tr><th>Figura</th><th>Área</th><th>Altura de su G</th><th>Inercia en su eje horizontal</th></tr></thead><tbody>
-<tr><td>Rectángulo</td><td>b·h</td><td>h/2</td><td>b·h³/12</td></tr>
-<tr><td>Círculo</td><td>π·d²/4</td><td>centro</td><td>π·d⁴/64</td></tr>
-<tr><td>Triángulo</td><td>b·h/2</td><td>h/3 desde la base</td><td>b·h³/36</td></tr>
-<tr><td>Semicírculo</td><td>π·r²/2</td><td>4r/(3π) desde el diámetro</td><td>0,1098·r⁴</td></tr>
+<tr><td>Rectángulo</td><td><span data-tex="b\,h">b·h</span></td><td><span data-tex="\tfrac{h}{2}">h/2</span></td><td><span data-tex="\dfrac{b\,h^3}{12}">b·h³/12</span></td></tr>
+<tr><td>Círculo</td><td><span data-tex="\dfrac{\pi d^2}{4}">π·d²/4</span></td><td>centro</td><td><span data-tex="\dfrac{\pi d^4}{64}">π·d⁴/64</span></td></tr>
+<tr><td>Triángulo</td><td><span data-tex="\dfrac{b\,h}{2}">b·h/2</span></td><td><span data-tex="\tfrac{h}{3}">h/3</span> desde la base</td><td><span data-tex="\dfrac{b\,h^3}{36}">b·h³/36</span></td></tr>
+<tr><td>Semicírculo</td><td><span data-tex="\dfrac{\pi r^2}{2}">π·r²/2</span></td><td><span data-tex="\dfrac{4r}{3\pi}">4r/(3π)</span> desde el diámetro</td><td><span data-tex="0{,}1098\,r^4">0,1098·r⁴</span></td></tr>
 </tbody></table></div>
 <h3>3. Teorema de Steiner</h3>
-<p>Pasa la inercia del eje de la pieza a otro paralelo a una distancia d. Se suma el área por la distancia al cuadrado:</p>
+<p>Pasa la inercia del eje de la pieza a otro paralelo a una distancia <span data-tex="d">d</span>. Se suma el área por la distancia al cuadrado:</p>
 <div class="ec" data-tex="I_x = \sum\left(\bar I_{xi} + A_i\,d_{yi}^2\right) \qquad I_{xy} = \sum\left(\bar I_{xyi} + A_i\,d_{xi}\,d_{yi}\right)">Ix = Σ(Ixi + Ai·dyi²);  Ixy = Σ(Ixyi + Ai·dxi·dyi)</div>
-<p>Solo funciona si uno de los dos ejes pasa por el centro de gravedad de la pieza. Para ir de un eje cualquiera a otro hay que pasar antes por G: primero se resta A·d² y luego se suma. Saltarse ese paso es el error más habitual.</p>
+<p>Solo funciona si uno de los dos ejes pasa por el centro de gravedad de la pieza. Para ir de un eje cualquiera a otro hay que pasar antes por G: primero se resta <span data-tex="A\,d^2">A d<sup>2</sup></span> y luego se suma. Saltarse ese paso es el error más habitual.</p>
 <h3>4. Ejes principales y módulo resistente</h3>
 <div class="ec" data-tex="I_{1,2} = \frac{I_x + I_y}{2} \pm \sqrt{\left(\frac{I_x - I_y}{2}\right)^2 + I_{xy}^2} \qquad W = \frac{I}{y_{\text{máx}}}">I1,2 = (Ix + Iy)/2 ± √(((Ix − Iy)/2)² + Ixy²);  W = I/ymáx</div>
-<p>Si I<sub>xy</sub> no es cero, como en un angular, los ejes principales están girados y una carga vertical también dobla la viga hacia un lado.</p>
+<p>Si <span data-tex="I_{xy}">I<sub>xy</sub></span> no es cero, como en un angular, los ejes principales están girados y una carga vertical también dobla la viga hacia un lado.</p>
 
 <h3>Ejemplo resuelto: sección en T</h3>
 <p>Una T tiene un ala de 160 × 40 mm sobre un alma de 40 × 160 mm. Se piden el centro de gravedad, las inercias y los módulos resistentes en x. Es el ejemplo del botón «Probar con un ejemplo».</p>
 <ol>
-<li><b>Áreas:</b> las dos piezas miden A<sub>1</sub> = A<sub>2</sub> = 6400 mm², así que A = 12 800 mm² = 128 cm².</li>
-<li><b>Alturas desde la base:</b> alma y<sub>1</sub> = 80 mm y ala y<sub>2</sub> = 160 + 20 = 180 mm.</li>
-<li><b>Centro de gravedad:</b> y<sub>G</sub> = (6400 · 80 + 6400 · 180)/12 800 = 130 mm. Por simetría, x<sub>G</sub> = 80 mm.</li>
-<li><b>Inercias propias en x:</b> alma 40 · 160³/12 = 13 653 333 mm⁴ y ala 160 · 40³/12 = 853 333 mm⁴.</li>
-<li><b>Steiner:</b> las dos distancias son de 50 mm, y cada pieza añade 6400 · 50² = 16 000 000 mm⁴.</li>
-<li><b>Inercia en x:</b> I<sub>x</sub> = 13 653 333 + 853 333 + 2 · 16 000 000 = 46 506 667 mm⁴ = 4650,7 cm⁴.</li>
-<li><b>Inercia en y:</b> los centros están alineados y no hay Steiner. I<sub>y</sub> = 160 · 40³/12 + 40 · 160³/12 = 1450,7 cm⁴.</li>
-<li><b>Módulos resistentes:</b> W<sub>sup</sub> = 4650,7/7 = 664,4 cm³ y W<sub>inf</sub> = 4650,7/13 = 357,7 cm³. Manda el inferior, porque esa fibra está más lejos de G.</li>
+<li><b>Áreas:</b> Las dos piezas miden lo mismo. <div class="ec" data-tex="A_1 = A_2 = 40 \cdot 160 = 6400\,\text{mm}^2">A<sub>1</sub> = A<sub>2</sub> = 40 · 160 = 6400&nbsp;mm<sup>2</sup></div> <div class="ec" data-tex="A = 6400 + 6400 = 12\,800\,\text{mm}^2 = 128\,\text{cm}^2">A = 6400 + 6400 = 12 800&nbsp;mm<sup>2</sup> = 128&nbsp;cm<sup>2</sup></div></li>
+<li><b>Alturas desde la base:</b> Primero el alma y luego el ala. <div class="ec" data-tex="y_1 = \frac{160}{2} = 80\,\text{mm}">y<sub>1</sub> = 160/2 = 80&nbsp;mm</div> <div class="ec" data-tex="y_2 = 160 + \frac{40}{2} = 180\,\text{mm}">y<sub>2</sub> = 160 + 40/2 = 180&nbsp;mm</div></li>
+<li><b>Centro de gravedad:</b> <div class="ec" data-tex="y_G = \frac{A_1 y_1 + A_2 y_2}{A} = \frac{6400 \cdot 80 + 6400 \cdot 180}{12\,800} = 130\,\text{mm}">y<sub>G</sub> = (A<sub>1</sub> y<sub>1</sub> + A<sub>2</sub> y<sub>2</sub>)/A = (6400 · 80 + 6400 · 180)/(12 800) = 130&nbsp;mm</div> Por simetría, <span data-tex="x_G = 80\,\text{mm}">x<sub>G</sub> = 80&nbsp;mm</span>.</li>
+<li><b>Inercias propias en x:</b> <div class="ec" data-tex="\bar I_{x1} = \frac{40 \cdot 160^3}{12} = 13\,653\,333\,\text{mm}^4">I<sub>x1</sub> = (40 · 160<sup>3</sup>)/12 = 13 653 333&nbsp;mm<sup>4</sup></div> <div class="ec" data-tex="\bar I_{x2} = \frac{160 \cdot 40^3}{12} = 853\,333\,\text{mm}^4">I<sub>x2</sub> = (160 · 40<sup>3</sup>)/12 = 853 333&nbsp;mm<sup>4</sup></div></li>
+<li><b>Steiner:</b> Las dos distancias son de 50 mm, y cada pieza añade lo mismo. <div class="ec" data-tex="A_i\,d_{yi}^2 = 6400 \cdot 50^2 = 16\,000\,000\,\text{mm}^4">A<sub>i</sub> d<sub>yi</sub><sup>2</sup> = 6400 · 50<sup>2</sup> = 16 000 000&nbsp;mm<sup>4</sup></div></li>
+<li><b>Inercia en x:</b> <div class="ec" data-tex="I_x = 13\,653\,333 + 853\,333 + 2 \cdot 16\,000\,000 = 46\,506\,667\,\text{mm}^4 = 4650{,}7\,\text{cm}^4">I<sub>x</sub> = 13 653 333 + 853 333 + 2 · 16 000 000 = 46 506 667&nbsp;mm<sup>4</sup> = 4650,7&nbsp;cm<sup>4</sup></div></li>
+<li><b>Inercia en y:</b> Los centros están alineados en vertical, así que no hay término de Steiner. <div class="ec" data-tex="I_y = \frac{160 \cdot 40^3}{12} + \frac{40 \cdot 160^3}{12} = 14\,506\,667\,\text{mm}^4 = 1450{,}7\,\text{cm}^4">I<sub>y</sub> = (160 · 40<sup>3</sup>)/12 + (40 · 160<sup>3</sup>)/12 = 14 506 667&nbsp;mm<sup>4</sup> = 1450,7&nbsp;cm<sup>4</sup></div></li>
+<li><b>Módulos resistentes:</b> <div class="ec" data-tex="W_{\text{sup}} = \frac{I_x}{y_{\text{sup}}} = \frac{4650{,}7}{7} = 664{,}4\,\text{cm}^3">W<sub>sup</sub> = I<sub>x</sub>/y<sub>sup</sub> = 4650,7/7 = 664,4&nbsp;cm<sup>3</sup></div> <div class="ec" data-tex="W_{\text{inf}} = \frac{I_x}{y_{\text{inf}}} = \frac{4650{,}7}{13} = 357{,}7\,\text{cm}^3">W<sub>inf</sub> = I<sub>x</sub>/y<sub>inf</sub> = 4650,7/13 = 357,7&nbsp;cm<sup>3</sup></div> Manda el inferior, porque esa fibra está más lejos de G.</li>
 </ol>
 <p class="autor">Hecha por Alejandro Martín, estudiante de ingeniería mecánica, con los mismos pasos que se piden en los exámenes. Si ves un error o echas en falta algo, escribe a <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>. <a href="../#sobre">Sobre el proyecto</a></p>
 </div></section>

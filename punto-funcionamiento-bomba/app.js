@@ -363,6 +363,8 @@ function start(d) {
   if (state.ej && JSON.stringify(deEjemplo(state.ej)) === JSON.stringify(state)) X.marcarEjemplo();
   sincronizar(); calcular();
 }
+// fórmulas de las ayudas del formulario (comun/teoria.js pinta la guía, el glosario y la teoría)
+if (window.katex) document.querySelectorAll('main [data-tex]').forEach((e) => { katex.render(e.dataset.tex, e, { throwOnError: false }); e.removeAttribute('data-tex'); });
 window.claude?.hot?.snapshot?.(() => state);
 function probarEjemplo() { const e = $('ej'); e.value = 'pozo'; e.dispatchEvent(new Event('change')); }
 $('probar').addEventListener('click', () => { probarEjemplo(); document.querySelector('main').scrollIntoView({ behavior: 'smooth', block: 'start' }); });

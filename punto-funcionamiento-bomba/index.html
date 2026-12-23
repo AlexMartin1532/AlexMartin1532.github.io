@@ -110,9 +110,9 @@ main h3{font-size:15px;margin:4px 0 6px;font-weight:800}
   <summary>Cómo usar la calculadora de bombas, paso a paso</summary>
   <ol>
     <li><b>Elige la unidad de caudal</b>Se usa en la tabla, en las ecuaciones y en los resultados. Cambiarla no convierte los números que ya hayas escrito. Puedes usar coma o punto decimal.</li>
-    <li><b>Escribe la curva de la bomba</b>Copia los puntos del catálogo en la tabla, o pasa a «Ecuación» si el enunciado ya la da. El rendimiento y el NPSH<sub>r</sub> son opcionales: sin ellos no salen la potencia en el eje ni la comprobación de cavitación.</li>
-    <li><b>Añade más bombas u otra velocidad</b>Si hay varias iguales, elige serie o paralelo. Si la bomba gira a otra velocidad que la de su curva, escribe n<sub>1</sub> (la de la curva) y n<sub>2</sub> (la real).</li>
-    <li><b>Describe la instalación</b>H<sub>g</sub> es el desnivel entre los dos depósitos y H<sub>a</sub> la altura de la bomba sobre el de aspiración, negativa si está por debajo. Las pérdidas se dan con K, o con los datos de las tuberías.</li>
+    <li><b>Escribe la curva de la bomba</b>Copia los puntos del catálogo en la tabla, o pasa a «Ecuación» si el enunciado ya la da. El rendimiento y el <span data-tex="NPSH_{r}">NPSH<sub>r</sub></span> son opcionales: sin ellos no salen la potencia en el eje ni la comprobación de cavitación.</li>
+    <li><b>Añade más bombas u otra velocidad</b>Si hay varias iguales, elige serie o paralelo. Si la bomba gira a otra velocidad que la de su curva, escribe <span data-tex="n_{1}">n<sub>1</sub></span> (la de la curva) y <span data-tex="n_{2}">n<sub>2</sub></span> (la real).</li>
+    <li><b>Describe la instalación</b><span data-tex="H_{g}">H<sub>g</sub></span> es el desnivel entre los dos depósitos y <span data-tex="H_{a}">H<sub>a</sub></span> la altura de la bomba sobre el de aspiración, negativa si está por debajo. Las pérdidas se dan con <span data-tex="K">K</span>, o con los datos de las tuberías.</li>
     <li><b>Elige el líquido</b>Con agua basta la temperatura. La presión atmosférica se puede dar en kPa o calcular con la altitud.</li>
     <li><b>Mira el resultado</b>El punto rojo es el de funcionamiento. En la gráfica de NPSH, la zona sombreada son los caudales a los que cavita. Pasa el cursor o el dedo para leer las curvas.</li>
     <li><b>Sigue la resolución</b>Está completa al final. «Copiar LaTeX» se lleva las ecuaciones, «Descargar PDF» genera un informe con todo y «Copiar enlace» crea un enlace que abre este mismo problema.</li>
@@ -125,36 +125,36 @@ main h3{font-size:15px;margin:4px 0 6px;font-weight:800}
   <div>
     <h3>Bomba</h3>
     <dl>
-      <dt>H · altura manométrica</dt><dd>Energía que la bomba da a cada newton de líquido, en metros de columna de ese líquido.</dd>
-      <dt>Ajuste de la curva</dt><dd>«A + BQ + CQ²» usa la parábola completa. «A + CQ²» quita el término lineal, como en muchos enunciados. Con más puntos de los necesarios se usa mínimos cuadrados.</dd>
-      <dt>η · rendimiento</dt><dd>Potencia que recibe el líquido entre la que se da al eje. Se ajusta con una parábola que pasa por el origen: η = DQ + EQ², en %.</dd>
-      <dt>NPSH<sub>r</sub> · requerido</dt><dd>Lo que la bomba necesita en la aspiración para no cavitar. Lo mide el fabricante. Se ajusta con F + GQ².</dd>
+      <dt><span data-tex="H">H</span> · altura manométrica</dt><dd>Energía que la bomba da a cada newton de líquido, en metros de columna de ese líquido.</dd>
+      <dt>Ajuste de la curva</dt><dd>«<span data-tex="A + BQ + CQ^2">A + BQ + CQ²</span>» usa la parábola completa. «<span data-tex="A + CQ^2">A + CQ²</span>» quita el término lineal, como en muchos enunciados. Con más puntos de los necesarios se usa mínimos cuadrados.</dd>
+      <dt><span data-tex="\eta">η</span> · rendimiento</dt><dd>Potencia que recibe el líquido entre la que se da al eje. Se ajusta con una parábola que pasa por el origen: <span data-tex="\eta = DQ + EQ^2">η = DQ + EQ²</span>, en %.</dd>
+      <dt><span data-tex="NPSH_{r}">NPSH<sub>r</sub></span> · requerido</dt><dd>Lo que la bomba necesita en la aspiración para no cavitar. Lo mide el fabricante. Se ajusta con <span data-tex="F + GQ^2">F + GQ²</span>.</dd>
       <dt>Serie y paralelo</dt><dd>En serie se suman las alturas con el mismo caudal. En paralelo se suman los caudales con la misma altura. Las bombas son iguales entre sí.</dd>
-      <dt>n<sub>1</sub> y n<sub>2</sub></dt><dd>Velocidad a la que se midió la curva y velocidad real de giro. Con las leyes de semejanza se obtiene la curva nueva.</dd>
+      <dt><span data-tex="n_{1}">n<sub>1</sub></span> y <span data-tex="n_{2}">n<sub>2</sub></span></dt><dd>Velocidad a la que se midió la curva y velocidad real de giro. Con las leyes de semejanza se obtiene la curva nueva.</dd>
     </dl>
     <h3>Líquido</h3>
     <dl>
-      <dt>p<sub>v</sub> · presión de vapor</dt><dd>Presión absoluta a la que el líquido hierve a esa temperatura. El agua a 20 °C tiene 2,34 kPa y a 80 °C, 47,4 kPa. <span>Por eso el agua caliente cavita mucho antes.</span></dd>
+      <dt><span data-tex="p_{v}">p<sub>v</sub></span> · presión de vapor</dt><dd>Presión absoluta a la que el líquido hierve a esa temperatura. El agua a 20 °C tiene 2,34 kPa y a 80 °C, 47,4 kPa. <span>Por eso el agua caliente cavita mucho antes.</span></dd>
       <dt>Presión atmosférica</dt><dd>Al nivel del mar, 101,325 kPa. A 1500 m baja a unos 84,6 kPa, lo que quita 1,7 m de NPSH disponible.</dd>
     </dl>
   </div>
   <div>
     <h3>Instalación</h3>
     <dl>
-      <dt>H<sub>g</sub> · desnivel</dt><dd>Cota del nivel del depósito de impulsión menos la del de aspiración.</dd>
-      <dt>H<sub>a</sub> · altura de aspiración</dt><dd>Cota del eje de la bomba menos la del nivel del depósito de aspiración. Negativa si la bomba está por debajo («en carga»).</dd>
-      <dt>p<sub>1</sub> y p<sub>2</sub></dt><dd>Presiones manométricas sobre el líquido en los depósitos de aspiración e impulsión, en kPa (1 bar = 100 kPa). Cero si están abiertos.</dd>
-      <dt>K y K<sub>a</sub></dt><dd>Pérdidas de toda la instalación, h = KQ², y parte que corresponde a la aspiración, con Q en la unidad elegida.</dd>
-      <dt>f · factor de fricción</dt><dd>El de Darcy, el del diagrama de Moody. Con «Tuberías, calcular f» sale de la ecuación de Colebrook. <span>El de Fanning es cuatro veces menor.</span></dd>
-      <dt>Σk</dt><dd>Suma de coeficientes de las pérdidas localizadas: codos, válvulas, entrada y salida. La salida a un depósito cuenta como k = 1.</dd>
-      <dt>ε · rugosidad</dt><dd>PVC, unos 0,0015 mm; acero comercial, 0,045; fundición, 0,26.</dd>
+      <dt><span data-tex="H_{g}">H<sub>g</sub></span> · desnivel</dt><dd>Cota del nivel del depósito de impulsión menos la del de aspiración.</dd>
+      <dt><span data-tex="H_{a}">H<sub>a</sub></span> · altura de aspiración</dt><dd>Cota del eje de la bomba menos la del nivel del depósito de aspiración. Negativa si la bomba está por debajo («en carga»).</dd>
+      <dt><span data-tex="p_{1}">p<sub>1</sub></span> y <span data-tex="p_{2}">p<sub>2</sub></span></dt><dd>Presiones manométricas sobre el líquido en los depósitos de aspiración e impulsión, en kPa (1 bar = 100 kPa). Cero si están abiertos.</dd>
+      <dt><span data-tex="K">K</span> y <span data-tex="K_{a}">K<sub>a</sub></span></dt><dd>Pérdidas de toda la instalación, <span data-tex="h = KQ^2">h = KQ²</span>, y parte que corresponde a la aspiración, con <span data-tex="Q">Q</span> en la unidad elegida.</dd>
+      <dt><span data-tex="f">f</span> · factor de fricción</dt><dd>El de Darcy, el del diagrama de Moody. Con «Tuberías, calcular f» sale de la ecuación de Colebrook. <span>El de Fanning es cuatro veces menor.</span></dd>
+      <dt><span data-tex="\sum k">Σk</span></dt><dd>Suma de coeficientes de las pérdidas localizadas: codos, válvulas, entrada y salida. La salida a un depósito cuenta como <span data-tex="k = 1">k = 1</span>.</dd>
+      <dt><span data-tex="\varepsilon">ε</span> · rugosidad</dt><dd>PVC, unos 0,0015 mm; acero comercial, 0,045; fundición, 0,26.</dd>
     </dl>
     <h3>Resultados</h3>
     <dl>
       <dt>Punto de funcionamiento</dt><dd>Corte entre la curva de la bomba y la de la instalación. La bomba no elige el caudal: lo fijan las dos juntas.</dd>
-      <dt>NPSH<sub>d</sub> · disponible</dt><dd>Altura de presión que sobra por encima de la de vapor en la aspiración. Depende de la instalación, no de la bomba.</dd>
-      <dt>Margen</dt><dd>Lo que se pide que NPSH<sub>d</sub> supere a NPSH<sub>r</sub>. Suele tomarse 0,5 m o más.</dd>
-      <dt>H<sub>a,máx</sub></dt><dd>Lo más alto que se puede colocar la bomba sobre el depósito con ese caudal.</dd>
+      <dt><span data-tex="NPSH_{d}">NPSH<sub>d</sub></span> · disponible</dt><dd>Altura de presión que sobra por encima de la de vapor en la aspiración. Depende de la instalación, no de la bomba.</dd>
+      <dt>Margen</dt><dd>Lo que se pide que <span data-tex="NPSH_{d}">NPSH<sub>d</sub></span> supere a <span data-tex="NPSH_{r}">NPSH<sub>r</sub></span>. Suele tomarse 0,5 m o más.</dd>
+      <dt><span data-tex="H_{a,\text{máx}}">H<sub>a,máx</sub></span></dt><dd>Lo más alto que se puede colocar la bomba sobre el depósito con ese caudal.</dd>
       <dt>Caudal deseado</dt><dd>Compara dos formas de llegar a otro caudal: cerrar una válvula o cambiar la velocidad de giro.</dd>
     </dl>
   </div>
@@ -178,9 +178,9 @@ main h3{font-size:15px;margin:4px 0 6px;font-weight:800}
       <div class="row"><div><label for="ajuste">Ajuste de H(Q)</label><select id="ajuste"><option value="3">A + B·Q + C·Q²</option><option value="2">A + C·Q²</option></select></div></div>
     </div>
     <div data-si="modo=ec">
-      <p class="hint">H = A + B·Q + C·Q², con Q en <span class="uq"></span>. C suele ser negativo.</p>
+      <p class="hint"><span data-tex="H = A + B\,Q + C\,Q^2">H = A + B·Q + C·Q²</span>, con <span data-tex="Q">Q</span> en <span class="uq"></span>. C suele ser negativo.</p>
       <div class="row"><div><label for="A">A (m)</label><input id="A" type="text" inputmode="decimal"></div><div><label for="B">B</label><input id="B" type="text" inputmode="decimal" placeholder="0"></div><div><label for="C">C</label><input id="C" type="text" inputmode="decimal"></div></div>
-      <p class="hint">Opcional: η (%) = D·Q + E·Q² y NPSH<sub>r</sub> (m) = F + G·Q².</p>
+      <p class="hint">Opcional: <span data-tex="\eta = D\,Q + E\,Q^2">η = D·Q + E·Q²</span>, en %, y <span data-tex="NPSH_r = F + G\,Q^2">NPSH<sub>r</sub> = F + G·Q²</span>, en m.</p>
       <div class="row"><div><label for="D">D</label><input id="D" type="text" inputmode="decimal"></div><div><label for="E">E</label><input id="E" type="text" inputmode="decimal"></div><div><label for="Fn">F (m)</label><input id="Fn" type="text" inputmode="decimal"></div><div><label for="Gn">G</label><input id="Gn" type="text" inputmode="decimal"></div></div>
     </div>
     <div class="row"><div style="grid-column:span 2"><label for="asoc">Bombas</label><select id="asoc"><option value="una">Una sola</option><option value="serie">Iguales en serie</option><option value="par">Iguales en paralelo</option></select></div><div data-si="asoc=serie|par"><label for="nb">Cuántas</label><input id="nb" type="text" inputmode="decimal" placeholder="2"></div></div>
@@ -241,7 +241,7 @@ main h3{font-size:15px;margin:4px 0 6px;font-weight:800}
 <h3>1. Curva de la instalación</h3>
 <p>Bernoulli entre los niveles de los dos depósitos da la altura que tiene que aportar la bomba:</p>
 <div class="ec" data-tex="H_I = H_g + \frac{p_2 - p_1}{\rho g} + K\,Q^2 \qquad K = \frac{8}{\pi^2 g D^4}\left(f\,\frac{L}{D} + \sum k\right)">H_I = Hg + (p2 − p1)/(ρg) + K·Q²;  K = 8/(π²·g·D⁴)·(f·L/D + Σk)</div>
-<p>K se suma para cada tramo de diámetro distinto. Aquí Q va en m³/s.</p>
+<p><span data-tex="K">K</span> se suma para cada tramo de diámetro distinto. Aquí <span data-tex="Q">Q</span> va en m³/s.</p>
 <h3>2. Punto de funcionamiento y potencia</h3>
 <p>La curva de la bomba se aproxima por una parábola y se iguala a la de la instalación:</p>
 <div class="ec" data-tex="A + B\,Q + C\,Q^2 = H_I \qquad P_e = \frac{\rho g\,Q\,H}{\eta}">A + B·Q + C·Q² = H_I;  Pe = ρ·g·Q·H/η</div>
@@ -251,19 +251,20 @@ main h3{font-size:15px;margin:4px 0 6px;font-weight:800}
 <h3>4. Cavitación</h3>
 <p>Si la presión en la entrada del rodete baja hasta la de vapor, el líquido hierve. Las burbujas se aplastan después donde la presión sube, con ruido, pérdida de altura y daño en el rodete. Se comprueba comparando dos alturas:</p>
 <div class="ec" data-tex="NPSH_d = \frac{p_1 + p_{atm} - p_v}{\rho g} - H_a - h_a \qquad NPSH_d \ge NPSH_r + \text{margen}">NPSHd = (p1 + patm − pv)/(ρg) − Ha − ha;  NPSHd ≥ NPSHr + margen</div>
-<p>Para mejorar el NPSH disponible se baja la bomba, se acorta o ensancha la tubería de aspiración, se enfría el líquido o se presuriza el depósito. La válvula de regulación va siempre en la impulsión: en la aspiración aumentaría h<sub>a</sub>.</p>
+<p>Para mejorar el NPSH disponible se baja la bomba, se acorta o ensancha la tubería de aspiración, se enfría el líquido o se presuriza el depósito. La válvula de regulación va siempre en la impulsión: en la aspiración aumentaría <span data-tex="h_{a}">h<sub>a</sub></span>.</p>
 
 <h3>Ejemplo resuelto: llenar un depósito elevado</h3>
-<p>Una bomba sube agua a 20 °C a un depósito 20 m más alto y está 3 m por encima del nivel de aspiración. Aspiración: 8 m de tubo de 125 mm con Σk = 3. Impulsión: 120 m de 100 mm con Σk = 8. Rugosidad de 0,05 mm. Es el ejemplo del botón «Probar con un ejemplo».</p>
+<p>Una bomba sube agua a 20 °C a un depósito 20 m más alto y está 3 m por encima del nivel de aspiración. Aspiración: 8 m de tubo de 125 mm con <span data-tex="\sum k = 3">Σk = 3</span>. Impulsión: 120 m de 100 mm con <span data-tex="\sum k = 8">Σk = 8</span>. Rugosidad <span data-tex="\varepsilon = 0{,}05\,\text{mm}">ε = 0,05 mm</span>. Es el ejemplo del botón «Probar con un ejemplo».</p>
 <ol>
-<li><b>Curva de la bomba:</b> los puntos del catálogo dan H<sub>B</sub> = 38 − 0,0025 Q², con Q en m³/h.</li>
-<li><b>Pérdidas:</b> tras iterar, f = 0,0185 en la aspiración y 0,0187 en la impulsión, y K = 0,002046.</li>
-<li><b>Curva de la instalación:</b> H<sub>I</sub> = 20 + 0,002046 Q².</li>
-<li><b>Punto de funcionamiento:</b> Q = √(18/(0,0025 + 0,002046)) = 62,92 m³/h y H = 28,10 m.</li>
-<li><b>Potencia:</b> P<sub>h</sub> = 9,79 · 0,01748 · 28,10 = 4,81 kW. Con η = 72,8 %, P<sub>e</sub> = 6,61 kW.</li>
-<li><b>NPSH disponible:</b> (101,3 − 2,34)/9,79 − 3 − 0,433 = 6,68 m.</li>
-<li><b>Cavitación:</b> a ese caudal, NPSH<sub>r</sub> = 4,37 m. Sobran 2,30 m, así que no cavita.</li>
-<li><b>Bajar a 45 m³/h:</b> con una válvula hay que gastar 8,70 m y el eje consume 5,67 kW. Bajando de 1450 a 1273 rpm bastan 4,04 kW.</li>
+<li><b>Curva de la bomba:</b> los puntos del catálogo dan, con <span data-tex="Q">Q</span> en m³/h y <span data-tex="H">H</span> en m: <div class="ec" data-tex="H_B = 38 - 0{,}0025\,Q^2">H_B = 38 − 0,0025·Q²</div></li>
+<li><b>Pérdidas:</b> tras iterar, <span data-tex="f_a = 0{,}0185">f_a = 0,0185</span> en la aspiración y <span data-tex="f_i = 0{,}0187">f_i = 0,0187</span> en la impulsión. <div class="ec" data-tex="K = K_a + K_i = 0{,}000109 + 0{,}001937 = 0{,}002046">K = K_a + K_i = 0,000109 + 0,001937 = 0,002046</div></li>
+<li><b>Curva de la instalación:</b> <div class="ec" data-tex="H_I = 20 + 0{,}002046\,Q^2">H_I = 20 + 0,002046·Q²</div></li>
+<li><b>Punto de funcionamiento:</b> <div class="ec" data-tex="Q = \sqrt{\frac{38 - 20}{0{,}0025 + 0{,}002046}} = 62{,}92\,\mathrm{m^3/h}">Q = √((38 − 20)/(0,0025 + 0,002046)) = 62,92 m³/h</div> <div class="ec" data-tex="H = 20 + 0{,}002046 \cdot 62{,}92^2 = 28{,}10\,\text{m}">H = 20 + 0,002046·62,92² = 28,10 m</div></li>
+<li><b>Potencia:</b> <div class="ec" data-tex="P_h = \gamma\,Q\,H = 9{,}79 \cdot 0{,}01748 \cdot 28{,}10 = 4{,}81\,\text{kW}">P_h = γ·Q·H = 9,79·0,01748·28,10 = 4,81 kW</div> Con <span data-tex="\eta = 72{,}8\,\%">η = 72,8 %</span>: <div class="ec" data-tex="P_e = \frac{P_h}{\eta} = \frac{4{,}81}{0{,}728} = 6{,}61\,\text{kW}">P_e = P_h/η = 4,81/0,728 = 6,61 kW</div></li>
+<li><b>NPSH disponible:</b> <div class="ec" data-tex="NPSH_d = \frac{101{,}3 - 2{,}34}{9{,}79} - 3 - 0{,}433 = 6{,}68\,\text{m}">NPSH_d = (101,3 − 2,34)/9,79 − 3 − 0,433 = 6,68 m</div></li>
+<li><b>Cavitación:</b> a ese caudal, <span data-tex="NPSH_r = 4{,}37\,\text{m}">NPSH_r = 4,37 m</span>. <div class="ec" data-tex="NPSH_d - NPSH_r = 6{,}68 - 4{,}37 \approx 2{,}30\,\text{m}">NPSH_d − NPSH_r = 6,68 − 4,37 ≈ 2,30 m</div> Sobra NPSH, así que no cavita.</li>
+<li><b>Bajar a 45 m³/h con una válvula:</b> <div class="ec" data-tex="h_v = H_B - H_I = 32{,}94 - 24{,}24 = 8{,}70\,\text{m} \quad\Rightarrow\quad P_e = 5{,}67\,\text{kW}">h_v = H_B − H_I = 32,94 − 24,24 = 8,70 m; P_e = 5,67 kW</div></li>
+<li><b>Bajar a 45 m³/h con la velocidad:</b> el punto semejante de la curva original está en <span data-tex="Q_h = 51{,}25\,\mathrm{m^3/h}">Q_h = 51,25 m³/h</span>. <div class="ec" data-tex="n' = 1450 \cdot \frac{45}{51{,}25} = 1273\,\text{rpm} \quad\Rightarrow\quad P_e = 4{,}04\,\text{kW}">n′ = 1450·45/51,25 = 1273 rpm; P_e = 4,04 kW</div></li>
 </ol>
 <p class="autor">Hecha por Alejandro Martín, estudiante de ingeniería mecánica, con los mismos pasos que se piden en los exámenes. Si ves un error o echas en falta algo, escribe a <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>. <a href="../#sobre">Sobre el proyecto</a></p>
 </div></section>

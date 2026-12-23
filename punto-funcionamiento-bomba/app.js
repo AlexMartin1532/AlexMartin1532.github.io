@@ -39,7 +39,7 @@ function visibles() {
   document.querySelectorAll('[data-modo]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modo === state.f.modo)));
 }
 function sincronizar() {
-  for (const k of [...NUM, ...Object.keys(SEL)]) { const e = $(k); if (e && document.activeElement !== e) e.value = state.f[k]; }
+  for (const k of [...NUM, ...Object.keys(SEL)]) { const e = $(k); if (e) e.value = state.f[k]; }
   pintarPuntos(); visibles(); nota();
 }
 const nota = () => { $('nota-ej').textContent = EJ[state.ej] ? EJ[state.ej].nota : ''; };

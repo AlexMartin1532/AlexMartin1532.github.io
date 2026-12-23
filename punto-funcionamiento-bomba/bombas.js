@@ -240,7 +240,7 @@
     const base = { hb, hi, h0, h1, eta, nr, nd, Qz, Hs, A, B, C, At, Bt, Ct, a, ns, np, nb, asoc, pts, un, patm, pv, rho, nu, gam, uq: c.uq, ha: c.ha, hg: c.hg, p1, p2, mar };
     if (!cortes.length || !(cortes[0] > Qz * 1e-6)) {
       const Hm = Bt > 0 && Ct < 0 ? At - Bt * Bt / (4 * Ct) : At;
-      return { ...base, err: `La bomba no puede mover el líquido: da como máximo ${F(Hm)} m y la instalación pide ${F(Hs)} m solo para vencer el desnivel y la diferencia de presión. ${ns === 1 ? 'Prueba con bombas en serie, más velocidad u otra bomba.' : 'Hace falta más altura.'}` };
+      return { ...base, cod: 'altura', err: `La bomba no puede mover el líquido: da como máximo ${F(Hm)} m y la instalación pide ${F(Hs)} m solo para vencer el desnivel y la diferencia de presión. ${ns === 1 ? 'Prueba con bombas en serie, más velocidad u otra bomba.' : 'Hace falta más altura.'}` };
     }
     const Q = cortes[0], H = hi(Q), K = Ktot(Q), Ka = Kas(Q);
     if (cortes.length > 1) avisos.push('Las curvas se cortan en dos puntos porque la de la bomba sube al principio. El de menor caudal es inestable; se toma el de mayor caudal.');
@@ -381,9 +381,11 @@
       if (sola) S.p(`Una sola bomba en esta instalación movería $${L(sola)}${U}$. Con ${nb} el caudal es $${lx(fmt(Q / sola, 2))}$ veces mayor, no ${nb}, porque las pérdidas crecen con $Q^2$.`);
       else S.p('Una sola bomba no podría vencer la altura estática de esta instalación.');
     }
+    let extra = false;
     if (pts.length) {
       const qs = aj.ph.map((p) => p[0]), q0 = q1 / a;
-      if (q0 > Math.max(...qs) * 1.001 || q0 < Math.min(...qs) * 0.999) avisos.push('El punto de funcionamiento cae fuera de los caudales de la tabla: la curva está extrapolada.');
+      if (q0 > Math.max(...qs) * 1.001 || q0 < Math.min(...qs) * 0.999) extra = true;
+      if (extra) avisos.push('El punto de funcionamiento cae fuera de los caudales de la tabla: la curva está extrapolada.');
     }
 
     // ----- 7. potencia
@@ -482,8 +484,48 @@
       }
     }
 
-    return { ...base, Q, H, K, Ka, q1, Hu, Pu, Pe, et, qbep, ebep, NPd, NPr, estado, hmax, Qlim, perdidas: K * Q * Q, hasp: ha, sola, reg, iter, tub, pasos: S.pasos, avisos,
+    return { ...base, Q, H, K, Ka, q1, Hu, Pu, Pe, et, qbep, ebep, NPd, NPr, estado, hmax, Qlim, perdidas: K * Q * Q, hasp: ha, sola, reg, iter, tub, extra, pasos: S.pasos, avisos,
       va: tub ? tub.a.cv * Q : NaN, vi: tub ? tub.i.cv * Q : NaN };
+  }
+
+  // ---------- elección entre varias bombas ----------
+  // lista: [{ n: nombre, sol }]. Descarta las que no valen y, de las demás, toma la de mayor rendimiento.
+  function elegir(lista, qmin, uq, mar) {
+    const un = UNI[uq] || UNI.m3h, pide = ok(qmin) && qmin > 0;
+    const r = lista.map(({ n, sol }) => {
+      const m = [];
+      if (sol.err) m.push(sol.cod === 'altura' ? 'No da la altura' : 'Datos incompletos');
+      else {
+        if (pide && sol.Q < qmin * (1 - 1e-9)) m.push('No llega al caudal mínimo');
+        if (sol.extra) m.push('Fuera de su curva');
+        if (sol.estado === 'cavita') m.push('Cavita');
+        else if (sol.estado === 'justo') m.push('Poco margen de NPSH');
+        else if (sol.estado === 'sin') m.push('Falta su NPSH');
+      }
+      return { n, sol, motivos: m, vale: !m.length };
+    });
+    const val = r.map((x, i) => i).filter((i) => r[i].vale), eta = (i) => (ok(r[i].sol.et) ? r[i].sol.et : -1);
+    // a igual rendimiento, la que menos potencia pide
+    val.sort((a, b) => (Math.abs(eta(a) - eta(b)) > 0.05 ? eta(b) - eta(a) : (r[a].sol.Pe || 0) - (r[b].sol.Pe || 0)));
+    const mejor = val.length ? val[0] : -1, S = secciones();
+    S.P('Elección de la bomba');
+    S.p('Se calcula el punto de funcionamiento de cada bomba en la misma instalación. Una bomba vale si cumple todo esto:');
+    S.p(`1) Vence la altura de la instalación. ${pide ? `2) Mueve al menos $${Lk(qmin)}\\,${un.x}$. 3)` : '2)'} Trabaja dentro de los caudales de su catálogo. ${pide ? '4)' : '3)'} No cavita: $NPSH_d - NPSH_r \\ge ${Lk(mar)}\\,\\mathrm{m}$.`);
+    const v = (x, t) => (ok(x) ? t : '\\text{—}');
+    S.eq(X`\begin{array}{l|cccc|l} \text{Bomba} & Q\ (${un.x}) & H\ (\text{m}) & \eta\ (\%) & NPSH_d - NPSH_r\ (\text{m}) & \\\\ \hline ${r.map((x) => [`\\text{${x.n}}`, v(x.sol.Q, L(x.sol.Q)), v(x.sol.H, L(x.sol.H)), v(x.sol.et, lx(fmt(x.sol.et, 1))), v(x.sol.NPd - x.sol.NPr, L(x.sol.NPd - x.sol.NPr)), `\\text{${x.vale ? 'Vale' : x.motivos.join(', ')}}`].join(' & ')).join('\\\\ ')} \end{array}`);
+    let nota = '';
+    if (mejor < 0) S.p('Ninguna cumple todas las condiciones.');
+    else {
+      const b = r[mejor];
+      const solo = val.length === 1;
+      S.p(solo ? `Solo vale **${b.n}**.` : ok(b.sol.et) ? `Valen ${val.length}. La de mayor rendimiento en su punto de funcionamiento es **${b.n}**, con $\\eta = ${lx(fmt(b.sol.et, 1))}\\,\\%$.` : `Valen ${val.length}, pero sin sus curvas de rendimiento no se pueden comparar. Se muestra **${b.n}**.`);
+      const men = val.filter((i) => ok(r[i].sol.Pe)).sort((a, c) => r[a].sol.Pe - r[c].sol.Pe)[0];
+      if (men != null && men !== mejor && ok(b.sol.Pe) && r[men].sol.Pe < b.sol.Pe * 0.995) {
+        nota = `${r[men].n} tiene peor rendimiento, pero gasta menos potencia (${F(r[men].sol.Pe)} kW frente a ${F(b.sol.Pe)}) porque trabaja con otro caudal y otra altura.`;
+        S.p(nota.replace(/([\d,]+) kW frente a ([\d,]+)/, (_, x, y) => `$${lx(x)}\\,\\mathrm{kW}$ frente a $${lx(y)}\\,\\mathrm{kW}$`));
+      }
+    }
+    return { r, mejor, validas: val, nota, paso: S.pasos[0] };
   }
 
   // ---------- LaTeX completo para copiar ----------
@@ -501,5 +543,5 @@
     return out.join('\n');
   }
 
-  g.Bombas = { resolver, latex, fmt, fsig, F, UNI, pvAgua, rhoAgua, muAgua, patmAlt, fDarcy, ajustar };
+  g.Bombas = { resolver, elegir, latex, fmt, fsig, F, UNI, pvAgua, rhoAgua, muAgua, patmAlt, fDarcy, ajustar };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -91,6 +91,13 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 .ver.cavita{border-color:var(--red);background:var(--dome)}.ver.justo{border-color:var(--ora)}.ver.bien{border-color:var(--teal)}
 #pts{margin-bottom:6px}#pts th{text-align:left;padding:4px 3px}#pts td{padding:3px;border:0}#pts input{padding:6px;min-height:42px}#pts td:last-child,#pts th:last-child{width:36px;padding-right:0}
 #pts button{width:34px;min-height:42px;border:1.5px solid var(--line);background:none;cursor:pointer;color:var(--grey);padding:0}#pts button:hover{color:var(--red);border-color:var(--red)}
+.pest{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.pest button{min-height:42px;border:1.5px solid var(--line);background:none;cursor:pointer;font-weight:600;font-size:14px;padding:0 11px}
+.pest button i,.res td i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+.pest button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 -3px 0 var(--ink)}.pest button[data-nueva]{border-style:dashed;border-color:var(--grey)}.pest button:hover{border-color:var(--ink)}
+#de-varias{align-items:end}#quitar{min-height:44px;border:1.5px solid var(--line);background:none;cursor:pointer;font-size:14px;font-weight:600}#quitar:hover{color:var(--red);border-color:var(--red)}
+#tab-el tr[data-v]{cursor:pointer}#tab-el tr[data-v]:hover td{background:var(--soft)}#tab-el tr.sel td{background:var(--soft)}#tab-el tr[data-v]:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+#tab-el td{white-space:nowrap}#tab-el td:first-child{white-space:normal;min-width:130px}#tab-el small{display:block;font-weight:400;font-size:13px;color:var(--grey);padding-left:17px;line-height:1.3}#tab-el small.si{color:var(--teal);font-weight:700}#tab-el small.no{color:var(--red)}
 #mas{min-height:42px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 14px;font-size:14px;margin-bottom:12px}#mas:hover{background:var(--ink);color:var(--bg)}
 main h3{font-size:15px;margin:4px 0 6px;font-weight:800}
 .fig .lect{top:34px}
@@ -111,10 +118,11 @@ main h3{font-size:15px;margin:4px 0 6px;font-weight:800}
   <ol>
     <li><b>Elige la unidad de caudal</b>Se usa en la tabla, en las ecuaciones y en los resultados. Cambiarla no convierte los números que ya hayas escrito. Puedes usar coma o punto decimal.</li>
     <li><b>Escribe la curva de la bomba</b>Copia los puntos del catálogo en la tabla, o pasa a «Ecuación» si el enunciado ya la da. El rendimiento y el <span data-tex="NPSH_{r}">NPSH<sub>r</sub></span> son opcionales: sin ellos no salen la potencia en el eje ni la comprobación de cavitación.</li>
-    <li><b>Añade más bombas u otra velocidad</b>Si hay varias iguales, elige serie o paralelo. Si la bomba gira a otra velocidad que la de su curva, escribe <span data-tex="n_{1}">n<sub>1</sub></span> (la de la curva) y <span data-tex="n_{2}">n<sub>2</sub></span> (la real).</li>
+    <li><b>Compara varias bombas</b>Pulsa «+ Añadir bomba» y escribe la curva de cada una, hasta seis. La calculadora descarta las que no valen y elige la de mayor rendimiento.</li>
+    <li><b>Indica si van en serie, en paralelo o a otra velocidad</b>Si hay varias iguales, elige serie o paralelo. Si la bomba gira a otra velocidad que la de su curva, escribe <span data-tex="n_{1}">n<sub>1</sub></span> (la de la curva) y <span data-tex="n_{2}">n<sub>2</sub></span> (la real).</li>
     <li><b>Describe la instalación</b><span data-tex="H_{g}">H<sub>g</sub></span> es el desnivel entre los dos depósitos y <span data-tex="H_{a}">H<sub>a</sub></span> la altura de la bomba sobre el de aspiración, negativa si está por debajo. Las pérdidas se dan con <span data-tex="K">K</span>, o con los datos de las tuberías.</li>
     <li><b>Elige el líquido</b>Con agua basta la temperatura. La presión atmosférica se puede dar en kPa o calcular con la altitud.</li>
-    <li><b>Mira el resultado</b>El punto rojo es el de funcionamiento. En la gráfica de NPSH, la zona sombreada son los caudales a los que cavita. Pasa el cursor o el dedo para leer las curvas.</li>
+    <li><b>Mira el resultado</b>El punto grande es el de funcionamiento. En la gráfica de NPSH, la zona sombreada son los caudales a los que cavita. Pasa el cursor o el dedo para leer las curvas.</li>
     <li><b>Sigue la resolución</b>Está completa al final. «Copiar LaTeX» se lleva las ecuaciones, «Descargar PDF» genera un informe con todo y «Copiar enlace» crea un enlace que abre este mismo problema.</li>
   </ol>
   <p class="uso-nota">Si prefieres verlo ya relleno, pulsa «Probar con un ejemplo». Tus datos se guardan solos en este navegador. Con Ctrl+Z deshaces el último cambio y con Ctrl+Y lo rehaces.</p>
@@ -155,6 +163,8 @@ main h3{font-size:15px;margin:4px 0 6px;font-weight:800}
       <dt><span data-tex="NPSH_{d}">NPSH<sub>d</sub></span> · disponible</dt><dd>Altura de presión que sobra por encima de la de vapor en la aspiración. Depende de la instalación, no de la bomba.</dd>
       <dt>Margen</dt><dd>Lo que se pide que <span data-tex="NPSH_{d}">NPSH<sub>d</sub></span> supere a <span data-tex="NPSH_{r}">NPSH<sub>r</sub></span>. Suele tomarse 0,5 m o más.</dd>
       <dt><span data-tex="H_{a,\text{máx}}">H<sub>a,máx</sub></span></dt><dd>Lo más alto que se puede colocar la bomba sobre el depósito con ese caudal.</dd>
+      <dt>Bomba elegida</dt><dd>Vale la que vence la altura, llega al caudal mínimo, trabaja dentro de los caudales de su tabla y no cavita, con el margen pedido. De las que valen, se elige la de mayor rendimiento en su punto de funcionamiento.</dd>
+      <dt>Caudal mínimo</dt><dd>El que necesita la instalación. Sin él, una bomba pequeña que apenas mueva líquido también valdría.</dd>
       <dt>Caudal deseado</dt><dd>Compara dos formas de llegar a otro caudal: cerrar una válvula o cambiar la velocidad de giro.</dd>
     </dl>
   </div>
@@ -165,10 +175,12 @@ main h3{font-size:15px;margin:4px 0 6px;font-weight:800}
   <section aria-label="Datos">
     <h2>Bomba</h2>
     <div class="row">
-      <div style="grid-column:span 2"><label for="ej">Ejemplos</label><select id="ej"><option value="">Elegir…</option><option value="pozo">Llenar un depósito elevado</option><option value="examen">Curvas dadas por ecuación</option><option value="cav">Agua caliente a 1500 m: cavita</option><option value="par">Dos bombas en paralelo</option><option value="serie">Dos bombas en serie</option><option value="vel">Cambio de velocidad de giro</option><option value="caldera">Alimentación de una caldera</option></select></div>
+      <div style="grid-column:span 2"><label for="ej">Ejemplos</label><select id="ej"><option value="">Elegir…</option><option value="elegir">Elegir entre cuatro bombas</option><option value="pozo">Llenar un depósito elevado</option><option value="examen">Curvas dadas por ecuación</option><option value="cav">Agua caliente a 1500 m: cavita</option><option value="par">Dos bombas en paralelo</option><option value="serie">Dos bombas en serie</option><option value="vel">Cambio de velocidad de giro</option><option value="caldera">Alimentación de una caldera</option></select></div>
       <div><label for="uq">Caudal en</label><select id="uq"><option value="m3h">m³/h</option><option value="ls">L/s</option><option value="lmin">L/min</option><option value="m3s">m³/s</option></select></div>
     </div>
     <p class="hint" id="nota-ej"></p>
+    <div class="pest" id="pest" role="group" aria-label="Bomba que se edita"></div>
+    <div class="row" id="de-varias" hidden><div><label for="nom">Nombre de esta bomba</label><input id="nom" type="text" maxlength="20" autocomplete="off"></div><button type="button" id="quitar">Quitar esta bomba</button></div>
     <div class="modos" role="group" aria-label="Cómo se da la curva de la bomba">
       <button type="button" data-modo="tabla">Puntos del catálogo</button><button type="button" data-modo="ec">Ecuación</button>
     </div>
@@ -208,12 +220,19 @@ main h3{font-size:15px;margin:4px 0 6px;font-weight:800}
     <div class="row"><div><label for="pmodo">Presión atmosférica</label><select id="pmodo"><option value="p">En kPa</option><option value="alt">Por altitud</option></select></div><div data-si="pmodo=p"><label for="patm">patm (kPa)</label><input id="patm" type="text" inputmode="decimal"></div><div data-si="pmodo=alt"><label for="alt">Altitud (m)</label><input id="alt" type="text" inputmode="decimal"></div></div>
 
     <h2>Comprobaciones</h2>
-    <div class="row"><div><label for="margen">Margen de NPSH (m)</label><input id="margen" type="text" inputmode="decimal" placeholder="0"></div><div><label for="qd">Caudal deseado (<span class="uq"></span>, opcional)</label><input id="qd" type="text" inputmode="decimal"></div></div>
+    <div class="row"><div><label for="margen">Margen de NPSH (m)</label><input id="margen" type="text" inputmode="decimal" placeholder="0"></div><div><label for="qd">Caudal deseado (<span class="uq"></span>, opcional)</label><input id="qd" type="text" inputmode="decimal"></div><div><label for="qmin">Caudal mínimo (<span class="uq"></span>, opcional)</label><input id="qmin" type="text" inputmode="decimal"></div></div>
   </section>
 
   <section aria-label="Resultados" id="res">
     <div class="acciones" id="acciones"></div>
     <div id="error" class="err antes" hidden role="alert"></div>
+    <div class="antes" id="elec" hidden>
+      <h2>Comparación de bombas</h2>
+      <div class="ver" id="mejor" role="status"></div>
+      <div class="scroll"><table class="res" id="tab-el"></table></div>
+      <p class="hint" id="nota-el"></p>
+    </div>
+    <h2 class="antes" id="de-quien" hidden></h2>
     <div class="kpis antes" id="kpis"></div>
     <div class="ver antes" id="ver" hidden></div>
     <div class="figs antes">

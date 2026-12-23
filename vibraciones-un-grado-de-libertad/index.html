@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de vibraciones de un grado de libertad paso a paso</title>
+<meta name="description" content="Calcula vibraciones libres, amortiguadas y forzadas de un sistema masa-muelle-amortiguador: frecuencia natural, amortiguamiento, amplitud, resonancia y transmisibilidad, con animación, gráficas y resolución paso a paso.">
+<link rel="canonical" href="https://calculadorasingenieria.com/vibraciones-un-grado-de-libertad/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de vibraciones de un grado de libertad paso a paso">
+<meta property="og:description" content="Calcula vibraciones libres, amortiguadas y forzadas de un sistema masa-muelle-amortiguador: frecuencia natural, amortiguamiento, amplitud, resonancia y transmisibilidad, con animación, gráficas y resolución paso a paso.">
+<meta property="og:url" content="https://calculadorasingenieria.com/vibraciones-un-grado-de-libertad/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://calculadorasingenieria.com/comun/vistas/og-vibraciones.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Calculadora de vibraciones de un grado de libertad">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../comun/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../comun/sitio.css">
+<script src="../comun/tema.js"></script>
+<link href="../comun/fuentes/archivo.css" rel="stylesheet">
+<link rel="stylesheet" href="../comun/katex/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6f6f6f,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--soft:light-dark(#f5f5f5,#181818);--dome:light-dark(#fdecef,#2a1216);--blue:light-dark(#1d4ed8,#7aa2ff);--ora:light-dark(#c25e00,#f0a040);--teal:light-dark(#0e7490,#4fc3d9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{border-top:10px solid var(--ink);padding:22px 0 10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(32px,5.5vw,52px);line-height:1.05;margin:0;font-stretch:112%;font-weight:800;letter-spacing:-.01em}
+h1 span{color:var(--red)}
+.sub{color:var(--grey);margin:8px 0 0;max-width:75ch}
+.sub a{color:var(--ink)}
+main{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:20px;font-stretch:112%;font-weight:800;margin:0 0 10px;border-top:3px solid var(--ink);padding-top:8px}
+label{display:block;font-size:13px;color:var(--grey);margin-bottom:3px}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);background:var(--bg);border-radius:0}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+input[type=range]{border:0;padding:0;accent-color:var(--red);min-height:36px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-bottom:12px}
+.hint{font-size:13px;color:var(--grey);margin:0 0 10px}
+.scroll{overflow-x:auto;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--grey);font-weight:600;text-align:right;padding:4px 6px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+td{padding:6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.res td:first-child,.res th:first-child{text-align:left}
+.res td:first-child{font-weight:700}
+.res td:first-child i{font-style:normal;display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:0}
+.res tr[data-th]{cursor:pointer}.res tr[data-th]:hover td{background:var(--soft)}
+.res tr.sel td{background:var(--dome)}
+.chk{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:12px}
+.chk label{display:flex;gap:8px;align-items:center;margin:0;font-size:15px;color:var(--ink);cursor:pointer;min-height:36px}
+.chk input{width:20px;min-height:20px;accent-color:var(--red)}
+.leg{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:13px;color:var(--grey);margin-bottom:6px}
+.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:currentColor}
+.leg .lr{color:var(--red)}.leg .lb{color:var(--blue)}.leg .lo{color:var(--ora)}.leg .lt{color:var(--teal)}.leg .ld{color:var(--ink)}
+.figs{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:6px}
+.fig{position:relative}
+.fig h3{font-size:14px;margin:0 0 4px;color:var(--grey);font-weight:600}
+svg{display:block;width:100%;overflow:visible;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+svg text{font:12px Archivo,sans-serif;fill:var(--ink)}
+.sv{border:1.5px solid var(--line)}
+.lect{position:absolute;top:28px;right:8px;background:var(--bg);border:1.5px solid var(--ink);padding:6px 9px;font-size:13px;line-height:1.45;min-width:150px;font-variant-numeric:tabular-nums;pointer-events:none}
+.lect b{font-size:14px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1.5px solid var(--ink);margin:6px 0 0}
+.seg button{min-height:40px;border:0;border-right:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;font-size:14px;padding:0 4px}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.modos{display:grid;grid-template-columns:1fr 1.25fr 1fr;margin-bottom:14px;border:1.5px solid var(--ink)}
+.modos button{min-height:46px;border:0;border-right:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:700;font-size:15px;padding:0 4px}
+.modos button:last-child{border-right:0}
+.modos button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.err{color:var(--red);font-weight:600;border:1.5px solid var(--red);padding:8px 10px;margin:0 0 12px}
+details{border-top:3px solid var(--ink);padding-top:8px;margin-top:18px}
+summary{cursor:pointer;font-weight:800;font-stretch:112%;font-size:20px;min-height:44px}
+.pasos-bar{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
+#copiar-tex{min-height:40px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 12px;font-size:14px}
+#copiar-tex:hover{background:var(--ink);color:var(--bg)}
+#tex-src{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;margin-top:8px}
+.pasos{overflow-x:auto}
+.pasos h4{margin:16px 0 6px;font-size:16px;color:var(--red)}
+.pasos p{margin:4px 0;font-variant-numeric:tabular-nums;max-width:75ch}
+.eq{overflow-x:auto;overflow-y:hidden;margin:6px 0 10px;padding:2px 0}
+.eq .katex-display{margin:0;text-align:left}
+.eq .katex-display>.katex{text-align:left}
+.katex{font-size:1.05em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));column-gap:14px;border-top:3px solid var(--ink);margin:4px 0 12px}
+.kpi{padding:8px 10px 10px 0}
+.kpi b{display:block;white-space:nowrap;font-size:clamp(19px,2vw,25px);font-stretch:112%;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi b i{font-style:normal;font-size:14px;font-weight:600}
+.kpi small{color:var(--grey);font-size:13px}
+.kpi.mal b{color:var(--red)}
+.guia{margin:14px 0 0;border-top:3px solid var(--ink)}
+.guia .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 28px;padding:6px 0 14px}
+.guia h3{font-size:15px;margin:14px 0 4px;color:var(--red);font-weight:800}
+.guia dl{margin:0}.guia dt{font-weight:700;margin-top:8px}.guia dd{margin:2px 0 0;font-size:15px}
+.guia dd span{color:var(--grey)}
+footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding:14px 0 30px}
+.sv-c{cursor:crosshair}
+.mov{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:14px}
+@media(max-width:620px){.mov{grid-template-columns:minmax(0,1fr)}}
+.anim{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:2px 0 4px}
+.anim button{min-height:40px;min-width:108px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;font-size:14px;padding:0 12px}
+.anim button:hover{background:var(--ink);color:var(--bg)}
+.anim label{margin:0;display:flex;align-items:center;gap:8px}
+.anim input{width:130px}
+.anim output{font-size:13px;color:var(--grey);font-variant-numeric:tabular-nums}
+.cab{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;margin:0 0 6px}
+.cab h3{margin:0}.cab .seg{margin:0;grid-auto-columns:auto}.cab .seg button{padding:0 12px;min-height:36px}
+.cab~.lect{top:52px}
+.leg .lg{color:var(--grey)}
+</style>
+</head>
+<body>
+<div class="sitebar"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../circulo-de-mohr/">Mohr</a><a href="../tablas-vapor-agua/">Vapor</a><a href="../ciclo-refrigeracion-r134a/">R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos<span class="largo"> de aire</span></a></nav></div></div>
+<header><div class="wrap">
+  <h1>Vibraciones de un grado de libertad <span>paso a paso</span></h1>
+  <p class="sub">Calcula la respuesta de un sistema masa-muelle-amortiguador: vibración libre, amortiguada y forzada por una fuerza, un desequilibrio o el movimiento de la base. Tienes la animación, las gráficas, la curva de resonancia y la resolución completa. Para sacar la rigidez de una viga puedes usar también la <a href="../calculadora-vigas/">calculadora de vigas</a>.</p>
+  <button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><span class="probar-nota">Rellena un problema típico y muestra el resultado, el paso a paso y la exportación.</span>
+</div></header>
+
+<div class="wrap"><details class="guia uso" id="uso">
+  <summary>Cómo usar la calculadora de vibraciones, paso a paso</summary>
+  <ol>
+    <li><b>Elige el tipo de vibración</b>«Libre» si no hay amortiguador ni fuerza, «Amortiguada» si solo hay amortiguador y «Forzada» si algo hace vibrar el sistema de forma continua.</li>
+    <li><b>Escribe la masa y la rigidez</b>Si no te dan <span data-tex="k">k</span>, elige de dónde sale: deflexión estática, muelles en serie o en paralelo, o una viga.</li>
+    <li><b>Añade el amortiguamiento</b>Con el coeficiente <span data-tex="c">c</span>, con <span data-tex="\zeta">ζ</span> o con dos amplitudes medidas en un registro.</li>
+    <li><b>Define la excitación</b>En la vibración forzada, elige la causa y escribe la frecuencia en rad/s, Hz o rpm. También puedes pulsar sobre la curva de resonancia para cambiarla.</li>
+    <li><b>Pon las condiciones iniciales</b><span data-tex="x_0">x₀</span> y <span data-tex="v_0">v₀</span> en <span data-tex="t = 0">t = 0</span>. Si te piden la posición en un instante, escríbelo en «Calcular en t».</li>
+    <li><b>Mira el movimiento</b>La animación va sincronizada con la gráfica. Pulsa en la gráfica para llevarla a un instante y cambia la velocidad con la barra.</li>
+    <li><b>Sigue la resolución</b>Está completa al final. «Copiar LaTeX» se lleva las ecuaciones, «Descargar PDF» genera un informe y «Copiar enlace» crea un enlace que abre este mismo problema.</li>
+  </ol>
+  <p class="uso-nota">Los ángulos de fase van en radianes dentro de senos y cosenos. Puedes usar coma o punto decimal. Tus datos se guardan solos en este navegador. Con Ctrl+Z deshaces el último cambio y con Ctrl+Y lo rehaces.</p>
+</details></div>
+<div class="wrap"><details class="guia" id="guia">
+  <summary>Glosario: qué significa cada opción y cada resultado</summary>
+  <div class="cols">
+  <div>
+    <h3>Datos</h3>
+    <dl>
+      <dt><span data-tex="m">m</span> · masa</dt><dd>Masa que vibra, en kg. En una máquina, la masa total, con la parte desequilibrada incluida.</dd>
+      <dt><span data-tex="k">k</span> · rigidez</dt><dd>Fuerza que hace falta para deformar el muelle una unidad de longitud. Si no la conoces, sácala de la deflexión estática (<span data-tex="k = \dfrac{m\,g}{\delta_{st}}">k = mg/δ<sub>st</sub></span>), de varios muelles o de una viga.</dd>
+      <dt><span data-tex="c">c</span> · amortiguamiento</dt><dd>Amortiguador viscoso: su fuerza es proporcional a la velocidad. Se mide en <span data-tex="\text{N}\cdot\text{s/m}">N·s/m</span>.</dd>
+      <dt><span data-tex="\zeta">ζ</span> · factor de amortiguamiento</dt><dd>Cociente entre <span data-tex="c">c</span> y el amortiguamiento crítico. Una estructura de acero suele estar entre 0,01 y 0,05; la suspensión de un coche, entre 0,2 y 0,4.</dd>
+      <dt>Dos amplitudes medidas</dt><dd>Máximo de un ciclo y máximo <span data-tex="n">n</span> ciclos después, en un registro real. De ahí sale el decremento logarítmico y <span data-tex="\zeta">ζ</span>.</dd>
+      <dt>Fuerza armónica</dt><dd>Una fuerza <span data-tex="F_0\cos\omega t">F<sub>0</sub>·cos ωt</span> (o seno) sobre la masa. Coseno o seno cambia solo el transitorio y el origen de tiempos.</dd>
+      <dt>Masa giratoria desequilibrada</dt><dd>Motores, ventiladores o lavadoras: una masa <span data-tex="m_0">m<sub>0</sub></span> gira a una distancia <span data-tex="e">e</span> del eje. La fuerza <span data-tex="m_0\,e\,\omega^2">m<sub>0</sub>eω²</span> crece con la velocidad.</dd>
+      <dt>Movimiento de la base</dt><dd>El suelo se mueve con amplitud <span data-tex="Y">Y</span>: un coche sobre una carretera ondulada o un aparato sobre un suelo que vibra.</dd>
+      <dt><span data-tex="x_0">x₀</span> y <span data-tex="v_0">v₀</span></dt><dd>Desplazamiento y velocidad de la masa en <span data-tex="t = 0">t = 0</span>, medidos desde el equilibrio estático y positivos hacia arriba.</dd>
+    </dl>
+  </div>
+  <div>
+    <h3>Resultados</h3>
+    <dl>
+      <dt><span data-tex="\omega_n">ω<sub>n</sub></span>, <span data-tex="f_n">f<sub>n</sub></span> y <span data-tex="T_n">T<sub>n</sub></span></dt><dd>Frecuencia natural en rad/s, en Hz, y periodo. Es la frecuencia con la que vibra el sistema si lo dejas solo y sin amortiguamiento.</dd>
+      <dt><span data-tex="\omega_d">ω<sub>d</sub></span></dt><dd>Frecuencia de la vibración libre amortiguada, <span data-tex="\omega_d = \omega_n\sqrt{1 - \zeta^2}">ω<sub>d</sub> = ω<sub>n</sub>√(1 − ζ²)</span>. Con <span data-tex="\zeta">ζ</span> pequeño es casi igual que <span data-tex="\omega_n">ω<sub>n</sub></span>.</dd>
+      <dt><span data-tex="\delta">δ</span> · decremento logarítmico</dt><dd>Logaritmo del cociente entre dos máximos seguidos.</dd>
+      <dt>Transitorio y permanente</dt><dd>El transitorio depende de las condiciones iniciales y se apaga. El permanente tiene la frecuencia de la excitación y se mantiene.</dd>
+      <dt><span data-tex="r">r</span> · relación de frecuencias</dt><dd><span data-tex="r = \dfrac{\omega}{\omega_n}">r = ω/ω<sub>n</sub></span>. Cerca de 1 hay resonancia; por encima de <span data-tex="\sqrt{2}">√2</span>, el montaje aísla.</dd>
+      <dt><span data-tex="X">X</span> y <span data-tex="\varphi">φ</span></dt><dd>Amplitud del régimen permanente y retraso de la masa respecto a la excitación.</dd>
+      <dt>Factor de amplificación</dt><dd><span data-tex="\dfrac{X}{\delta_0}">X/δ<sub>0</sub></span>: cuántas veces mayor es la amplitud que la deformación que daría <span data-tex="F_0">F<sub>0</sub></span> aplicada despacio.</dd>
+      <dt><span data-tex="T_R">T<sub>R</sub></span> · transmisibilidad</dt><dd>Parte de la fuerza que llega al suelo, <span data-tex="\dfrac{F_T}{F_0}">F<sub>T</sub>/F<sub>0</sub></span>. Si se mueve la base, es <span data-tex="\dfrac{X}{Y}">X/Y</span>, y la fórmula es la misma.</dd>
+      <dt>Plano de fases</dt><dd>Velocidad frente a desplazamiento. Sin amortiguamiento es una elipse cerrada; con amortiguamiento, una curva que acaba en el origen.</dd>
+    </dl>
+  </div>
+  </div>
+</details></div>
+
+<div class="wrap"><main class="movil">
+  <section aria-label="Datos">
+    <h2>Tipo de vibración</h2>
+    <div class="modos" role="group" aria-label="Tipo de vibración">
+      <button type="button" data-modo="lib">Libre</button><button type="button" data-modo="amo">Amortiguada</button><button type="button" data-modo="for">Forzada</button>
+    </div>
+    <div class="row">
+      <div><label for="ej">Ejemplos</label><select id="ej"><option value="">Elegir…</option><option value="lib">Libre con velocidad inicial</option><option value="amo">Libre amortiguada</option><option value="dec">Amortiguamiento a partir de una medida</option><option value="crit">Amortiguamiento crítico</option><option value="sob">Sobreamortiguada</option><option value="fue">Fuerza armónica por encima de la resonancia</option><option value="res">Resonancia sin amortiguamiento</option><option value="bat">Pulsaciones (batimiento)</option><option value="mot">Motor desequilibrado sobre una viga</option><option value="cam">Vehículo en una carretera ondulada</option><option value="ais">Apoyos antivibratorios para un 10 %</option></select></div>
+    </div>
+    <p class="hint" id="nota-ej"></p>
+
+    <h2>Masa y rigidez</h2>
+    <div class="row">
+      <div><label for="m">Masa m (kg)</label><input id="m" type="text" inputmode="decimal"></div>
+      <div><label for="lu">Unidad de desplazamiento</label><select id="lu"><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="kt">Rigidez a partir de</label><select id="kt"><option value="k">Rigidez k conocida</option><option value="dst">Deflexión estática por el peso</option><option value="par">Muelles en paralelo</option><option value="ser">Muelles en serie</option><option value="vol">Viga en voladizo, masa en el extremo</option><option value="bi">Viga biapoyada, masa en el centro</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="k">Rigidez k</label><input id="k" type="text" inputmode="decimal"></div>
+      <div><label for="dst">Deflexión δst</label><input id="dst" type="text" inputmode="decimal"></div>
+      <div><label for="k1">k₁</label><input id="k1" type="text" inputmode="decimal"></div>
+      <div><label for="k2">k₂</label><input id="k2" type="text" inputmode="decimal"></div>
+      <div><label for="k3">k₃ (opcional)</label><input id="k3" type="text" inputmode="decimal"></div>
+      <div><label for="ku">Unidad de k</label><select id="ku"><option value="N/m">N/m</option><option value="kN/m">kN/m</option><option value="N/mm">N/mm</option></select></div>
+      <div><label for="E">E (GPa)</label><input id="E" type="text" inputmode="decimal"></div>
+      <div><label for="I">I (cm⁴)</label><input id="I" type="text" inputmode="decimal"></div>
+      <div><label for="L">L (m)</label><input id="L" type="text" inputmode="decimal"></div>
+    </div>
+    <div data-si="amo for">
+    <h2>Amortiguamiento</h2>
+    <div class="row">
+      <div><label for="ct">Amortiguamiento a partir de</label><select id="ct"><option value="c">Coeficiente c conocido</option><option value="z">Factor de amortiguamiento ζ</option><option value="d">Dos amplitudes medidas</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="c">c (N·s/m)</label><input id="c" type="text" inputmode="decimal"></div>
+      <div><label for="z">ζ (0,05 = 5 %)</label><input id="z" type="text" inputmode="decimal"></div>
+      <div><label for="x1">Amplitud x₁</label><input id="x1" type="text" inputmode="decimal"></div>
+      <div><label for="xn">Amplitud tras n ciclos</label><input id="xn" type="text" inputmode="decimal"></div>
+      <div><label for="n">Ciclos n</label><input id="n" type="text" inputmode="decimal"></div>
+    </div>
+    </div>
+    <div data-si="for">
+    <h2>Excitación</h2>
+    <div class="row">
+      <div><label for="exc">Qué hace vibrar al sistema</label><select id="exc"><option value="f">Fuerza armónica sobre la masa</option><option value="d">Masa giratoria desequilibrada</option><option value="b">Movimiento armónico de la base</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="F0">Fuerza F₀ (N)</label><input id="F0" type="text" inputmode="decimal"></div>
+      <div><label for="m0">Masa desequilibrada m₀ (kg)</label><input id="m0" type="text" inputmode="decimal"></div>
+      <div><label for="e">Excentricidad e (mm)</label><input id="e" type="text" inputmode="decimal"></div>
+      <div><label for="Y">Amplitud de la base Y</label><input id="Y" type="text" inputmode="decimal"></div>
+    </div>
+    <div class="row">
+      <div><label for="w">Frecuencia</label><input id="w" type="text" inputmode="decimal"></div>
+      <div><label for="wu">Unidad</label><select id="wu"><option value="rad/s">rad/s</option><option value="Hz">Hz</option><option value="rpm">rpm</option></select></div>
+      <div><label for="fn">Función</label><select id="fn"><option value="cos">Coseno</option><option value="sin">Seno</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="tr">Transmisibilidad deseada (%, opcional)</label><input id="tr" type="text" inputmode="decimal" placeholder="Por ejemplo 10"></div>
+    </div>
+    </div>
+
+    <h2>Condiciones iniciales</h2>
+    <div class="row">
+      <div><label for="x0">x₀</label><input id="x0" type="text" inputmode="decimal"></div>
+      <div><label for="v0">v₀</label><input id="v0" type="text" inputmode="decimal"></div>
+    </div>
+    <div class="row">
+      <div><label for="t">Calcular en t (s, opcional)</label><input id="t" type="text" inputmode="decimal" placeholder="Por ejemplo 0,5"></div>
+      <div><label for="tf">Gráfica hasta t (s, opcional)</label><input id="tf" type="text" inputmode="decimal" placeholder="Automático"></div>
+    </div>
+  </section>
+
+  <section aria-label="Resultados" id="res">
+    <div class="acciones" id="acciones"></div>
+    <div id="error" class="err antes" hidden role="alert"></div>
+    <div class="kpis antes" id="kpis"></div>
+    <p class="hint antes" id="avisos"></p>
+    <div class="figs antes" id="figs">
+      <div class="mov">
+        <div class="fig"><h3>Sistema</h3><svg id="sv-sis" class="sv" role="img" aria-label="Animación del sistema masa-muelle-amortiguador"></svg></div>
+        <div class="fig"><div class="cab"><h3 id="t-resp">Respuesta</h3><div class="seg" id="mag" role="group" aria-label="Magnitud de la gráfica"><button type="button" data-g="0">x(t)</button><button type="button" data-g="1">v(t)</button><button type="button" data-g="2">a(t)</button></div></div>
+          <svg id="sv-t" class="sv sv-c" role="img" aria-label="Gráfica de la respuesta en el tiempo"></svg><div class="lect" id="lect-t" hidden></div></div>
+      </div>
+      <div class="anim"><button type="button" id="play">Pausa</button><label for="vel">Velocidad <input id="vel" type="range" min="-2" max="2" step="0.25"></label><output id="reloj"></output></div>
+      <div class="leg" id="leg"></div>
+      <div class="fig" id="fig-fr"><div class="cab"><h3 id="t-fr">Curva de resonancia</h3><div class="seg" id="cual" role="group" aria-label="Curva que se dibuja"></div></div>
+        <svg id="sv-fr" class="sv sv-c" role="img" aria-label="Curva de respuesta en frecuencia"></svg><div class="lect" id="lect-fr" hidden></div>
+        <p class="hint" style="margin-top:6px">En rojo, tu sistema; en gris, otros amortiguamientos. Pulsa sobre la curva para cambiar la frecuencia de la excitación.</p></div>
+      <div class="fig" id="fig-fa"><h3>Desfase φ</h3><svg id="sv-fa" class="sv" role="img" aria-label="Curva del desfase"></svg></div>
+      <div class="fig" id="fig-pf"><h3>Plano de fases</h3><svg id="sv-pf" class="sv" role="img" aria-label="Plano de fases, velocidad frente a desplazamiento"></svg></div>
+    </div>
+    <div id="caja-tab" style="margin-top:22px"><h2 id="t-tab"></h2>
+    <p class="hint" id="h-tab"></p>
+    <div class="scroll"><table class="res" id="tab"></table></div></div>
+    <details id="det" open>
+      <summary>Resolución paso a paso</summary>
+      <div class="pasos-bar"><button type="button" id="copiar-tex">Copiar LaTeX</button></div>
+      <textarea id="tex-src" hidden readonly aria-label="Código LaTeX"></textarea>
+      <div class="pasos" id="pasos"></div>
+    </details>
+  </section>
+</main></div>
+<section class="teoria" id="teoria"><div>
+<h2>Cómo se resuelve una vibración de un grado de libertad</h2>
+<p>Un sistema tiene un grado de libertad si basta una coordenada para saber dónde está. Muchas máquinas y estructuras se pueden estudiar así: una masa <span data-tex="m">m</span>, un muelle de rigidez <span data-tex="k">k</span> y un amortiguador <span data-tex="c">c</span>. Si <span data-tex="x">x</span> se mide desde el equilibrio estático, el peso se compensa con la deformación inicial del muelle y desaparece de la ecuación:</p>
+<div class="ec" data-tex="m\,\ddot{x} + c\,\dot{x} + k\,x = F(t)">m·ẍ + c·ẋ + k·x = F(t)</div>
+<h3>1. Vibración libre sin amortiguar</h3>
+<p>Con <span data-tex="c = 0">c = 0</span> y <span data-tex="F = 0">F = 0</span>, la masa oscila siempre con la misma amplitud y con su frecuencia natural:</p>
+<div class="ec" data-tex="\omega_n = \sqrt{\frac{k}{m}} \qquad x(t) = X\cos(\omega_n t - \varphi) \qquad X = \sqrt{x_0^2 + \left(\frac{\dot{x}_0}{\omega_n}\right)^2}">ωn = √(k/m);  x(t) = X·cos(ωn·t − φ);  X = √(x0² + (v0/ωn)²)</div>
+<h3>2. Vibración libre amortiguada</h3>
+<p>El factor de amortiguamiento compara <span data-tex="c">c</span> con el valor crítico, que separa los movimientos con y sin oscilación:</p>
+<div class="ec" data-tex="\zeta = \frac{c}{2\sqrt{k\,m}} \qquad \omega_d = \omega_n\sqrt{1 - \zeta^2} \qquad x(t) = X\,e^{-\zeta\omega_n t}\cos(\omega_d t - \varphi)">ζ = c/(2√(k·m));  ωd = ωn·√(1 − ζ²);  x(t) = X·e^(−ζωn·t)·cos(ωd·t − φ)</div>
+<ul>
+<li><b><span data-tex="\zeta &lt; 1">ζ &lt; 1</span>, subamortiguado:</b> oscila y se va apagando. Es el caso más habitual.</li>
+<li><b><span data-tex="\zeta = 1">ζ = 1</span>, crítico:</b> vuelve al equilibrio lo más rápido posible sin oscilar.</li>
+<li><b><span data-tex="\zeta &gt; 1">ζ &gt; 1</span>, sobreamortiguado:</b> tampoco oscila, y tarda más.</li>
+</ul>
+<p>Para medir <span data-tex="\zeta">ζ</span> en un sistema real se comparan dos máximos separados <span data-tex="n">n</span> ciclos:</p>
+<div class="ec" data-tex="\delta = \frac{1}{n}\ln\frac{x_1}{x_{n+1}} \qquad \zeta = \frac{\delta}{\sqrt{4\pi^2 + \delta^2}}">δ = (1/n)·ln(x1/xn+1);  ζ = δ/√(4π² + δ²)</div>
+<h3>3. Vibración forzada y resonancia</h3>
+<p>Con una fuerza <span data-tex="F_0\cos\omega t">F<sub>0</sub>·cos ωt</span>, la vibración libre se apaga y queda un movimiento con la frecuencia de la fuerza. Con <span data-tex="r = \omega/\omega_n">r = ω/ω<sub>n</sub></span>:</p>
+<div class="ec" data-tex="X = \frac{F_0/k}{\sqrt{(1 - r^2)^2 + (2\zeta r)^2}} \qquad \tan\varphi = \frac{2\zeta r}{1 - r^2}">X = (F0/k)/√((1 − r²)² + (2ζr)²);  tan φ = 2ζr/(1 − r²)</div>
+<p>Cuando <span data-tex="r">r</span> se acerca a 1, el denominador se hace pequeño y la amplitud se dispara: es la resonancia. En <span data-tex="r = 1">r = 1</span> solo la limita el amortiguamiento:</p>
+<div class="ec" data-tex="X = \frac{F_0}{2\,\zeta\,k}">X = F<sub>0</sub>/(2ζk)</div>
+<h3>4. Aislar una máquina</h3>
+<p>La fuerza que llega al suelo pasa por el muelle y por el amortiguador:</p>
+<div class="ec" data-tex="T_R = \frac{F_T}{F_0} = \sqrt{\frac{1 + (2\zeta r)^2}{(1 - r^2)^2 + (2\zeta r)^2}}">TR = √((1 + (2ζr)²)/((1 − r²)² + (2ζr)²))</div>
+<p>Todas las curvas pasan por <span data-tex="T_R = 1">T<sub>R</sub> = 1</span> en <span data-tex="r = \sqrt{2}">r = √2</span>. Para aislar hay que trabajar por encima, con apoyos blandos. Ahí el amortiguamiento empeora el aislamiento, pero hace falta para pasar por la resonancia al arrancar.</p>
+
+<h3>Ejemplo resuelto: masa de 10 kg con una fuerza armónica</h3>
+<p>Una masa de <span data-tex="10\,\text{kg}">10 kg</span> está sobre un muelle de <span data-tex="4000\,\text{N/m}">4000 N/m</span> y un amortiguador de <span data-tex="40\,\text{N}\cdot\text{s/m}">40 N·s/m</span>. Se le aplica una fuerza de <span data-tex="100\,\text{N}">100 N</span> de amplitud a <span data-tex="30\,\text{rad/s}">30 rad/s</span>. Se piden la amplitud en régimen permanente, el desfase y la fuerza que llega al suelo. Es el ejemplo del botón «Probar con un ejemplo».</p>
+<ol>
+<li><b>Frecuencia natural:</b> <div class="ec" data-tex="\omega_n = \sqrt{\frac{k}{m}} = \sqrt{\frac{4000}{10}} = 20\,\text{rad/s}">ω<sub>n</sub> = √(k/m) = √(4000/10) = 20 rad/s</div> <div class="ec" data-tex="f_n = \frac{\omega_n}{2\pi} = \frac{20}{2\pi} = 3{,}18\,\text{Hz}">f<sub>n</sub> = ω<sub>n</sub>/(2π) = 3,18 Hz</div></li>
+<li><b>Amortiguamiento:</b> <div class="ec" data-tex="c_c = 2\,m\,\omega_n = 2 \cdot 10 \cdot 20 = 400\,\text{N}\cdot\text{s/m}">c<sub>c</sub> = 2·m·ω<sub>n</sub> = 2 · 10 · 20 = 400 N·s/m</div> <div class="ec" data-tex="\zeta = \frac{c}{c_c} = \frac{40}{400} = 0{,}1">ζ = c/c<sub>c</sub> = 40/400 = 0,1</div></li>
+<li><b>Relación de frecuencias:</b> <div class="ec" data-tex="r = \frac{\omega}{\omega_n} = \frac{30}{20} = 1{,}5">r = ω/ω<sub>n</sub> = 30/20 = 1,5</div></li>
+<li><b>Deformación estática de <span data-tex="F_0">F<sub>0</sub></span>:</b> <div class="ec" data-tex="\delta_0 = \frac{F_0}{k} = \frac{100}{4000} = 0{,}025\,\text{m} = 25\,\text{mm}">δ<sub>0</sub> = F<sub>0</sub>/k = 100/4000 = 0,025 m = 25 mm</div></li>
+<li><b>Amplitud:</b> <div class="ec" data-tex="X = \frac{\delta_0}{\sqrt{(1 - r^2)^2 + (2\zeta r)^2}} = \frac{25}{\sqrt{(1 - 2{,}25)^2 + 0{,}3^2}} = 25 \cdot 0{,}7779 = 19{,}45\,\text{mm}">X = δ<sub>0</sub>/√((1 − r²)² + (2ζr)²) = 25/√((1 − 2,25)² + 0,3²) = 25 · 0,7779 = 19,45 mm</div></li>
+<li><b>Desfase:</b> <div class="ec" data-tex="\tan\varphi = \frac{2\zeta r}{1 - r^2} = \frac{0{,}3}{-1{,}25} = -0{,}24">tan φ = 2ζr/(1 − r²) = 0,3/(−1,25) = −0,24</div> Como el denominador es negativo, <span data-tex="\varphi">φ</span> está en el segundo cuadrante: <span data-tex="\varphi = 166{,}5^\circ">φ = 166,5°</span>. La masa se mueve casi al contrario que la fuerza.</li>
+<li><b>Fuerza transmitida:</b> <div class="ec" data-tex="T_R = \sqrt{1 + (2\zeta r)^2} \cdot 0{,}7779 = \sqrt{1 + 0{,}3^2} \cdot 0{,}7779 = 0{,}8122">T<sub>R</sub> = √(1 + 0,3²) · 0,7779 = 0,8122</div> <div class="ec" data-tex="F_T = T_R\,F_0 = 0{,}8122 \cdot 100 = 81{,}2\,\text{N}">F<sub>T</sub> = T<sub>R</sub>·F<sub>0</sub> = 0,8122 · 100 = 81,2 N</div></li>
+<li><b>Si la frecuencia bajara a <span data-tex="20\,\text{rad/s}">20 rad/s</span></b> (<span data-tex="r = 1">r = 1</span>): <div class="ec" data-tex="X = \frac{\delta_0}{2\zeta} = \frac{25}{2 \cdot 0{,}1} = 125\,\text{mm}">X = δ<sub>0</sub>/(2ζ) = 25/(2 · 0,1) = 125 mm</div> Es más de seis veces mayor.</li>
+</ol>
+<p class="autor">Hecha por Alejandro Martín, estudiante de ingeniería mecánica, con los mismos pasos que se piden en los exámenes. Si ves un error o echas en falta algo, escribe a <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>. <a href="../#sobre">Sobre el proyecto</a></p>
+</div></section>
+<footer><div class="wrap">Sistema lineal con amortiguamiento viscoso y masa del muelle despreciable. x positivo hacia arriba, desde el equilibrio estático. Comprueba siempre con tus apuntes, que algunos libros definen la fase con otro signo.</div></footer>
+<div class="sitepie"><div class="wrap">Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <a href="../">Más calculadoras</a> · <a href="../legal/">Aviso legal y privacidad</a></div></div>
+
+<script src="../comun/katex/katex.min.js"></script>
+<script src="vibra.js"></script>
+<script src="../comun/extras.js"></script>
+<script src="../comun/informe.js"></script>
+<script src="app.js"></script>
+<script src="../comun/teoria.js" defer></script>
+<script src="../comun/ecuaciones.js" defer></script>
+</body>
+</html>

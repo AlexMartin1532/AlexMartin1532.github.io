@@ -52,7 +52,7 @@ function sincronizar() {
   document.querySelectorAll('[data-modo]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modo === mo)));
   for (const k of ['par', 'tren', 'plan']) document.querySelectorAll('.m-' + k).forEach((e) => (e.hidden = k !== mo));
   document.querySelectorAll('.m-pot').forEach((e) => (e.hidden = mo === 'plan'));
-  for (const k of CAMPOS) { const e = $(k); if (document.activeElement !== e || e.tagName === 'SELECT') e.value = f[k] ?? ''; }
+  for (const k of CAMPOS) $(k).value = f[k] ?? '';
   $('pot').previousElementSibling.textContent = f.modoP === 'T' ? 'Par T₁ (N·m)' : 'Potencia (kW)';
   $('l-eta').textContent = mo === 'tren' ? 'Rendimiento por etapa η' : 'Rendimiento η';
   $('p1').hidden = f.mat1 !== 'otro'; $('p2').hidden = f.mat2 !== 'otro'; $('d-kvn').hidden = f.kv !== 'manual';
@@ -443,7 +443,7 @@ Informe.boton($('acciones'), () => {
   return { titulo: TIT[s.tipo], nombre: 'engranajes-' + s.tipo, pie: 'la calculadora de engranajes', filas, kpis: [$('kpis')], tablas, figuras, tituloFiguras: 'Dibujos', pasos: [['Resolución paso a paso', $('pasos')]] };
 });
 const huella = (d) => ({ modo: d.modo, f: d.f, et: d.et });
-const X = Extras.iniciar({ clave: 'engranajes-v1', barra: $('acciones'), estado: () => state, valido: valida, poner: start, huella });
+const X = Extras.iniciar({ clave: 'engranajes-v1', barra: $('acciones'), estado: () => state, valido: valida, poner: start, huella, restaurar: (d) => { const g = giro; start(d); giro = g; dibujar(); } });
 
 function start(d) {
   state = DEF(); giro = 0;

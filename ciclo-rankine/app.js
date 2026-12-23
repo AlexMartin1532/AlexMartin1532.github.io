@@ -9,6 +9,7 @@ const limpio = (x) => String(parseFloat(x.toPrecision(5))).replace('.', ',');
 const CAMPOS = ['up', 'tu', 'pcal', 'ent', 'Tcal', 'mcon', 'vcon', 'etat', 'etab', 'conv', 'pr', 'Tr', 'mpot', 'vpot', 'dTw'];
 const OPC = { up: ['MPa', 'bar', 'kPa'], tu: ['C', 'K'], ent: ['T', 'sat'], mcon: ['p', 'T'], conv: ['ent', 'tramo'], mpot: ['m', 'W'] };
 const BASE = { up: 'MPa', tu: 'C', pcal: '15', ent: 'T', Tcal: '600', mcon: 'p', vcon: '0,01', etat: '100', etab: '100', conv: 'ent', pr: '4', Tr: '600', mpot: 'm', vpot: '', dTw: '' };
+const LINEAS = ['p', 'x', 'h', 'v']; // isóbaras, título, isoentálpicas e isócoras
 const ab = (p) => ({ p, t: 'ab', d: '0' });
 const EJ = {
   regen: { ciclo: 'regen', f: {}, cal: [ab('1,2')], nota: 'Regeneración con un calentador abierto: caldera a 15 MPa y 600 °C, condensador a 10 kPa y extracción a 1,2 MPa. Se extrae el 22,7 % del vapor y η sube del 43,0 % al 46,3 %.' },
@@ -21,7 +22,7 @@ const EJ = {
 const hayRecal = () => state.ciclo === 'recal' || state.ciclo === 'ambos', hayRegen = () => state.ciclo === 'regen' || state.ciclo === 'ambos';
 
 let state, sol = null, texSrc = '', selN = null;
-const DEF = () => ({ ciclo: 'regen', f: { ...BASE }, cal: [ab('1,2')], op: { iso: true, tit: false }, ej: 'regen' });
+const DEF = () => ({ ciclo: 'regen', f: { ...BASE }, cal: [ab('1,2')], op: { p: true, x: true, h: true, v: true }, ej: 'regen' });
 function cargarEjemplo(n) {
   const e = EJ[n];
   Object.assign(state, { ciclo: e.ciclo, f: { ...BASE, ...e.f }, cal: (e.cal || [ab('1,2')]).map((k) => ({ ...k })), ej: n });
@@ -62,7 +63,7 @@ function sincronizar() {
   $('c-Tcal').hidden = f.ent === 'sat';
   $('c-recal').hidden = !hayRecal(); $('c-regen').hidden = !hayRegen();
   pintarConv(); pintarCal();
-  $('o-iso').checked = !!state.op.iso; $('o-tit').checked = !!state.op.tit;
+  for (const k of LINEAS) $('o-' + k).checked = !!state.op[k];
   $('nota-ej').textContent = EJ[state.ej] ? EJ[state.ej].nota : '';
 }
 function pintarConv() { $('c-conv').hidden = !(hayRegen() && num(state.f.etat) < 100); }
@@ -212,7 +213,7 @@ function dibujarEsquema() {
 
 // ---------- diagrama T-s ----------
 const SV = $('sv-ts'), LECT = $('lect-ts');
-let geo = null, campana = null;
+let geo = null, campana = null, lineasListas = false; // las líneas de fondo se calculan tras el primer dibujo
 function ticks(lo, hi, n) {
   const p0 = (hi - lo) / n, e = Math.pow(10, Math.floor(Math.log10(p0))), r = p0 / e, paso = (r < 1.5 ? 1 : r < 3 ? 2 : r < 7 ? 5 : 10) * e, out = [];
   for (let t = Math.ceil(lo / paso) * paso; t <= hi + 1e-9 * paso; t += paso) out.push(+t.toPrecision(12));
@@ -223,7 +224,7 @@ function curvas() { // campana de saturación y líneas de título
   const Ts = []; for (let i = 0; i <= 90; i++) Ts.push(W.Tc - (W.Tc - C0) * (1 - i / 90) ** 2.2);
   Ts[0] = C0;
   const S = Ts.map((T) => W.satT(T));
-  campana = { L: S.map((o) => ({ T: o.T, s: o.L.s })), V: S.map((o) => ({ T: o.T, s: o.V.s })), x: [0.2, 0.4, 0.6, 0.8].map((x) => ({ x, l: S.map((o) => ({ T: o.T, s: o.L.s + x * (o.V.s - o.L.s) })) })) };
+  campana = { L: S.map((o) => ({ T: o.T, s: o.L.s })), V: S.map((o) => ({ T: o.T, s: o.V.s })), x: [1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => k / 10).map((x) => ({ x, l: S.map((o) => ({ T: o.T, s: o.L.s + x * (o.V.s - o.L.s) })) })) };
   return campana;
 }
 function dibujar() {
@@ -231,7 +232,7 @@ function dibujar() {
   SV.setAttribute('height', h); SV.setAttribute('viewBox', `0 0 ${w} ${h}`);
   if (!sol) { SV.innerHTML = ''; geo = null; return; }
   const tray = sol.proc.map((q) => R.trayectoria(q)), inter = sol.interno.map((q) => R.trayectoria(q)), pts = tray.flat().concat(sol.ideales);
-  const x0 = 0, x1 = Math.max(9.4, Math.max(...pts.map((q) => q.s)) + 0.7), y0 = C0, y1 = Math.max(W.Tc + 40, Math.max(...pts.map((q) => q.T)) + 55);
+  const x0 = 0, x1 = Math.max(10, Math.max(...pts.map((q) => q.s)) + 0.7), y0 = C0, y1 = Math.max(W.Tc + 40, Math.max(...pts.map((q) => q.T)) + 55);
   const M = { l: 52, r: 14, t: 24, b: 40 };
   const PX = (s) => M.l + (s - x0) / (x1 - x0) * (w - M.l - M.r), PY = (T) => h - M.b - (T - y0) / (y1 - y0) * (h - M.t - M.b);
   geo = { M, w, h, s: (px) => x0 + (px - M.l) / (w - M.l - M.r) * (x1 - x0), T: (py) => y0 + (h - M.b - py) / (h - M.t - M.b) * (y1 - y0) };
@@ -241,24 +242,28 @@ function dibujar() {
   for (const t of ticks(y0 - off, y1 - off, 7)) s += `<line x1="${M.l}" x2="${w - M.r}" y1="${PY(t + off)}" y2="${PY(t + off)}" stroke="var(--line)"/><text x="${M.l - 6}" y="${PY(t + off) + 4}" text-anchor="end">${limpio(t)}</text>`;
   for (const t of ticks(x0, x1, w < 480 ? 5 : 9)) s += `<line y1="${M.t}" y2="${h - M.b}" x1="${PX(t)}" x2="${PX(t)}" stroke="var(--line)"/><text x="${PX(t)}" y="${h - M.b + 16}" text-anchor="middle">${limpio(t)}</text>`;
   s += `<text x="${w - M.r}" y="${h - 6}" text-anchor="end" style="fill:var(--grey)">s (kJ/(kg·K))</text><text x="8" y="${M.t - 9}" style="fill:var(--grey)">T (${TU()})</text><g clip-path="url(#cp-ts)">`;
-  s += `<path d="${P(cu.L.concat(cu.V.slice().reverse()))}" fill="var(--dome)" stroke="var(--ink)" stroke-width="1.6"/>`;
-  if (state.op.tit) for (const l of cu.x) s += `<path d="${P(l.l)}" fill="none" stroke="var(--grey)" stroke-width="0.9" stroke-dasharray="3 4"/><text x="${PX(l.l[3].s) + 4}" y="${PY(l.l[3].T)}" style="font-size:11px;fill:var(--grey)">x = ${fmt(l.x, 1)}</text>`;
+  const dentro = (q) => q.s >= x0 && q.s <= x1 && q.T >= y0 && q.T <= y1, op = state.op;
+  s += `<path d="${P(cu.L.concat(cu.V.slice().reverse()))}" fill="var(--dome)"/>`;
+  // líneas de fondo: las de las tablas de vapor y, más marcadas, las isóbaras del ciclo
+  const isoP = [], fondo = [], linea = (pts, est) => { fondo.push(`<path d="${P(pts)}" fill="none" ${est}/>`); };
+  const F = lineasListas ? R.lineas() : { p: [], h: [], v: [] };
+  if (op.p) {
+    for (const e of sol.est) if (!isoP.some((l) => Math.abs(l.c - e.p) < 1e-6 * e.p)) isoP.push({ c: e.p, pts: R.isobaraEntera(e.p), ciclo: true });
+    const prop = isoP.slice();
+    for (const l of F.p) if (!prop.some((q) => Math.max(q.c / l.c, l.c / q.c) < 1.4)) isoP.push(l);
+  }
+  if (op.x) for (const l of cu.x) linea(l.l, 'stroke="var(--grey)" stroke-width="0.8" stroke-dasharray="2 3" opacity=".8"');
+  if (op.v) for (const l of F.v) linea(l.pts, 'stroke="var(--teal)" stroke-width="1" stroke-dasharray="6 3" opacity=".75"');
+  if (op.h) for (const l of F.h) linea(l.pts, 'stroke="var(--ora)" stroke-width="1" opacity=".8"');
+  if (op.p) for (const l of isoP) linea(l.pts, `stroke="var(--blue)" stroke-width="${l.ciclo ? 1.5 : 1}" opacity="${l.ciclo ? 0.9 : 0.6}"`);
+  s += fondo.join('') + `<path d="${P(cu.L.concat(cu.V.slice().reverse()))}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`;
   const cajas = []; // rectángulos ocupados por textos y puntos
   const libre = (a) => a[0] > M.l && a[2] < w - M.r && a[1] > M.t && a[3] < h - M.b && !cajas.some((b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]);
   const todos = sol.est.concat(sol.ideales);
   for (const e of todos) { const x = PX(e.s), y = PY(e.T); cajas.push([x - 6, y - 6, x + 6, y + 6]); }
-  let isoT = '';
-  if (state.op.iso) {
-    const ps = []; for (const e of sol.est) if (!ps.some((p) => Math.abs(p - e.p) < 1e-6 * p)) ps.push(e.p);
-    for (const p of ps) {
-      const a = W.pt(y0 + 0.01, p), b = W.pt(Math.min(W.Tmax, y1), p), l = R.isobara(p, a, b, 36);
-      s += `<path d="${P(l)}" fill="none" stroke="var(--teal)" stroke-width="1" opacity=".75"/>`;
-      const t = `${Fp(p)} ${state.f.up}`, an = t.length * 6;
-      const q = l.slice().reverse().find((q) => q.s > 5.4 && libre([PX(q.s) + 4, PY(q.T) - 6, PX(q.s) + 8 + an, PY(q.T) + 8]));
-      if (q) { const x = PX(q.s) + 5, y = PY(q.T) + 5; cajas.push([x, y - 11, x + an, y + 3]); isoT += `<text x="${x}" y="${y}" style="font-size:11px;fill:var(--teal);paint-order:stroke;stroke:var(--bg);stroke-width:3px">${t}</text>`; }
-    }
-  }
-  sol.interno.forEach((q, i) => { s += `<path d="${P(inter[i])}" fill="none" stroke="var(--ora)" stroke-width="2.2" stroke-linejoin="round"${q.linea === 'valv' ? ' stroke-dasharray="3 4"' : ''}/>`; });
+  // borde claro bajo las líneas del ciclo, para que destaquen sobre las de fondo
+  s += tray.concat(inter).map((a) => `<path d="${P(a)}" fill="none" stroke="var(--bg)" stroke-width="6" stroke-linejoin="round" opacity=".8"/>`).join('');
+  sol.interno.forEach((q, i) => { s += `<path d="${P(inter[i])}" fill="none" stroke="var(--vio)" stroke-width="2.4" stroke-linejoin="round"${q.linea === 'valv' ? ' stroke-dasharray="3 4"' : ''}/>`; });
   sol.proc.forEach((p, i) => {
     const arr = tray[i], col = `var(--${p.col})`, xy = arr.map((q) => [PX(q.s), PY(q.T)]);
     s += `<path d="${P(arr)}" fill="none" stroke="${col}" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"${p.linea === 'real' ? ' stroke-dasharray="7 5"' : ''}/>`;
@@ -269,7 +274,7 @@ function dibujar() {
       s += `<path d="M-6 -5L6 0L-6 5Z" fill="${col}" transform="translate(${(ax + f * (bx - ax)).toFixed(1)} ${(ay + f * (by - ay)).toFixed(1)}) rotate(${(Math.atan2(by - ay, bx - ax) * 180 / Math.PI).toFixed(1)})"/>`;
     }
   });
-  s += '</g>' + isoT;
+  s += '</g>';
   for (const e of sol.ideales) s += `<circle cx="${PX(e.s)}" cy="${PY(e.T)}" r="4" fill="var(--bg)" stroke="var(--grey)" stroke-width="2"/>`;
   for (const e of sol.est) s += `<circle cx="${PX(e.s)}" cy="${PY(e.T)}" r="${e.n === selN ? 7 : 4.8}" fill="var(--red)" stroke="var(--bg)" stroke-width="1.5"/>`;
   // números: se prueba alrededor de cada punto hasta encontrar sitio
@@ -284,6 +289,40 @@ function dibujar() {
     if (el[3] > 21) s += `<line x1="${x}" y1="${y}" x2="${el[0]}" y2="${el[1]}" stroke="var(--grey)" stroke-width="0.8"/>`;
     s += `<text x="${el[0].toFixed(1)}" y="${(el[1] + 5).toFixed(1)}" text-anchor="middle" style="font-weight:800;font-size:${id ? 12 : 14}px;fill:var(--${id ? 'grey' : 'red'});paint-order:stroke;stroke:var(--bg);stroke-width:3px">${e.n}</text>`;
   }
+  // los valores de las líneas de fondo no deben pisar las del ciclo
+  for (const a of tray.concat(inter)) for (let i = 1; i < a.length; i++) {
+    const ax = PX(a[i - 1].s), ay = PY(a[i - 1].T), bx = PX(a[i].s), by = PY(a[i].T), n = Math.ceil(Math.hypot(bx - ax, by - ay) / 8);
+    for (let k = 0; k <= n; k++) { const x = ax + (bx - ax) * k / (n || 1), y = ay + (by - ay) * k / (n || 1); cajas.push([x - 2, y - 2, x + 2, y + 2]); }
+  }
+  // valor de una línea: junto al borde por el que sale o, si no cabe, en el primer hueco a lo largo de ella
+  const etiqueta = (pts, t, col, fuerte) => {
+    let i = pts.length - 1; while (i > 0 && !dentro(pts[i])) i--;
+    if (i < 1) return;
+    let q = pts[i]; const f = pts[i + 1];
+    if (f) { let k = 1; if (f.T > y1) k = Math.min(k, (y1 - q.T) / (f.T - q.T)); if (f.s > x1) k = Math.min(k, (x1 - q.s) / (f.s - q.s)); if (f.T < y0) k = 0; q = { s: q.s + k * (f.s - q.s), T: q.T + k * (f.T - q.T) }; }
+    const xy = [q, ...pts.slice(0, i + 1).reverse()].map((q) => [PX(q.s), PY(q.T)]), an = t.length * 5.8 + 4;
+    const probar = (x, y, j) => { // x, y: final del texto; j: siguiente punto de la línea hacia atrás
+      while (j < xy.length - 1 && Math.hypot(xy[j][0] - x, xy[j][1] - y) < an * 0.6) j++;
+      let g = Math.atan2(y - xy[j][1], x - xy[j][0]);
+      const giro = Math.abs(g) > Math.PI / 2, sg = giro ? -1 : 1, cs = [];
+      for (let k = 5; k < an; k += 7) { const bx = x - k * Math.cos(g) + 8 * Math.sin(g) * sg, by = y - k * Math.sin(g) - 8 * Math.cos(g) * sg; cs.push([bx - 6, by - 6, bx + 6, by + 6]); }
+      if (cs.some((a) => a[0] < M.l || a[2] > w - M.r + 8 || a[1] < M.t - 8 || a[3] > h - M.b || cajas.some((b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]))) return false;
+      cajas.push(...cs);
+      if (giro) g += Math.PI;
+      s += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" dx="${giro ? 4 : -4}" dy="-4" text-anchor="${giro ? 'start' : 'end'}" transform="rotate(${(g * 180 / Math.PI).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})" style="fill:var(--${col});font-size:11px;${fuerte ? 'font-weight:700;' : ''}paint-order:stroke;stroke:var(--bg);stroke-width:2.5px">${t}</text>`;
+      return true;
+    };
+    let falta = 0;
+    for (let j = 1; j < xy.length; j++) {
+      const [ax, ay] = xy[j - 1], [bx, by] = xy[j], L = Math.hypot(bx - ax, by - ay);
+      for (; falta <= L; falta += 12) if (probar(ax + (bx - ax) * falta / (L || 1), ay + (by - ay) * falta / (L || 1), j)) return;
+      falta -= L;
+    }
+  };
+  if (op.x) { const T0 = y0 + (y1 - y0) * 0.035; for (const l of cu.x) if (Math.round(l.x * 10) % 2) { const q = l.l.find((q) => q.T >= T0), x = PX(q.s), y = PY(T0) - 3, c = [x - 9, y - 9, x + 9, y + 1]; if (libre(c)) { cajas.push(c); s += `<text x="${x}" y="${y}" text-anchor="middle" style="fill:var(--grey);font-size:11px;paint-order:stroke;stroke:var(--dome);stroke-width:2.5px">${l.x === 0.1 ? 'x = 0,1' : fmt(l.x, 1)}</text>`; } } }
+  for (const l of isoP) etiqueta(l.pts, `${Fp(l.c)} ${state.f.up}`, 'blue', l.ciclo);
+  for (const l of F.h) if (op.h) etiqueta(l.pts, String(l.c), 'ora');
+  for (const l of F.v) if (op.v) etiqueta(l.pts.slice().reverse(), limpio(l.c), 'teal');
   SV.innerHTML = s + '<g class="hov" pointer-events="none"></g>';
 }
 new ResizeObserver(() => dibujar()).observe(SV);
@@ -296,7 +335,7 @@ function leer(ev) {
   if (px < g.M.l || px > g.w - g.M.r || py < g.M.t || py > g.h - g.M.b) { ocultar(); return; }
   const T = g.T(py), o = W.Ts(T, g.s(px));
   hov.innerHTML = `<path d="M${g.M.l} ${py}H${g.w - g.M.r}M${px} ${g.M.t}V${g.h - g.M.b}" stroke="var(--ink)" stroke-dasharray="3 3" stroke-width="0.8"/><circle cx="${px}" cy="${py}" r="4.5" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
-  LECT.innerHTML = o.err ? '<b>Fuera de las tablas</b>' : `<b>T = ${Ft(T)} ${TU()}</b><br>p = ${Fp(o.p)} ${state.f.up}<br>s = ${fmt(o.s, 4)} kJ/(kg·K)<br>h = ${fmt(o.h, 1)} kJ/kg${o.x >= 0 ? `<br>x = ${fmt(o.x, 3)}` : ''}`;
+  LECT.innerHTML = o.err ? '<b>Fuera de las tablas</b>' : `<b>T = ${Ft(T)} ${TU()}</b><br>p = ${Fp(o.p)} ${state.f.up}<br>s = ${fmt(o.s, 4)} kJ/(kg·K)<br>h = ${fmt(o.h, 1)} kJ/kg<br>v = ${fsig(o.v, 4)} m³/kg${o.x >= 0 ? `<br>x = ${fmt(o.x, 3)}` : ''}`;
   LECT.hidden = false;
   const izq = px > g.w * 0.55;
   LECT.style.right = izq ? 'auto' : '8px'; LECT.style.left = izq ? (g.M.l + 8) + 'px' : 'auto';
@@ -347,7 +386,7 @@ $('mas-cal').addEventListener('click', () => {
   sincronizar(); calcular();
 });
 $('ej').addEventListener('change', (ev) => { const n = ev.target.value; if (!n) return; X.cambiar(() => { selN = null; cargarEjemplo(n); sincronizar(); calcular(); }, true); ev.target.value = ''; });
-for (const k of ['iso', 'tit']) $('o-' + k).addEventListener('change', (ev) => { state.op[k] = ev.target.checked; guardar(); dibujar(); });
+for (const k of LINEAS) $('o-' + k).addEventListener('change', (ev) => { state.op[k] = ev.target.checked; guardar(); dibujar(); });
 $('test').addEventListener('click', (ev) => { const tr = ev.target.closest('tr[data-n]'); if (!tr) return; selN = selN === tr.dataset.n ? null : tr.dataset.n; document.querySelectorAll('#test tr').forEach((t) => t.classList.toggle('sel', t.dataset.n === selN)); dibujar(); dibujarEsquema(); });
 $('copiar-tex').addEventListener('click', async (ev) => {
   const b = ev.currentTarget;
@@ -390,4 +429,5 @@ function probarEjemplo() { const e = $('ej'); e.value = 'regen'; e.dispatchEvent
 $('probar').addEventListener('click', () => { probarEjemplo(); document.querySelector('main').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 if (/[?&]ejemplo\b/.test(location.search)) setTimeout(probarEjemplo, 80);
 start();
+setTimeout(() => { R.lineas(); lineasListas = true; dibujar(); }, 30);
 }

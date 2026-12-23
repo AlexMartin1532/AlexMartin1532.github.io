@@ -418,6 +418,39 @@
   }
   const trayectoria = (q) => (q.linea === 'p' ? isobara(q.a.p, q.a, q.b) : [q.a, q.b]);
 
+  // Líneas de fondo del diagrama, las mismas que en las tablas de vapor
+  const P_VER = [0.001, 0.01, 0.1, 0.5, 1, 2, 5, 10, W.pc, 50, 100];
+  const H_VER = [500, 1000, 1500, 2000, 2500, 3000, 3500, 4000];
+  const V_VER = [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100];
+  const T_FONDO = [];
+  for (let T = 273.16; T < 620; T += 5) T_FONDO.push(T);
+  for (let T = 620; T < 700; T += 1) T_FONDO.push(T);
+  for (let T = 700; T <= W.Tmax + 1e-9; T += 5) T_FONDO.push(T);
+  function isobaraEntera(p) {
+    const pts = [], sat = p < W.pc && p >= W.psat(273.16) ? W.satP(p) : null;
+    const add = (o) => { if (o) pts.push({ s: o.s, T: o.T, h: o.h, v: o.v }); };
+    for (const T of T_FONDO) if (!sat || T < sat.T - 1e-6) add(W.pt(T, p));
+    if (sat) { add(sat.L); add(sat.V); for (const T of T_FONDO) if (T > sat.T + 1e-6) add(W.pt(T, p)); }
+    return pts;
+  }
+  function cruces(fam, key, c) { // une los puntos en los que cada isóbara vale c
+    const out = [];
+    for (const l of fam) for (let i = 0; i < l.length - 1; i++) {
+      const a = l[i], b = l[i + 1];
+      if ((a[key] - c) * (b[key] - c) <= 0 && a[key] !== b[key]) { const t = (c - a[key]) / (b[key] - a[key]); out.push({ s: a.s + t * (b.s - a.s), T: a.T + t * (b.T - a.T) }); break; }
+    }
+    return out;
+  }
+  let fondo = null;
+  function lineas() {
+    if (fondo) return fondo;
+    const ps = [W.pc];
+    for (let i = 0; i <= 60; i++) ps.push(1e-4 * 10 ** (i / 10));
+    const fam = ps.sort((a, b) => b - a).map(isobaraEntera);
+    fondo = { p: P_VER.map((p) => ({ c: p, pts: isobaraEntera(p) })), h: H_VER.map((h) => ({ c: h, pts: cruces(fam, 'h', h) })), v: V_VER.map((v) => ({ c: v, pts: cruces(fam, 'v', v) })) };
+    return fondo;
+  }
+
   // ---------- LaTeX completo para copiar ----------
   function latex(sol, titulo) {
     const plano = (t) => t.replace(/(^|[^\\])%/g, '$1\\%').replace(/→/g, '$\\to$').replace(/°C/g, '$^\\circ$C');
@@ -433,6 +466,6 @@
     return out.join('\n');
   }
 
-  g.Rankine = { resolver, comparar, trayectoria, isobara, latex, fmt, fsig, corto, NOMBRES, TIPOS, KP };
+  g.Rankine = { resolver, comparar, trayectoria, isobaraEntera, lineas, latex, fmt, fsig, corto, NOMBRES, TIPOS, KP };
   if (typeof module !== 'undefined' && module.exports) module.exports = g.Rankine;
 })(typeof window !== 'undefined' ? window : globalThis);

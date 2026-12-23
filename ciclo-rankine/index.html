@@ -22,7 +22,7 @@
 <link href="../comun/fuentes/archivo.css" rel="stylesheet">
 <link rel="stylesheet" href="../comun/katex/katex.min.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6f6f6f,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--soft:light-dark(#f5f5f5,#181818);--dome:light-dark(#fdecef,#2a1216);--blue:light-dark(#1d4ed8,#7aa2ff);--ora:light-dark(#c25e00,#f0a040);--teal:light-dark(#0e7490,#4fc3d9)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6f6f6f,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--soft:light-dark(#f5f5f5,#181818);--dome:light-dark(#fdecef,#2a1216);--blue:light-dark(#1d4ed8,#7aa2ff);--ora:light-dark(#c25e00,#f0a040);--teal:light-dark(#0e7490,#4fc3d9);--vio:light-dark(#7c22ce,#c58bff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -185,7 +185,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
       <dt>Título a la salida</dt><dd>Fracción de vapor a la salida de la turbina. Conviene que no baje de 0,88 o 0,90, porque las gotas erosionan los álabes.</dd>
       <dt>Consumo específico</dt><dd>Kilogramos de vapor por cada kWh producido: <span data-tex="3600/w_{\text{neto}}">3600/w<sub>neto</sub></span>.</dd>
       <dt>Comparación</dt><dd>El mismo problema sin recalentar o sin regenerar, para ver qué aporta cada mejora.</dd>
-      <dt>Diagrama T-s</dt><dd>Rojo: entra calor; azul: sale calor; negro: turbina y bombas; naranja: intercambios dentro de los calentadores. La expansión real va discontinua, porque solo se conocen sus extremos. <span>Con extracciones no circula la misma masa por todas las líneas, así que el área encerrada no es el trabajo neto.</span></dd>
+      <dt>Diagrama T-s</dt><dd>Rojo: entra calor; azul: sale calor; negro: turbina y bombas; morado: intercambios dentro de los calentadores. Las líneas finas del fondo son isóbaras, isoentálpicas, isócoras y de título constante, y se pueden quitar una a una; las isóbaras del propio ciclo van más marcadas. La expansión real va discontinua, porque solo se conocen sus extremos. <span>Con extracciones no circula la misma masa por todas las líneas, así que el área encerrada no es el trabajo neto.</span></dd>
     </dl>
   </div>
   </div>
@@ -258,8 +258,8 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
     <div class="kpis antes" id="kpis"></div>
     <div class="fig antes2"><h2>Esquema de la instalación</h2><div class="scroll"><svg id="sv-esq" role="img" aria-label="Esquema de la instalación con los estados numerados"></svg></div></div>
     <div class="fig" style="position:static"><h2>Diagrama T-s</h2>
-      <div class="leg"><span style="color:var(--red)">Entra calor</span><span class="lb">Sale calor</span><span class="ld">Turbina y bombas</span><span class="lo">Dentro de los calentadores</span></div>
-      <div class="chk"><label><input type="checkbox" id="o-iso"> Isóbaras</label><label><input type="checkbox" id="o-tit"> Líneas de título</label></div>
+      <div class="leg"><span style="color:var(--red)">Entra calor</span><span class="lb">Sale calor</span><span class="ld">Turbina y bombas</span><span style="color:var(--vio)">Dentro de los calentadores</span></div>
+      <div class="chk"><label><input type="checkbox" id="o-p"> <span style="color:var(--blue)">Isóbaras</span></label><label><input type="checkbox" id="o-h"> <span style="color:var(--ora)">Isoentálpicas (kJ/kg)</span></label><label><input type="checkbox" id="o-v"> <span style="color:var(--teal)">Isócoras (m³/kg)</span></label><label><input type="checkbox" id="o-x"> <span style="color:var(--grey)">Título x</span></label></div>
       <div style="position:relative"><svg id="sv-ts" class="sv" role="img" aria-label="Diagrama temperatura-entropía del ciclo Rankine"></svg><div class="lect" id="lect-ts" hidden aria-live="polite"></div></div>
       <p class="hint" id="avisos" style="margin-top:8px"></p>
     </div>

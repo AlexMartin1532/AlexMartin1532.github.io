@@ -22,7 +22,7 @@
 <link href="../comun/fuentes/archivo.css" rel="stylesheet">
 <link rel="stylesheet" href="../comun/katex/katex.min.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6f6f6f,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--soft:light-dark(#f5f5f5,#181818);--dome:light-dark(#fdecef,#2a1216);--blue:light-dark(#1d4ed8,#7aa2ff);--ora:light-dark(#c25e00,#f0a040);--teal:light-dark(#0e7490,#4fc3d9)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6f6f6f,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--soft:light-dark(#f5f5f5,#181818);--dome:light-dark(#fdecef,#2a1216);--blue:light-dark(#1d4ed8,#7aa2ff);--ora:light-dark(#b35600,#f0a040);--teal:light-dark(#0e7490,#4fc3d9)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -33,10 +33,10 @@ h1{font-size:clamp(32px,5.5vw,52px);line-height:1.05;margin:0;font-stretch:112%;
 h1 span{color:var(--red)}
 .sub{color:var(--grey);margin:8px 0 0;max-width:75ch}
 .sub a{color:var(--ink)}
-main{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
-@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}#res{order:-1}}
+.calc{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
+@media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}#res{order:-1}}
 h2{font-size:20px;font-stretch:112%;font-weight:800;margin:0 0 10px;border-top:3px solid var(--ink);padding-top:8px}
-label{display:block;font-size:13px;color:var(--grey);margin-bottom:3px}
+label{display:block;font-size:14px;color:var(--grey);margin-bottom:3px}
 input,select,button{font:inherit;font-size:16px;color:var(--ink)}
 input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);background:var(--bg);border-radius:0}
 input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
@@ -44,7 +44,7 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outli
 .btn{min-height:44px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 12px}
 .btn:hover,.btn.main{background:var(--ink);color:var(--bg)}
 .btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.btns .btn{flex:1 1 120px}
-.hint{font-size:13px;color:var(--grey);margin:0 0 10px}
+.hint{font-size:14px;color:var(--grey);margin:0 0 10px}
 .scroll{overflow-x:auto;margin-bottom:8px}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th{font-size:12px;color:var(--grey);font-weight:600;text-align:left;padding:4px 3px;border-bottom:1.5px solid var(--ink)}
@@ -96,7 +96,7 @@ summary{cursor:pointer;font-weight:800;font-stretch:112%;font-size:20px;min-heig
 .kpi{padding:8px 10px 10px 0}
 .kpi b{display:block;font-size:clamp(20px,2.2vw,26px);font-stretch:112%;font-weight:800;line-height:1.15}
 .kpi b i{font-style:normal;font-size:14px;font-weight:600}
-.kpi small{color:var(--grey);font-size:13px}
+.kpi small{color:var(--grey);font-size:14px}
 .guia{margin:14px 0 0;border-top:3px solid var(--ink)}
 .guia .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 28px;padding:6px 0 14px}
 .guia h3{font-size:15px;margin:14px 0 4px;color:var(--red);font-weight:800}
@@ -107,7 +107,9 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 </style>
 </head>
 <body>
-<div class="sitebar"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../circulo-de-mohr/">Mohr</a><a href="../tablas-vapor-agua/" aria-current=page>Vapor</a><a href="../ciclo-refrigeracion-r134a/">R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos<span class="largo"> de aire</span></a></nav></div></div>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<div class="sitebar" role="banner"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../circulo-de-mohr/">Mohr</a><a href="../tablas-vapor-agua/" aria-current=page>Vapor</a><a href="../ciclo-refrigeracion-r134a/">R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos<span class="largo"> de aire</span></a></nav></div></div>
+<main id="contenido">
 <header><div class="wrap">
   <h1>Tablas de vapor de agua con <span>interpolación paso a paso</span></h1>
   <p class="sub">Define estados del agua con dos propiedades, míralos sobre el diagrama temperatura-entropía y sigue cómo se leen e interpolan en las tablas. Pasa el ratón o toca el diagrama para leer cualquier punto. También tienes la <a href="../calculadora-vigas/">calculadora de vigas</a> y la <a href="../calculadora-celosias/">de celosías</a>.</p>
@@ -124,7 +126,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
     <li><b>Lee el diagrama y el balance</b>Pasa el ratón o toca el diagrama T-s para leer cualquier punto. En «Balance del ciclo» están el calor y el trabajo de cada equipo y el rendimiento; con el caudal ṁ salen también las potencias.</li>
     <li><b>Sigue la resolución</b>En «Resolución paso a paso» elige un estado y verás cómo se decide la fase y se interpola en la tabla. «Copiar LaTeX» se lleva las ecuaciones, «Descargar PDF» genera un informe con todo y «Copiar enlace» crea un enlace que abre este mismo problema.</li>
   </ol>
-  <p class="uso-nota">Dentro de la campana, p y T no bastan para fijar el estado: usa el título x, h o s como segundo dato. Si prefieres verlo ya relleno, pulsa «Probar con un ejemplo». Tus datos se guardan solos en este navegador.</p>
+  <p class="uso-nota">Dentro de la campana, p y T no bastan para fijar el estado: usa el título x, h o s como segundo dato. Si prefieres verlo ya relleno, pulsa «Probar con un ejemplo». Tus datos se guardan solos en este navegador. Con Ctrl+Z deshaces el último cambio y con Ctrl+Y lo rehaces; en el móvil, con los botones de las flechas.</p>
 </details></div>
 <div class="wrap"><details class="guia" id="guia">
   <summary>Glosario: qué significa cada opción y cada resultado</summary>
@@ -136,42 +138,42 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
       <dt>p · presión</dt><dd>Absoluta, en la unidad que elijas (kPa, bar o MPa). 1 bar = 100 kPa = 0,1 MPa.</dd>
       <dt>T · temperatura</dt><dd>En °C, de 0,01 °C (punto triple) a 800 °C.</dd>
       <dt>x · título</dt><dd>Fracción en masa de vapor en una mezcla líquido-vapor: 0 es líquido saturado y 1 vapor saturado.</dd>
-      <dt>h · entalpía y s · entropía</dt><dd>Específicas, en kJ/kg y kJ/(kg·K). El origen es el de las tablas habituales: u = 0 y s = 0 para el líquido saturado en el punto triple.</dd>
+      <dt>h · entalpía y s · entropía</dt><dd>Específicas, en kJ/kg y kJ/(kg·K). El origen es el de las tablas habituales: <span data-tex="u = 0">u = 0</span> y <span data-tex="s = 0">s = 0</span> para el líquido saturado en el punto triple.</dd>
       <dt>p, misma s · p, misma h</dt><dd>El segundo dato se toma de otro estado sin copiarlo: si cambias ese estado, este se recalcula. La misma s sirve para turbinas y bombas ideales (isoentrópicos) y la misma h, para válvulas.</dd>
       <dt>p, rend. ηs</dt><dd>Para un equipo real: elige el estado de entrada y escribe el rendimiento isoentrópico en %. Si la presión sube, se trata como bomba o compresor, y si baja, como turbina. La resolución calcula antes el estado ideal «s».</dd>
       <dt>Unir estados</dt><dd>Dibuja el proceso entre estados consecutivos. Si dos estados tienen la misma presión, la línea sigue la isóbara (como en un intercambiador de calor o una caldera). Si no, se dibuja una recta discontinua, que solo indica el orden. Con «cerrar ciclo» el último estado se une con el primero.</dd>
     </dl>
     <h3>Diagrama T-s</h3>
     <dl>
-      <dt>Campana de saturación</dt><dd>A la izquierda, la línea de líquido saturado (x = 0); a la derecha, la de vapor saturado (x = 1). Se unen en el punto crítico: 373,95 °C y 220,64 bar. Dentro hay mezcla; a la izquierda, líquido comprimido; a la derecha, vapor sobrecalentado.</dd>
+      <dt>Campana de saturación</dt><dd>A la izquierda, la línea de líquido saturado <span data-tex="(x = 0)">(x = 0)</span>; a la derecha, la de vapor saturado <span data-tex="(x = 1)">(x = 1)</span>. Se unen en el punto crítico: 373,95 °C y 220,64 bar. Dentro hay mezcla; a la izquierda, líquido comprimido; a la derecha, vapor sobrecalentado.</dd>
       <dt>Isóbaras (azul)</dt><dd>Líneas de presión constante. En la campana son horizontales porque el cambio de fase ocurre a T constante. En el líquido van casi pegadas a la curva de líquido saturado.</dd>
-      <dt>Título constante (gris)</dt><dd>Líneas de x = 0,1 a 0,9 dentro de la campana.</dd>
+      <dt>Título constante (gris)</dt><dd>Líneas de <span data-tex="x = 0{,}1">x = 0,1</span> a 0,9 dentro de la campana.</dd>
       <dt>Isoentálpicas (naranja) e isócoras (verde azulado)</dt><dd>Entalpía y volumen específico constantes. Las isoentálpicas sirven para procesos de estrangulamiento (válvulas), en los que h no cambia.</dd>
-      <dt>Área bajo un proceso</dt><dd>En un proceso reversible, el calor por unidad de masa es q = ∫T·ds: el área bajo la curva en el diagrama.</dd>
+      <dt>Área bajo un proceso</dt><dd>En un proceso reversible, el calor por unidad de masa es <span data-tex="q = \int T\,ds">q = ∫T·ds</span>: el área bajo la curva en el diagrama.</dd>
     </dl>
   </div>
   <div>
     <h3>Resultados</h3>
     <dl>
-      <dt>Fase</dt><dd><b>Líquido comprimido</b> (o subenfriado): T &lt; T<sub>sat</sub>(p). <b>Mezcla</b>: dentro de la campana. <b>Vapor sobrecalentado</b>: T &gt; T<sub>sat</sub>(p). <b>Supercrítico</b>: p y T por encima del punto crítico.</dd>
+      <dt>Fase</dt><dd><b>Líquido comprimido</b> (o subenfriado): <span data-tex="T &lt; T_{\text{sat}}(p)">T &lt; T<sub>sat</sub>(p)</span>. <b>Mezcla</b>: dentro de la campana. <b>Vapor sobrecalentado</b>: <span data-tex="T &gt; T_{\text{sat}}(p)">T &gt; T<sub>sat</sub>(p)</span>. <b>Supercrítico</b>: p y T por encima del punto crítico.</dd>
       <dt>v · volumen específico</dt><dd>En m³/kg. Es la inversa de la densidad.</dd>
-      <dt>u · energía interna</dt><dd>u = h − p·v, en kJ/kg (con p en kPa).</dd>
-      <dt>Mezcla</dt><dd>Cualquier propiedad y = v, u, h, s vale y = y<sub>f</sub> + x·(y<sub>g</sub> − y<sub>f</sub>), con f el líquido saturado y g el vapor saturado. y<sub>fg</sub> = y<sub>g</sub> − y<sub>f</sub>.</dd>
+      <dt>u · energía interna</dt><dd><span data-tex="u = h - p\cdot v">u = h − p·v</span>, en kJ/kg (con p en kPa).</dd>
+      <dt>Mezcla</dt><dd>Cualquier propiedad <span data-tex="y = v, u, h, s">y = v, u, h, s</span> vale <span data-tex="y = y_{f} + x\cdot (y_{g} - y_{f})">y = y<sub>f</sub> + x·(y<sub>g</sub> − y<sub>f</sub>)</span>, con f el líquido saturado y g el vapor saturado. <span data-tex="y_{fg} = y_{g} - y_{f}">y<sub>fg</sub> = y<sub>g</sub> − y<sub>f</sub></span>.</dd>
       <dt>Interpolación</dt><dd>En las tablas de vapor sobrecalentado (filas cada 50 °C) y de líquido comprimido (cada 20 °C) la resolución interpola linealmente entre las dos filas que rodean el dato, como harías en un examen, y lo compara con el valor exacto. <span>Se usa la tabla a la presión exacta del estado; si tu libro no trae esa presión, habría que interpolar también entre presiones.</span></dd>
-      <dt>Aproximación del líquido comprimido</dt><dd>Si no tienes tabla de líquido comprimido, se toma el líquido saturado a la misma T: v ≈ v<sub>f</sub>(T), h ≈ h<sub>f</sub>(T) + v<sub>f</sub>·(p − p<sub>sat</sub>). La resolución te dice el error que cometes.</dd>
+      <dt>Aproximación del líquido comprimido</dt><dd>Si no tienes tabla de líquido comprimido, se toma el líquido saturado a la misma T: <span data-tex="v \approx v_{f}(T)">v ≈ v<sub>f</sub>(T)</span>, <span data-tex="h \approx h_{f}(T) + v_{f}\cdot (p - p_{\text{sat}})">h ≈ h<sub>f</sub>(T) + v<sub>f</sub>·(p − p<sub>sat</sub>)</span>. La resolución te dice el error que cometes.</dd>
       <dt>Lectura del diagrama</dt><dd>Al pasar el ratón (o tocar) se calcula el estado en ese punto de T y s. Con «Añadir como estado» lo pasas a la lista.</dd>
-      <dt>Balance del ciclo</dt><dd>Cada proceso entre estados consecutivos es un equipo en régimen estacionario. Por unidad de masa, sin energía cinética ni potencial: q − w = h<sub>salida</sub> − h<sub>entrada</sub>. <b>Turbina, bomba o compresor</b> (adiabático): q = 0 y w = h<sub>e</sub> − h<sub>s</sub>. <b>Caldera, condensador o intercambiador</b>: w = 0 y q = h<sub>s</sub> − h<sub>e</sub>. <b>Válvula</b>: q = 0, w = 0 y h se conserva. En «Auto» se elige por los datos: misma presión es intercambiador, misma entalpía es válvula y si no, adiabático. q &gt; 0 es calor que entra y w &gt; 0 trabajo que sale.</dd>
-      <dt>Rendimiento térmico η</dt><dd>η = w<sub>neto</sub> / q<sub>entrada</sub>, con w<sub>neto</sub> = w<sub>turbinas</sub> − w<sub>bombas</sub> = q<sub>entrada</sub> − q<sub>salida</sub>. Se compara con el de Carnot entre la T máxima y la mínima del ciclo: η<sub>Carnot</sub> = 1 − T<sub>mín</sub>/T<sub>máx</sub>, en kelvin.</dd>
-      <dt>Relación de acoplamiento (back work ratio)</dt><dd>Fracción del trabajo de la turbina que se gasta en las bombas: r<sub>bw</sub> = w<sub>bombas</sub> / w<sub>turbinas</sub>.</dd>
-      <dt>Rendimiento isoentrópico η<sub>s</sub></dt><dd>Compara el equipo real con el ideal que llega a la misma presión con la misma entropía (estado «s»). Turbina: η<sub>s</sub> = (h<sub>e</sub> − h<sub>s</sub>)/(h<sub>e</sub> − h<sub>s,s</sub>). Bomba: η<sub>s</sub> = (h<sub>s,s</sub> − h<sub>e</sub>)/(h<sub>s</sub> − h<sub>e</sub>).</dd>
-      <dt>Caudal ṁ</dt><dd>Si lo escribes, los resultados se multiplican por ṁ y salen en kW: Q̇ = ṁ·q y Ẇ = ṁ·w.</dd>
+      <dt>Balance del ciclo</dt><dd>Cada proceso entre estados consecutivos es un equipo en régimen estacionario. Por unidad de masa, sin energía cinética ni potencial: <span data-tex="q - w = h_{\text{salida}} - h_{\text{entrada}}">q − w = h<sub>salida</sub> − h<sub>entrada</sub></span>. <b>Turbina, bomba o compresor</b> (adiabático): <span data-tex="q = 0">q = 0</span> y <span data-tex="w = h_{e} - h_{s}">w = h<sub>e</sub> − h<sub>s</sub></span>. <b>Caldera, condensador o intercambiador</b>: <span data-tex="w = 0">w = 0</span> y <span data-tex="q = h_{s} - h_{e}">q = h<sub>s</sub> − h<sub>e</sub></span>. <b>Válvula</b>: <span data-tex="q = 0">q = 0</span>, <span data-tex="w = 0">w = 0</span> y h se conserva. En «Auto» se elige por los datos: misma presión es intercambiador, misma entalpía es válvula y si no, adiabático. <span data-tex="q &gt; 0">q &gt; 0</span> es calor que entra y <span data-tex="w &gt; 0">w &gt; 0</span> trabajo que sale.</dd>
+      <dt>Rendimiento térmico η</dt><dd><span data-tex="\eta = w_{\text{neto}} / q_{\text{entrada}}">η = w<sub>neto</sub> / q<sub>entrada</sub></span>, con <span data-tex="w_{\text{neto}} = w_{\text{turbinas}} - w_{\text{bombas}} = q_{\text{entrada}} - q_{\text{salida}}">w<sub>neto</sub> = w<sub>turbinas</sub> − w<sub>bombas</sub> = q<sub>entrada</sub> − q<sub>salida</sub></span>. Se compara con el de Carnot entre la T máxima y la mínima del ciclo: <span data-tex="\eta _{\text{Carnot}} = 1 - T_{\text{mín}}/T_{\text{máx}}">η<sub>Carnot</sub> = 1 − T<sub>mín</sub>/T<sub>máx</sub></span>, en kelvin.</dd>
+      <dt>Relación de acoplamiento (back work ratio)</dt><dd>Fracción del trabajo de la turbina que se gasta en las bombas: <span data-tex="r_{bw} = w_{\text{bombas}} / w_{\text{turbinas}}">r<sub>bw</sub> = w<sub>bombas</sub> / w<sub>turbinas</sub></span>.</dd>
+      <dt>Rendimiento isoentrópico <span data-tex="\eta _{s}">η<sub>s</sub></span></dt><dd>Compara el equipo real con el ideal que llega a la misma presión con la misma entropía (estado «s»). Turbina: <span data-tex="\eta _{s} = \dfrac{h_{e} - h_{s}}{h_{e} - h_{s,s}}">η<sub>s</sub> = (h<sub>e</sub> − h<sub>s</sub>)/(h<sub>e</sub> − h<sub>s,s</sub>)</span>. Bomba: <span data-tex="\eta _{s} = \dfrac{h_{s,s} - h_{e}}{h_{s} - h_{e}}">η<sub>s</sub> = (h<sub>s,s</sub> − h<sub>e</sub>)/(h<sub>s</sub> − h<sub>e</sub>)</span>.</dd>
+      <dt>Caudal ṁ</dt><dd>Si lo escribes, los resultados se multiplican por ṁ y salen en kW: <span data-tex="\dot Q = \dot m\cdot q">Q̇ = ṁ·q</span> y <span data-tex="\dot W = \dot m\cdot w">Ẇ = ṁ·w</span>.</dd>
       <dt>Precisión</dt><dd>Propiedades según la formulación industrial IAPWS-IF97, la que usan las tablas de los libros. <span>Puede diferir en la última cifra de tu libro, que redondea o usa IAPWS-95.</span></dd>
     </dl>
   </div>
   </div>
 </details></div>
 
-<div class="wrap"><main>
+<div class="wrap"><div class="calc">
   <section aria-label="Estados">
     <h2>Estados</h2>
     <div class="row">
@@ -225,40 +227,41 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
       <div class="pasos" id="pasos"></div>
     </details>
   </section>
-</main></div>
+</div></div>
 <section class="teoria" id="teoria"><div>
 <h2>Cómo se leen e interpolan las tablas de vapor de agua</h2>
 <p>Las propiedades del agua dependen de dos variables independientes. Con ellas se decide primero en qué fase está y después se busca la tabla que corresponde: saturación, vapor sobrecalentado o líquido comprimido. La calculadora usa la formulación IAPWS-IF97, que es la misma de la que salen las tablas de los libros.</p>
 <h3>1. Determinar la fase</h3>
 <ul>
-<li>T &lt; T<sub>sat</sub>(p): líquido comprimido (o subenfriado).</li>
-<li>T = T<sub>sat</sub>(p): mezcla líquido-vapor; hace falta un segundo dato, como el título x, h o s.</li>
-<li>T &gt; T<sub>sat</sub>(p): vapor sobrecalentado.</li>
+<li><span data-tex="T &lt; T_{\text{sat}}(p)">T &lt; T<sub>sat</sub>(p)</span>: líquido comprimido (o subenfriado).</li>
+<li><span data-tex="T = T_{\text{sat}}(p)">T = T<sub>sat</sub>(p)</span>: mezcla líquido-vapor; hace falta un segundo dato, como el título <span data-tex="x">x</span>, <span data-tex="h">h</span> o <span data-tex="s">s</span>.</li>
+<li><span data-tex="T &gt; T_{\text{sat}}(p)">T &gt; T<sub>sat</sub>(p)</span>: vapor sobrecalentado.</li>
 </ul>
 <h3>2. Mezcla líquido-vapor y título</h3>
-<p>El título x es la fracción de masa que es vapor. Cualquier propiedad específica de la mezcla se obtiene de las de líquido saturado (f) y vapor saturado (g):</p>
-<div class="ec" data-tex="y = y_f + x\,(y_g - y_f) \qquad\Longrightarrow\qquad x = \frac{s - s_f}{s_g - s_f}">y = yf + x·(yg − yf)  ⇒  x = (s − sf) / (sg − sf)</div>
+<p>El título <span data-tex="x">x</span> es la fracción de masa que es vapor. Cualquier propiedad específica de la mezcla se obtiene de las de líquido saturado (<span data-tex="f">f</span>) y vapor saturado (<span data-tex="g">g</span>):</p>
+<div class="ec" data-tex="y = y_f + x\,(y_g - y_f) \quad\Rightarrow\quad x = \frac{s - s_f}{s_g - s_f}">y = yf + x·(yg − yf)  ⇒  x = (s − sf) / (sg − sf)</div>
 <h3>3. Interpolación lineal en las tablas</h3>
 <p>Cuando el dato cae entre dos filas de la tabla, se interpola linealmente:</p>
 <div class="ec" data-tex="y = y_1 + \frac{x - x_1}{x_2 - x_1}\,(y_2 - y_1)">y = y1 + (x − x1)/(x2 − x1)·(y2 − y1)</div>
-<p><b>Ejemplo:</b> entalpía del vapor a 10 MPa y 520 °C. En la tabla de vapor sobrecalentado a 10 MPa, a 500 °C h = 3375,06 kJ/kg y a 550 °C h = 3501,94 kJ/kg:</p>
+<p><b>Ejemplo:</b> entalpía del vapor a 10 MPa y 520 °C. En la tabla de vapor sobrecalentado a 10 MPa, a 500 °C <span data-tex="h = 3375{,}06\,\text{kJ/kg}">h = 3375,06 kJ/kg</span> y a 550 °C <span data-tex="h = 3501{,}94\,\text{kJ/kg}">h = 3501,94 kJ/kg</span>:</p>
 <div class="ec" data-tex="h = 3375{,}06 + \frac{520 - 500}{550 - 500}\,(3501{,}94 - 3375{,}06) = 3425{,}81\ \text{kJ/kg}">h = 3375,06 + (520 − 500)/(550 − 500)·(3501,94 − 3375,06) = 3425,81 kJ/kg</div>
 <p>El valor exacto de IAPWS-IF97 es 3426,31 kJ/kg: la interpolación lineal se equivoca solo en 0,5 kJ/kg.</p>
 
 <h3>Ejemplo resuelto: ciclo Rankine simple</h3>
 <p>Ciclo Rankine ideal entre 10 kPa y 10 MPa con vapor a 500 °C a la entrada de la turbina. Es el ejemplo del botón «Probar con un ejemplo».</p>
 <ol>
-<li><b>Estado 1</b>, líquido saturado a 10 kPa: h<sub>1</sub> = 191,81 kJ/kg, v<sub>1</sub> = 0,0010103 m³/kg, s<sub>1</sub> = 0,6492 kJ/(kg·K).</li>
-<li><b>Bomba</b> (isoentrópica): w<sub>b</sub> ≈ v<sub>1</sub> (p<sub>2</sub> − p<sub>1</sub>) = 0,0010103 · (10 000 − 10) = 10,09 kJ/kg, así que h<sub>2</sub> ≈ 201,9 kJ/kg (con IF97 exacto, 201,88 kJ/kg).</li>
-<li><b>Estado 3</b>, vapor sobrecalentado a 10 MPa y 500 °C: h<sub>3</sub> = 3375,06 kJ/kg, s<sub>3</sub> = 6,5993 kJ/(kg·K).</li>
-<li><b>Turbina</b> (isoentrópica hasta 10 kPa): x<sub>4</sub> = (6,5993 − 0,6492) / 7,4997 = 0,7934 y h<sub>4</sub> = 191,81 + 0,7934 · 2392,07 = 2089,6 kJ/kg.</li>
-<li><b>Balance:</b> q<sub>entra</sub> = h<sub>3</sub> − h<sub>2</sub> = 3173,2 kJ/kg; w<sub>turbina</sub> = h<sub>3</sub> − h<sub>4</sub> = 1285,4 kJ/kg; w<sub>neto</sub> = 1285,4 − 10,1 = 1275,3 kJ/kg.</li>
-<li><b>Rendimiento:</b> η = 1275,3 / 3173,2 = 40,2 %, frente al 58,7 % de un ciclo de Carnot entre las mismas temperaturas.</li>
+<li><b>Estado 1</b>, líquido saturado a 10 kPa: <span data-tex="h_1 = 191{,}81\,\text{kJ/kg}">h<sub>1</sub> = 191,81 kJ/kg</span>, <span data-tex="v_1 = 0{,}0010103\,\text{m}^3\text{/kg}">v<sub>1</sub> = 0,0010103 m<sup>3</sup>/kg</span> y <span data-tex="s_1 = 0{,}6492\,\text{kJ/(kg}\cdot\text{K)}">s<sub>1</sub> = 0,6492 kJ/(kg·K)</span>.</li>
+<li><b>Bomba</b> (isoentrópica): <div class="ec" data-tex="w_b \approx v_1\,(p_2 - p_1) = 0{,}0010103 \cdot (10\,000 - 10) = 10{,}09\,\text{kJ/kg}">w<sub>b</sub> ≈ v<sub>1</sub> (p<sub>2</sub> − p<sub>1</sub>) = 0,0010103 ·(10 000 − 10) = 10,09 kJ/kg</div> <div class="ec" data-tex="h_2 \approx h_1 + w_b = 191{,}81 + 10{,}09 = 201{,}9\,\text{kJ/kg}">h<sub>2</sub> ≈ h<sub>1</sub> + w<sub>b</sub> = 191,81 + 10,09 = 201,9 kJ/kg</div> Con IF97 exacto, <span data-tex="h_2 = 201{,}88\,\text{kJ/kg}">h<sub>2</sub> = 201,88 kJ/kg</span>.</li>
+<li><b>Estado 3</b>, vapor sobrecalentado a 10 MPa y 500 °C: <span data-tex="h_3 = 3375{,}06\,\text{kJ/kg}">h<sub>3</sub> = 3375,06 kJ/kg</span> y <span data-tex="s_3 = 6{,}5993\,\text{kJ/(kg}\cdot\text{K)}">s<sub>3</sub> = 6,5993 kJ/(kg·K)</span>.</li>
+<li><b>Turbina</b> (isoentrópica hasta 10 kPa, <span data-tex="s_4 = s_3">s<sub>4</sub> = s<sub>3</sub></span>): <div class="ec" data-tex="x_4 = \frac{s_4 - s_f}{s_{fg}} = \frac{6{,}5993 - 0{,}6492}{7{,}4997} = 0{,}7934">x<sub>4</sub> = (s<sub>4</sub> − s<sub>f</sub>)/s<sub>fg</sub> = (6,5993 − 0,6492)/7,4997 = 0,7934</div> <div class="ec" data-tex="h_4 = h_f + x_4\,h_{fg} = 191{,}81 + 0{,}7934 \cdot 2392{,}07 \approx 2089{,}64\,\text{kJ/kg}">h<sub>4</sub> = h<sub>f</sub> + x<sub>4</sub> h<sub>fg</sub> = 191,81 + 0,7934 ·2392,07 ≈ 2089,64 kJ/kg</div></li>
+<li><b>Balance:</b> <div class="ec" data-tex="q_{\text{entra}} = h_3 - h_2 = 3375{,}06 - 201{,}88 = 3173{,}2\,\text{kJ/kg}">q<sub>entra</sub> = h<sub>3</sub> − h<sub>2</sub> = 3375,06 − 201,88 = 3173,2 kJ/kg</div> <div class="ec" data-tex="w_{\text{turbina}} = h_3 - h_4 = 3375{,}06 - 2089{,}64 = 1285{,}4\,\text{kJ/kg}">w<sub>turbina</sub> = h<sub>3</sub> − h<sub>4</sub> = 3375,06 − 2089,64 = 1285,4 kJ/kg</div> <div class="ec" data-tex="w_{\text{neto}} = w_{\text{turbina}} - w_b = 1285{,}4 - 10{,}1 = 1275{,}3\,\text{kJ/kg}">w<sub>neto</sub> = w<sub>turbina</sub> − w<sub>b</sub> = 1285,4 − 10,1 = 1275,3 kJ/kg</div></li>
+<li><b>Rendimiento:</b> <div class="ec" data-tex="\eta = \frac{w_{\text{neto}}}{q_{\text{entra}}} = \frac{1275{,}3}{3173{,}2} = 0{,}402 = 40{,}2\,\%">η = w<sub>neto</sub>/q<sub>entra</sub> = 1275,3/3173,2 = 0,402 = 40,2 %</div> Un ciclo de Carnot entre las mismas temperaturas daría un 58,7 %.</li>
 </ol>
 <p class="autor">Hecha por Alejandro Martín, estudiante de ingeniería mecánica, con los mismos pasos que se piden en los exámenes. Si ves un error o echas en falta algo, escribe a <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>. <a href="../#sobre">Sobre el proyecto</a></p>
 </div></section>
 <footer><div class="wrap">Propiedades del agua según IAPWS-IF97 (regiones 1 a 4), de 0,01 a 800 °C y hasta 100 MPa. Referencia: u = 0 y s = 0 para el líquido saturado en el punto triple. Comprueba siempre con tus apuntes.</div></footer>
-<div class="sitepie"><div class="wrap">Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <a href="../">Más calculadoras</a> · <a href="../legal/">Aviso legal y privacidad</a></div></div>
+</main>
+<div class="sitepie" role="contentinfo"><div class="wrap">Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <a href="../">Más calculadoras</a> · <a href="../legal/">Aviso legal y privacidad</a></div></div>
 
 <script src="../comun/katex/katex.min.js"></script>
 <script src="if97.js"></script>

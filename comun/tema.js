@@ -3,6 +3,8 @@
   var r = document.documentElement, t = 'light';
   try { t = localStorage.getItem('tema') || 'light'; } catch (_) {}
   r.dataset.theme = t;
+  // ayudas de teclado y lectores de pantalla, en todas las páginas
+  var a = document.createElement('script'); a.src = new URL('accesible.js', document.currentScript.src); document.head.appendChild(a);
   function boton() {
     var bar = document.querySelector('.sitebar .wrap');
     if (!bar || bar.querySelector('.tema')) return;

@@ -22,7 +22,7 @@
 <link href="../comun/fuentes/archivo.css" rel="stylesheet">
 <link rel="stylesheet" href="../comun/katex/katex.min.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6f6f6f,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--soft:light-dark(#f5f5f5,#181818);--dome:light-dark(#fdecef,#2a1216);--blue:light-dark(#1d4ed8,#7aa2ff);--ora:light-dark(#c25e00,#f0a040);--teal:light-dark(#0e7490,#4fc3d9)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6f6f6f,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--soft:light-dark(#f5f5f5,#181818);--dome:light-dark(#fdecef,#2a1216);--blue:light-dark(#1d4ed8,#7aa2ff);--ora:light-dark(#b35600,#f0a040);--teal:light-dark(#0e7490,#4fc3d9)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -33,16 +33,16 @@ h1{font-size:clamp(32px,5.5vw,52px);line-height:1.05;margin:0;font-stretch:112%;
 h1 span{color:var(--red)}
 .sub{color:var(--grey);margin:8px 0 0;max-width:75ch}
 .sub a{color:var(--ink)}
-main{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
-@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.calc{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
 h2{font-size:20px;font-stretch:112%;font-weight:800;margin:0 0 10px;border-top:3px solid var(--ink);padding-top:8px}
-label{display:block;font-size:13px;color:var(--grey);margin-bottom:3px}
+label{display:block;font-size:14px;color:var(--grey);margin-bottom:3px}
 input,select,button{font:inherit;font-size:16px;color:var(--ink)}
 input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);background:var(--bg);border-radius:0}
 input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
 input[type=range]{border:0;padding:0;accent-color:var(--red);min-height:36px}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-bottom:12px}
-.hint{font-size:13px;color:var(--grey);margin:0 0 10px}
+.hint{font-size:14px;color:var(--grey);margin:0 0 10px}
 .scroll{overflow-x:auto;margin-bottom:8px}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th{font-size:12px;color:var(--grey);font-weight:600;text-align:right;padding:4px 6px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
@@ -93,7 +93,7 @@ summary{cursor:pointer;font-weight:800;font-stretch:112%;font-size:20px;min-heig
 .kpi{padding:8px 10px 10px 0}
 .kpi b{display:block;white-space:nowrap;font-size:clamp(19px,2vw,25px);font-stretch:112%;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
 .kpi b i{font-style:normal;font-size:14px;font-weight:600}
-.kpi small{color:var(--grey);font-size:13px}
+.kpi small{color:var(--grey);font-size:14px}
 .kpi.mal b{color:var(--red)}
 .guia{margin:14px 0 0;border-top:3px solid var(--ink)}
 .guia .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 28px;padding:6px 0 14px}
@@ -104,7 +104,9 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 </style>
 </head>
 <body>
-<div class="sitebar"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../circulo-de-mohr/" aria-current=page>Mohr</a><a href="../tablas-vapor-agua/">Vapor</a><a href="../ciclo-refrigeracion-r134a/">R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos<span class="largo"> de aire</span></a></nav></div></div>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<div class="sitebar" role="banner"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../circulo-de-mohr/" aria-current=page>Mohr</a><a href="../tablas-vapor-agua/">Vapor</a><a href="../ciclo-refrigeracion-r134a/">R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos<span class="largo"> de aire</span></a></nav></div></div>
+<main id="contenido">
 <header><div class="wrap">
   <h1>Círculo de Mohr y tensiones principales <span>paso a paso</span></h1>
   <p class="sub">Escribe el estado de tensiones de un punto y obtén las tensiones y direcciones principales, el cortante máximo, el elemento girado y los criterios de Tresca y von Mises, con el círculo dibujado y la resolución paso a paso. Arrastra sobre el círculo para girar el elemento. También tienes la <a href="../calculadora-vigas/">calculadora de vigas</a> y la <a href="../calculadora-celosias/">de celosías</a>.</p>
@@ -115,14 +117,14 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
   <summary>Cómo usar la calculadora del círculo de Mohr, paso a paso</summary>
   <ol>
     <li><b>Elige el tipo de estado</b>«Tensión plana» si solo hay tensiones en el plano xy, como en la superficie de una pieza. «Triaxial (3D)» si conoces las seis componentes.</li>
-    <li><b>Escribe las tensiones</b>Tracción positiva y compresión negativa. τ<sub>xy</sub> es positiva si en la cara derecha del elemento va hacia arriba. Puedes usar coma o punto decimal.</li>
+    <li><b>Escribe las tensiones</b>Tracción positiva y compresión negativa. <span data-tex="\tau _{xy}">τ<sub>xy</sub></span> es positiva si en la cara derecha del elemento va hacia arriba. Puedes usar coma o punto decimal.</li>
     <li><b>Elige el eje τ como en clase</b>Positivo hacia abajo o hacia arriba. Los resultados son los mismos; cambia solo el dibujo.</li>
     <li><b>Gira el elemento</b>Escribe θ, mueve la barra o arrastra el punto X′ sobre el círculo. También puedes pulsar una fila de la tabla «Planos» para ir a ese plano.</li>
-    <li><b>Lee los resultados</b>Arriba están las tensiones principales, el ángulo θ<sub>p1</sub>, el cortante máximo y la tensión de von Mises. Si escribes el límite elástico, sale el coeficiente de seguridad.</li>
-    <li><b>Mira los tres círculos</b>En tensión plana también cuenta σ<sub>z</sub> = 0: el cortante máximo absoluto puede ser mayor que el del plano xy.</li>
+    <li><b>Lee los resultados</b>Arriba están las tensiones principales, el ángulo <span data-tex="\theta _{p1}">θ<sub>p1</sub></span>, el cortante máximo y la tensión de von Mises. Si escribes el límite elástico, sale el coeficiente de seguridad.</li>
+    <li><b>Mira los tres círculos</b>En tensión plana también cuenta <span data-tex="\sigma _{z} = 0">σ<sub>z</sub> = 0</span>: el cortante máximo absoluto puede ser mayor que el del plano xy.</li>
     <li><b>Sigue la resolución</b>Está completa al final. «Copiar LaTeX» se lleva las ecuaciones, «Descargar PDF» genera un informe con todo y «Copiar enlace» crea un enlace que abre este mismo problema.</li>
   </ol>
-  <p class="uso-nota">Los ángulos en el círculo son el doble que en el elemento. Si prefieres verlo ya relleno, pulsa «Probar con un ejemplo». Tus datos se guardan solos en este navegador.</p>
+  <p class="uso-nota">Los ángulos en el círculo son el doble que en el elemento. Si prefieres verlo ya relleno, pulsa «Probar con un ejemplo». Tus datos se guardan solos en este navegador. Con Ctrl+Z deshaces el último cambio y con Ctrl+Y lo rehaces; en el móvil, con los botones de las flechas.</p>
 </details></div>
 <div class="wrap"><details class="guia" id="guia">
   <summary>Glosario: qué significa cada opción y cada resultado</summary>
@@ -130,33 +132,33 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
   <div>
     <h3>Estado de tensiones</h3>
     <dl>
-      <dt>Tensión plana</dt><dd>Solo hay tensiones en el plano xy: σ<sub>z</sub> = τ<sub>xz</sub> = τ<sub>yz</sub> = 0. Es el caso de chapas, paredes delgadas de depósitos, la superficie libre de una pieza o un punto de una viga (σ<sub>x</sub> de la flexión y τ<sub>xy</sub> del cortante o la torsión).</dd>
-      <dt>Triaxial (3D)</dt><dd>Las seis componentes del tensor. Salen tres tensiones principales σ<sub>1</sub> ≥ σ<sub>2</sub> ≥ σ<sub>3</sub>, tres direcciones perpendiculares entre sí y tres círculos de Mohr.</dd>
-      <dt>Signos</dt><dd>σ &gt; 0 es tracción y σ &lt; 0 compresión. τ<sub>xy</sub> &gt; 0 si en la cara de normal +x actúa hacia +y. Es el convenio de la mayoría de los libros.</dd>
+      <dt>Tensión plana</dt><dd>Solo hay tensiones en el plano xy: <span data-tex="\sigma _{z} = \tau _{xz} = \tau _{yz} = 0">σ<sub>z</sub> = τ<sub>xz</sub> = τ<sub>yz</sub> = 0</span>. Es el caso de chapas, paredes delgadas de depósitos, la superficie libre de una pieza o un punto de una viga (<span data-tex="\sigma _{x}">σ<sub>x</sub></span> de la flexión y <span data-tex="\tau _{xy}">τ<sub>xy</sub></span> del cortante o la torsión).</dd>
+      <dt>Triaxial (3D)</dt><dd>Las seis componentes del tensor. Salen tres tensiones principales <span data-tex="\sigma _{1} \ge \sigma _{2} \ge \sigma _{3}">σ<sub>1</sub> ≥ σ<sub>2</sub> ≥ σ<sub>3</sub></span>, tres direcciones perpendiculares entre sí y tres círculos de Mohr.</dd>
+      <dt>Signos</dt><dd><span data-tex="\sigma &gt; 0">σ &gt; 0</span> es tracción y <span data-tex="\sigma &lt; 0">σ &lt; 0</span> compresión. <span data-tex="\tau _{xy} &gt; 0">τ<sub>xy</sub> &gt; 0</span> si en la cara de normal +x actúa hacia +y. Es el convenio de la mayoría de los libros.</dd>
       <dt>θ · giro del elemento</dt><dd>Ángulo entre el eje x y el eje x′ del elemento girado, positivo en sentido antihorario. Puedes escribirlo, moverlo con la barra, arrastrar el punto X′ sobre el círculo o pulsar una fila de la tabla de planos.</dd>
       <dt>Convenio del eje τ</dt><dd>Con τ positivo hacia abajo (Hibbeler, Gere, Beer) el giro 2θ en el círculo va en el mismo sentido que el giro θ del elemento, que es lo más cómodo. Con τ hacia arriba el dibujo sale reflejado y el sentido se invierte. Los resultados numéricos son los mismos. <span>Beer lo enuncia como «el cortante que hace girar el elemento en sentido horario se dibuja arriba», que da el mismo dibujo.</span></dd>
-      <dt>Unidades</dt><dd>Todas las tensiones en la unidad elegida (también f<sub>y</sub>). Cambiar la unidad solo cambia la etiqueta, no convierte los números.</dd>
-      <dt>Normal n (3D, opcional)</dt><dd>Tres números proporcionales a los cosenos directores del plano que quieres estudiar: (1, 1, 1) es el plano octaédrico. Da σ<sub>n</sub> y τ<sub>n</sub> en ese plano y lo marca en el diagrama.</dd>
-      <dt>f<sub>y</sub> · límite elástico (opcional)</dt><dd>Para el coeficiente de seguridad. Acero S235: 235 MPa, S275: 275, S355: 355; aluminio 6061-T6: unos 275 MPa.</dd>
+      <dt>Unidades</dt><dd>Todas las tensiones en la unidad elegida (también <span data-tex="f_{y}">f<sub>y</sub></span>). Cambiar la unidad solo cambia la etiqueta, no convierte los números.</dd>
+      <dt>Normal n (3D, opcional)</dt><dd>Tres números proporcionales a los cosenos directores del plano que quieres estudiar: (1, 1, 1) es el plano octaédrico. Da <span data-tex="\sigma _{n}">σ<sub>n</sub></span> y <span data-tex="\tau _{n}">τ<sub>n</sub></span> en ese plano y lo marca en el diagrama.</dd>
+      <dt><span data-tex="f_{y}">f<sub>y</sub></span> · límite elástico (opcional)</dt><dd>Para el coeficiente de seguridad. Acero S235: 235 MPa, S275: 275, S355: 355; aluminio 6061-T6: unos 275 MPa.</dd>
     </dl>
   </div>
   <div>
     <h3>Resultados</h3>
     <dl>
-      <dt>C y R</dt><dd>Centro C = (σ<sub>x</sub> + σ<sub>y</sub>)/2 y radio R = √(((σ<sub>x</sub> − σ<sub>y</sub>)/2)² + τ<sub>xy</sub>²). Cada punto del círculo es una cara del elemento: X es la cara x y Y la cara y, en los extremos de un diámetro.</dd>
-      <dt>Tensiones principales σ<sub>1</sub>, σ<sub>2</sub></dt><dd>La mayor y la menor tensión normal en el plano, C ± R. En esas caras no hay cortante. θ<sub>p1</sub> es el giro que lleva la cara x a σ<sub>1</sub>.</dd>
-      <dt>Cortante máximo en el plano</dt><dd>τ<sub>máx</sub> = R, en caras a 45° de las principales, donde la tensión normal vale C.</dd>
-      <dt>Cortante máximo absoluto</dt><dd>(σ<sub>máx</sub> − σ<sub>mín</sub>)/2 contando también σ<sub>z</sub> = 0. Si σ<sub>1</sub> y σ<sub>2</sub> tienen el mismo signo (por ejemplo, un depósito a presión) es mayor que R y actúa en un plano inclinado respecto a z. Es un error típico de examen olvidarlo.</dd>
+      <dt>C y R</dt><dd>Centro <span data-tex="C = \dfrac{\sigma _{x} + \sigma _{y}}{2}">C = (σ<sub>x</sub> + σ<sub>y</sub>)/2</span> y radio <span data-tex="R = \sqrt{\left(\dfrac{\sigma _{x} - \sigma _{y}}{2}\right)^2 + \tau _{xy}^2}">R = √(((σ<sub>x</sub> − σ<sub>y</sub>)/2)² + τ<sub>xy</sub>²)</span>. Cada punto del círculo es una cara del elemento: X es la cara x y Y la cara y, en los extremos de un diámetro.</dd>
+      <dt>Tensiones principales <span data-tex="\sigma _{1}">σ<sub>1</sub></span>, <span data-tex="\sigma _{2}">σ<sub>2</sub></span></dt><dd>La mayor y la menor tensión normal en el plano, C ± R. En esas caras no hay cortante. <span data-tex="\theta _{p1}">θ<sub>p1</sub></span> es el giro que lleva la cara x a <span data-tex="\sigma _{1}">σ<sub>1</sub></span>.</dd>
+      <dt>Cortante máximo en el plano</dt><dd><span data-tex="\tau _{\text{máx}} = R">τ<sub>máx</sub> = R</span>, en caras a 45° de las principales, donde la tensión normal vale C.</dd>
+      <dt>Cortante máximo absoluto</dt><dd><span data-tex="\dfrac{\sigma _{\text{máx}} - \sigma _{\text{mín}}}{2}">(σ<sub>máx</sub> − σ<sub>mín</sub>)/2</span> contando también <span data-tex="\sigma _{z} = 0">σ<sub>z</sub> = 0</span>. Si <span data-tex="\sigma _{1}">σ<sub>1</sub></span> y <span data-tex="\sigma _{2}">σ<sub>2</sub></span> tienen el mismo signo (por ejemplo, un depósito a presión) es mayor que R y actúa en un plano inclinado respecto a z. Es un error típico de examen olvidarlo.</dd>
       <dt>Tres círculos</dt><dd>Cada pareja de tensiones principales da un círculo. Todos los planos posibles del punto caen en la zona entre el círculo grande y los dos pequeños.</dd>
-      <dt>Tresca y von Mises</dt><dd>Tensiones equivalentes que se comparan con f<sub>y</sub>: σ<sub>Tresca</sub> = σ<sub>máx</sub> − σ<sub>mín</sub> y σ<sub>VM</sub> = √(½[(σ<sub>1</sub>−σ<sub>2</sub>)² + (σ<sub>2</sub>−σ<sub>3</sub>)² + (σ<sub>3</sub>−σ<sub>1</sub>)²]). El coeficiente de seguridad es n = f<sub>y</sub>/σ<sub>eq</sub>. Valen para materiales dúctiles; para frágiles (fundición, hormigón) se usan otros criterios.</dd>
-      <dt>Método trigonométrico (3D)</dt><dd>Resuelve la cúbica σ³ − I<sub>1</sub>σ² + I<sub>2</sub>σ − I<sub>3</sub> = 0 sin tantear, con los invariantes del desviador J<sub>2</sub> y J<sub>3</sub>.</dd>
+      <dt>Tresca y von Mises</dt><dd>Tensiones equivalentes que se comparan con <span data-tex="f_{y}">f<sub>y</sub></span>: <span data-tex="\sigma _{\text{Tresca}} = \sigma _{\text{máx}} - \sigma _{\text{mín}}">σ<sub>Tresca</sub> = σ<sub>máx</sub> − σ<sub>mín</sub></span> y <span data-tex="\sigma _{\text{VM}} = \sqrt{\tfrac{1}{2}[(\sigma _{1}-\sigma _{2})^2 + (\sigma _{2}-\sigma _{3})^2 + (\sigma _{3}-\sigma _{1})^2]}">σ<sub>VM</sub> = √(½[(σ<sub>1</sub>−σ<sub>2</sub>)² + (σ<sub>2</sub>−σ<sub>3</sub>)² + (σ<sub>3</sub>−σ<sub>1</sub>)²])</span>. El coeficiente de seguridad es <span data-tex="n = f_{y}/\sigma _{eq}">n = f<sub>y</sub>/σ<sub>eq</sub></span>. Valen para materiales dúctiles; para frágiles (fundición, hormigón) se usan otros criterios.</dd>
+      <dt>Método trigonométrico (3D)</dt><dd>Resuelve la cúbica <span data-tex="\sigma^3 - I_1 \sigma^2 + I_2 \sigma - I_3 = 0">σ³ − I<sub>1</sub>σ² + I<sub>2</sub>σ − I<sub>3</sub> = 0</span> sin tantear, con los invariantes del desviador <span data-tex="J_{2}">J<sub>2</sub></span> y <span data-tex="J_{3}">J<sub>3</sub></span>.</dd>
       <dt>Elemento</dt><dd>Las flechas salen de la cara si la tensión es de tracción y entran si es de compresión; su largo es proporcional al valor. Las de cortante van a lo largo de la cara.</dd>
     </dl>
   </div>
   </div>
 </details></div>
 
-<div class="wrap"><main class="movil">
+<div class="wrap"><div class="calc movil">
   <section aria-label="Datos">
     <h2>Estado de tensiones</h2>
     <div class="modos" role="group" aria-label="Tipo de estado">
@@ -238,38 +240,39 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
       <div class="pasos" id="pasos"></div>
     </details>
   </section>
-</main></div>
+</div></div>
 <section class="teoria" id="teoria"><div>
 <h2>Cómo se construye el círculo de Mohr y se sacan las tensiones principales</h2>
-<p>Al girar el elemento de un punto cambian las tensiones de sus caras, aunque el estado es el mismo. El círculo de Mohr reúne en un dibujo las tensiones de todas las caras posibles: cada punto del círculo es una cara, con su tensión normal σ y su cortante τ.</p>
+<p>Al girar el elemento de un punto cambian las tensiones de sus caras, aunque el estado es el mismo. El círculo de Mohr reúne en un dibujo las tensiones de todas las caras posibles: cada punto del círculo es una cara, con su tensión normal <span data-tex="\sigma">σ</span> y su cortante <span data-tex="\tau">τ</span>.</p>
 <h3>1. Tensiones en una cara girada un ángulo θ</h3>
-<p>Con θ antihorario desde el eje x, el equilibrio de una cuña da:</p>
+<p>Con <span data-tex="\theta">θ</span> antihorario desde el eje <span data-tex="x">x</span>, el equilibrio de una cuña da:</p>
 <div class="ec" data-tex="\begin{aligned}\sigma_{x'} &= \frac{\sigma_x + \sigma_y}{2} + \frac{\sigma_x - \sigma_y}{2}\cos 2\theta + \tau_{xy}\sin 2\theta\\ \tau_{x'y'} &= -\frac{\sigma_x - \sigma_y}{2}\sin 2\theta + \tau_{xy}\cos 2\theta\end{aligned}">σx′ = (σx + σy)/2 + (σx − σy)/2·cos 2θ + τxy·sen 2θ;  τx′y′ = −(σx − σy)/2·sen 2θ + τxy·cos 2θ</div>
 <h3>2. Centro y radio</h3>
-<p>Al eliminar θ queda la ecuación de una circunferencia con el centro en el eje σ:</p>
+<p>Al eliminar <span data-tex="\theta">θ</span> queda la ecuación de una circunferencia con el centro en el eje <span data-tex="\sigma">σ</span>:</p>
 <div class="ec" data-tex="C = \frac{\sigma_x + \sigma_y}{2} \qquad R = \sqrt{\left(\frac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}">C = (σx + σy)/2;  R = √(((σx − σy)/2)² + τxy²)</div>
-<p>Para dibujarla basta marcar X (σ<sub>x</sub>, τ<sub>xy</sub>) e Y (σ<sub>y</sub>, −τ<sub>xy</sub>): el segmento XY es un diámetro.</p>
+<p>Para dibujarla basta marcar <span data-tex="X(\sigma_x,\; \tau_{xy})">X(σ<sub>x</sub>, τ<sub>xy</sub>)</span> e <span data-tex="Y(\sigma_y,\; -\tau_{xy})">Y(σ<sub>y</sub>, − τ<sub>xy</sub>)</span>: el segmento <span data-tex="XY">XY</span> es un diámetro.</p>
 <h3>3. Tensiones principales y cortante máximo</h3>
 <div class="ec" data-tex="\sigma_{1,2} = C \pm R \qquad \tan 2\theta_p = \frac{2\,\tau_{xy}}{\sigma_x - \sigma_y} \qquad \tau_{\text{máx}} = R">σ1,2 = C ± R;  tan 2θp = 2·τxy/(σx − σy);  τmáx = R</div>
-<p>En las caras principales no hay cortante. Las de cortante máximo están a 45° de ellas. Con tensión plana hay que comparar R con σ<sub>1</sub>/2 y |σ<sub>2</sub>|/2, porque la tercera tensión principal es cero.</p>
+<p>En las caras principales no hay cortante. Las de cortante máximo están a 45° de ellas. Con tensión plana hay que comparar <span data-tex="R">R</span> con <span data-tex="\sigma_1/2">σ<sub>1</sub>/2</span> y <span data-tex="|\sigma_2|/2">|σ<sub>2</sub>|/2</span>, porque la tercera tensión principal es cero.</p>
 <h3>4. Criterios de fallo para materiales dúctiles</h3>
-<div class="ec" data-tex="\sigma_{VM} = \sqrt{\sigma_1^2 - \sigma_1\sigma_2 + \sigma_2^2} \qquad \sigma_{Tresca} = \sigma_{\text{máx}} - \sigma_{\text{mín}} \qquad n = \frac{f_y}{\sigma_{eq}}">σVM = √(σ1² − σ1·σ2 + σ2²);  σTresca = σmáx − σmín;  n = fy/σeq</div>
+<div class="ec" data-tex="\sigma_{VM} = \sqrt{\sigma_1^2 - \sigma_1\sigma_2 + \sigma_2^2} \qquad \sigma_{\text{Tresca}} = \sigma_{\text{máx}} - \sigma_{\text{mín}} \qquad n = \frac{f_y}{\sigma_{eq}}">σVM = √(σ1² − σ1·σ2 + σ2²);  σTresca = σmáx − σmín;  n = fy/σeq</div>
 
 <h3>Ejemplo resuelto: tensión plana con giro de 30°</h3>
-<p>Un punto tiene σ<sub>x</sub> = −20 MPa, σ<sub>y</sub> = 90 MPa y τ<sub>xy</sub> = 60 MPa. Se piden las tensiones principales, el cortante máximo y las tensiones en una cara girada 30°. Es el ejemplo del botón «Probar con un ejemplo».</p>
+<p>Un punto tiene <span data-tex="\sigma_x = -20\,\text{MPa}">σ<sub>x</sub> = −20 MPa</span>, <span data-tex="\sigma_y = 90\,\text{MPa}">σ<sub>y</sub> = 90 MPa</span> y <span data-tex="\tau_{xy} = 60\,\text{MPa}">τ<sub>xy</sub> = 60 MPa</span>. Se piden las tensiones principales, el cortante máximo y las tensiones en una cara girada 30°. Es el ejemplo del botón «Probar con un ejemplo».</p>
 <ol>
-<li><b>Centro:</b> C = (−20 + 90)/2 = 35 MPa.</li>
-<li><b>Radio:</b> R = √((−55)² + 60²) = 81,39 MPa.</li>
-<li><b>Tensiones principales:</b> σ<sub>1</sub> = 35 + 81,39 = 116,39 MPa y σ<sub>2</sub> = 35 − 81,39 = −46,39 MPa.</li>
-<li><b>Direcciones:</b> tan 2θ<sub>p</sub> = 2 · 60/(−20 − 90) = −1,091, que da θ<sub>p</sub> = −23,7° y 66,3°. Al sustituir, σ<sub>1</sub> corresponde a 66,3°.</li>
-<li><b>Cortante máximo:</b> τ<sub>máx</sub> = R = 81,39 MPa, a 45° de las principales y con tensión normal de 35 MPa. Como σ<sub>1</sub> y σ<sub>2</sub> tienen signos distintos, también es el absoluto.</li>
-<li><b>Cara girada 30°:</b> σ<sub>x′</sub> = 35 − 55 · cos 60° + 60 · sen 60° = 59,46 MPa y τ<sub>x′y′</sub> = 55 · sen 60° + 60 · cos 60° = 77,63 MPa.</li>
-<li><b>Von Mises:</b> σ<sub>VM</sub> = √(116,39² + 116,39 · 46,39 + 46,39²) = 145,3 MPa.</li>
+<li><b>Centro:</b> <div class="ec" data-tex="C = \frac{\sigma_x + \sigma_y}{2} = \frac{-20 + 90}{2} = 35\,\text{MPa}">C = (σ<sub>x</sub> + σ<sub>y</sub>)/2 = (−20 + 90)/2 = 35 MPa</div></li>
+<li><b>Radio:</b> <div class="ec" data-tex="R = \sqrt{\left(\frac{-20 - 90}{2}\right)^2 + 60^2} = \sqrt{(-55)^2 + 60^2} = 81{,}39\,\text{MPa}">R = √(((−20 − 90)/2)<sup>2</sup> + 60<sup>2</sup>) = √((−55)<sup>2</sup> + 60<sup>2</sup>) = 81,39 MPa</div></li>
+<li><b>Tensiones principales:</b> <div class="ec" data-tex="\sigma_1 = C + R = 35 + 81{,}39 = 116{,}39\,\text{MPa}">σ<sub>1</sub> = C + R = 35 + 81,39 = 116,39 MPa</div> <div class="ec" data-tex="\sigma_2 = C - R = 35 - 81{,}39 = -46{,}39\,\text{MPa}">σ<sub>2</sub> = C − R = 35 − 81,39 = −46,39 MPa</div></li>
+<li><b>Direcciones:</b> <div class="ec" data-tex="\tan 2\theta_p = \frac{2 \cdot 60}{-20 - 90} = -1{,}091">tan 2θ<sub>p</sub> = (2 ·60)/(−20 − 90) = −1,091</div> Sale <span data-tex="\theta_p = -23{,}7°">θ<sub>p</sub> = −23,7°</span> y <span data-tex="\theta_p = 66{,}3°">θ<sub>p</sub> = 66,3°</span>. Al sustituir, <span data-tex="\sigma_1">σ<sub>1</sub></span> corresponde a <span data-tex="66{,}3°">66,3°</span>.</li>
+<li><b>Cortante máximo:</b> <div class="ec" data-tex="\tau_{\text{máx}} = R = 81{,}39\,\text{MPa}">τ<sub>máx</sub> = R = 81,39 MPa</div> Está a 45° de las principales y con tensión normal de 35 MPa. Como <span data-tex="\sigma_1">σ<sub>1</sub></span> y <span data-tex="\sigma_2">σ<sub>2</sub></span> tienen signos distintos, también es el absoluto.</li>
+<li><b>Cara girada 30°:</b> <div class="ec" data-tex="\sigma_{x'} = 35 - 55 \cos 60° + 60 \sin 60° = 59{,}46\,\text{MPa}">σ<sub>x′</sub> = 35 − 55 cos 60° + 60 sen 60° = 59,46 MPa</div> <div class="ec" data-tex="\tau_{x'y'} = 55 \sin 60° + 60 \cos 60° = 77{,}63\,\text{MPa}">τ<sub>x′y′</sub> = 55 sen 60° + 60 cos 60° = 77,63 MPa</div></li>
+<li><b>Von Mises:</b> <div class="ec" data-tex="\sigma_{VM} = \sqrt{116{,}39^2 + 116{,}39 \cdot 46{,}39 + 46{,}39^2} = 145{,}3\,\text{MPa}">σ<sub>VM</sub> = √(116,39<sup>2</sup> + 116,39 ·46,39 + 46,39<sup>2</sup>) = 145,3 MPa</div></li>
 </ol>
 <p class="autor">Hecha por Alejandro Martín, estudiante de ingeniería mecánica, con los mismos pasos que se piden en los exámenes. Si ves un error o echas en falta algo, escribe a <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>. <a href="../#sobre">Sobre el proyecto</a></p>
 </div></section>
 <footer><div class="wrap">Material elástico, lineal e isótropo en un punto. Ángulos positivos en sentido antihorario desde el eje x. Comprueba siempre con tus apuntes, que algunos libros usan otros convenios de signos.</div></footer>
-<div class="sitepie"><div class="wrap">Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <a href="../">Más calculadoras</a> · <a href="../legal/">Aviso legal y privacidad</a></div></div>
+</main>
+<div class="sitepie" role="contentinfo"><div class="wrap">Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <a href="../">Más calculadoras</a> · <a href="../legal/">Aviso legal y privacidad</a></div></div>
 
 
 <script src="../comun/katex/katex.min.js"></script>

@@ -29,12 +29,13 @@ th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertic
 th{font-weight:700}
 code{font-size:.92em}
 button.borrar{font:inherit;font-weight:700;color:var(--bg);background:var(--ink);border:0;padding:9px 14px;cursor:pointer}
-button.borrar:hover{background:var(--red)}
+button.borrar:hover{background:#e4002b;color:#fff}
 </style>
 </head>
 <body>
-<div class="sitebar"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../circulo-de-mohr/">Mohr</a><a href="../tablas-vapor-agua/">Vapor</a><a href="../ciclo-refrigeracion-r134a/">R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos<span class="largo"> de aire</span></a></nav></div></div>
-<main class="wrap">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<div class="sitebar" role="banner"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../circulo-de-mohr/">Mohr</a><a href="../tablas-vapor-agua/">Vapor</a><a href="../ciclo-refrigeracion-r134a/">R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos<span class="largo"> de aire</span></a></nav></div></div>
+<main class="wrap" id="contenido">
 <h1>Aviso legal y privacidad</h1>
 <p class="upd">Última actualización: 22 de diciembre de 2026.</p>
 <ul class="toc"><li><a href="#aviso">Aviso legal</a></li><li><a href="#privacidad">Privacidad</a></li><li><a href="#almacenamiento">Cookies y almacenamiento local</a></li></ul>
@@ -103,7 +104,7 @@ button.borrar:hover{background:var(--red)}
 <p><button type="button" class="borrar" id="borrar">Borrar los datos guardados en este navegador</button> <span id="borrado" role="status"></span></p>
 <p>Si en el futuro el sitio incorpora analítica o publicidad, esta página se actualizará y se pedirá tu consentimiento antes de activarlas.</p>
 </main>
-<div class="sitepie"><div class="wrap">Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <a href="../">Más calculadoras</a> · <a href="./">Aviso legal y privacidad</a></div></div>
+<div class="sitepie" role="contentinfo"><div class="wrap">Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <a href="../">Más calculadoras</a> · <a href="./">Aviso legal y privacidad</a></div></div>
 <script>
 document.getElementById('borrar').addEventListener('click', function () {
   try { ['tema', 'vigas-v1', 'cerchas-v1', 'mohr-v1', 'aire-v1', 'vapor-v1', 'r134a-v1'].forEach(function (k) { localStorage.removeItem(k); localStorage.removeItem(k + '-previo'); }); } catch (_) {}

@@ -345,7 +345,7 @@ const celRef = (r, i) => `<td><label for="r${i}-b">${r.par === 'pis' ? 'desde es
 function pintarTabla() {
   const ops = Object.entries(PARES).map(([k, p]) => `<option value="${k}">${p.n}</option>`).join('');
   const cel = (k, i, c, v) => `<td><label for="r${i}-${c}">${k}${unidad(k) ? ' (' + unidad(k) + ')' : ''}</label><input id="r${i}-${c}" data-i="${i}" data-c="${c}" type="text" inputmode="decimal" value="${esc(v)}"></td>`;
-  $('ted').innerHTML = '<tr><th>Nº</th><th>Datos</th><th>Dato 1</th><th>Dato 2</th><th></th></tr>' + state.rows.map((r, i) => {
+  $('ted').innerHTML = '<tr><th>Nº</th><th>Datos</th><th>Dato 1</th><th>Dato 2</th><th><span class="oculto">Quitar</span></th></tr>' + state.rows.map((r, i) => {
     const P = PARES[r.par];
     return `<tr><td>${i + 1}</td><td class="par"><label for="r${i}-par">Par</label><select id="r${i}-par" data-i="${i}" data-c="par">${ops.replace(`value="${r.par}"`, `value="${r.par}" selected`)}</select></td>${cel(P.a, i, 'a', r.a)}${P.base ? celRef(r, i) : cel(P.b, i, 'b', r.b)}<td><button class="del" type="button" data-del="${i}" aria-label="Quitar estado ${i + 1}">×</button></td></tr><tr class="rerr" id="err${i}" hidden><td></td><td colspan="4"></td></tr>`;
   }).join('');
@@ -814,7 +814,7 @@ function start(d) {
 }
 window.claude?.hot?.snapshot?.(() => state);
 function probarEjemplo() { const e = $('ej'); e.value = 'rankine'; e.dispatchEvent(new Event('change')); }
-$('probar').addEventListener('click', () => { probarEjemplo(); document.querySelector('main').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+$('probar').addEventListener('click', () => { probarEjemplo(); document.querySelector('.calc').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
 if (/[?&]ejemplo\b/.test(location.search)) setTimeout(probarEjemplo, 80);
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }

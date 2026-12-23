@@ -31,10 +31,10 @@ header{border-top:10px solid var(--ink);padding:22px 0 10px}
 h1{font-size:clamp(32px,5.5vw,52px);line-height:1.05;margin:0;font-stretch:112%;font-weight:800;letter-spacing:-.01em}
 h1 span{color:var(--red)}
 .sub{color:var(--grey);margin:8px 0 0;max-width:62ch}
-main{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
-@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.calc{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
 h2{font-size:20px;font-stretch:112%;font-weight:800;margin:0 0 10px;border-top:3px solid var(--ink);padding-top:8px}
-label{display:block;font-size:13px;color:var(--grey);margin-bottom:3px}
+label{display:block;font-size:14px;color:var(--grey);margin-bottom:3px}
 input,select,button{font:inherit;font-size:16px;color:var(--ink)}
 input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);background:var(--bg);border-radius:0}
 input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
@@ -54,14 +54,14 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outli
 .add button{flex:1 1 90px;min-height:44px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 8px}
 .add button:hover{background:var(--ink);color:var(--bg)}
 .secprev{border:1.5px solid var(--line);padding:8px 10px 10px;margin-bottom:12px}.secprev svg{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}#sec-props{text-align:center;font-size:14px;font-variant-numeric:tabular-nums}#sec-props b{font-weight:700}
-.hint{font-size:13px;color:var(--grey);margin:0 0 12px}
+.hint{font-size:14px;color:var(--grey);margin:0 0 12px}
 .err{border-left:4px solid var(--red);padding:8px 12px;background:var(--soft);margin-bottom:14px}
 .err p{margin:2px 0}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));column-gap:14px;border-top:3px solid var(--ink);margin-bottom:18px}
 .kpi{padding:10px 12px 12px 0}
 .kpi b{display:block;font-size:clamp(22px,2.4vw,28px);font-stretch:112%;font-weight:800;line-height:1.1}
 .kpi b i{font-style:normal;font-size:15px;font-weight:600}
-.kpi small{color:var(--grey);font-size:13px}
+.kpi small{color:var(--grey);font-size:14px}
 .kpi.main b{color:var(--red)}
 svg{display:block;width:100%;overflow:visible}
 svg text{font:12px Archivo,sans-serif;fill:var(--ink)}
@@ -78,7 +78,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 .eq .katex-display{margin:0;text-align:left}
 .eq .katex-display>.katex{text-align:left}
 .katex{font-size:1.05em}
-.pasos-bar{display:inline-flex;width:calc(100% - 26px);vertical-align:middle;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pasos-bar{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
 #copiar-tex{min-height:40px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 12px;font-size:14px}
 #copiar-tex:hover{background:var(--ink);color:var(--bg)}
 #tex-src{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;margin-top:8px}
@@ -92,7 +92,9 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 
 </head>
 <body>
-<div class="sitebar"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../calculadora-vigas/" aria-current=page>Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../circulo-de-mohr/">Mohr</a><a href="../tablas-vapor-agua/">Vapor</a><a href="../ciclo-refrigeracion-r134a/">R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos<span class="largo"> de aire</span></a></nav></div></div>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<div class="sitebar" role="banner"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../calculadora-vigas/" aria-current=page>Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../circulo-de-mohr/">Mohr</a><a href="../tablas-vapor-agua/">Vapor</a><a href="../ciclo-refrigeracion-r134a/">R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos<span class="largo"> de aire</span></a></nav></div></div>
+<main id="contenido">
 <header><div class="wrap">
   <h1>Calculadora de vigas: flecha, cortante y flector <span>paso a paso</span></h1>
   <p class="sub">Reacciones, diagramas de cortante y flector, momento máximo y flecha, con la resolución escrita como en un examen. Para estructuras de barras, usa la <a href="../calculadora-celosias/" style="color:var(--ink)">calculadora de celosías</a>.</p>
@@ -108,7 +110,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
     <li><b>Comprueba si cumple</b>Se comprueban la tensión normal (aprovechamiento η de hasta el 100 %), la tensión cortante y la flecha frente al límite que elijas.</li>
     <li><b>Sigue la resolución y llévatela</b>Al final está el cálculo completo. «Copiar LaTeX» copia las ecuaciones, «Descargar PDF» genera un informe con todo y «Copiar enlace» crea un enlace que abre este mismo problema.</li>
   </ol>
-  <p class="uso-nota">Tus datos se guardan en este navegador: al volver encontrarás la última viga que calculaste. Si prefieres verlo ya relleno, pulsa «Probar con un ejemplo».</p>
+  <p class="uso-nota">Tus datos se guardan en este navegador: al volver encontrarás la última viga que calculaste. Si prefieres verlo ya relleno, pulsa «Probar con un ejemplo». Con Ctrl+Z deshaces el último cambio y con Ctrl+Y lo rehaces; en el móvil, con los botones de las flechas.</p>
 </details></div>
 <div class="wrap"><details class="guia" id="guia">
   <summary>Glosario: qué significa cada opción y cada resultado</summary>
@@ -117,8 +119,8 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
     <h3>Tipo de viga y apoyos</h3>
     <dl>
       <dt>Biapoyada</dt><dd>Viga sobre dos apoyos. A es un apoyo fijo (impide subir, bajar y moverse en horizontal) y B un apoyo móvil o rodillo (solo impide el movimiento vertical). Es isostática: 3 reacciones, 3 ecuaciones.</dd>
-      <dt>Posición de A y B</dt><dd>Distancia de cada apoyo al extremo izquierdo. Si no están en los extremos, la parte que sobresale es un <b>voladizo</b>. Vacío significa A = 0 y B = L.</dd>
-      <dt>Voladizo</dt><dd>Viga con un solo extremo empotrado, que impide desplazamientos y giro (reacciones R<sub>A</sub>, H<sub>A</sub> y momento M<sub>A</sub>), y el otro libre. Puedes elegir si el empotramiento está a la izquierda o a la derecha.</dd>
+      <dt>Posición de A y B</dt><dd>Distancia de cada apoyo al extremo izquierdo. Si no están en los extremos, la parte que sobresale es un <b>voladizo</b>. Vacío significa <span data-tex="A = 0">A = 0</span> y <span data-tex="B = L">B = L</span>.</dd>
+      <dt>Voladizo</dt><dd>Viga con un solo extremo empotrado, que impide desplazamientos y giro (reacciones <span data-tex="R_{A}">R<sub>A</sub></span>, <span data-tex="H_{A}">H<sub>A</sub></span> y momento <span data-tex="M_{A}">M<sub>A</sub></span>), y el otro libre. Puedes elegir si el empotramiento está a la izquierda o a la derecha.</dd>
       <dt>Empotrada-apoyada</dt><dd>Un extremo empotrado (A) y un apoyo móvil (B) donde tú digas. Tiene una reacción más de las que da el equilibrio: es <b>hiperestática de grado 1</b>. La ecuación que falta sale de la deformada: la flecha en B es cero.</dd>
       <dt>Biempotrada</dt><dd>Los dos extremos empotrados. Hiperestática de grado 2 en vertical: se añaden las condiciones de giro y flecha nulos en ambos extremos. Si hay cargas inclinadas, el axil se reparte entre los dos empotramientos.</dd>
       <dt>Continua o con rótulas</dt><dd>Viga con los apoyos que quieras. Con más apoyos de los necesarios es hiperestática. Una <b>rótula</b> (viga Gerber) deja girar un trozo respecto al otro: ahí el flector es cero, lo que da una ecuación más. Si faltan apoyos, es un mecanismo y se avisa.</dd>
@@ -127,8 +129,8 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
     <h3>Cargas</h3>
     <dl>
       <dt>Carga puntual P</dt><dd>Fuerza concentrada en un punto x, en kN. Positiva hacia abajo.</dd>
-      <dt>Ángulo de la carga</dt><dd>Inclinación medida desde el eje de la viga. 90° es vertical; con menos de 90° empuja hacia la derecha y con más hacia la izquierda. Se descompone en P<sub>y</sub> = P·sen θ, que da cortante y flector, y P<sub>x</sub> = P·cos θ, que da esfuerzo axil.</dd>
-      <dt>Carga repartida q</dt><dd>Carga uniforme en kN/m entre dos posiciones. Para las reacciones se sustituye por su resultante q·(b − a), en el centro del tramo.</dd>
+      <dt>Ángulo de la carga</dt><dd>Inclinación medida desde el eje de la viga. 90° es vertical; con menos de 90° empuja hacia la derecha y con más hacia la izquierda. Se descompone en <span data-tex="P_{y} = P\cdot \sin \theta">P<sub>y</sub> = P·sen θ</span>, que da cortante y flector, y <span data-tex="P_{x} = P\cdot \cos \theta">P<sub>x</sub> = P·cos θ</span>, que da esfuerzo axil.</dd>
+      <dt>Carga repartida q</dt><dd>Carga uniforme en kN/m entre dos posiciones. Para las reacciones se sustituye por su resultante <span data-tex="q\cdot (b - a)">q·(b − a)</span>, en el centro del tramo.</dd>
       <dt>Carga triangular o trapezoidal</dt><dd>Repartida que varía en línea recta desde q inicial hasta q final. Con uno de los dos a cero es triangular. Su resultante es el área, y en un triángulo pasa a un tercio de la base desde el lado mayor.</dd>
       <dt>Momento</dt><dd>Par aplicado en un punto, en kN·m. Positivo en sentido antihorario. No cambia el cortante, pero produce un salto en el diagrama de flector.</dd>
     </dl>
@@ -137,25 +139,25 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
     <h3>Sección y material</h3>
     <dl>
       <dt>Material y E</dt><dd>E es el módulo de elasticidad (rigidez del material) en GPa: acero 210, aluminio 70, hormigón unos 30, madera C24 unos 11. Con «Otro» puedes escribirlo.</dd>
-      <dt>Límite elástico f<sub>y</sub> y γ<sub>M</sub></dt><dd>Tensión a partir de la cual el material deja de ser elástico (S235, S275 y S355 en acero; aleaciones 6063, 6061 y 6082 en aluminio; f<sub>m,k</sub> en madera). Se divide por el coeficiente parcial γ<sub>M</sub> (1,05 en acero) para obtener la resistencia de cálculo f<sub>yd</sub>. El hormigón armado no se comprueba así.</dd>
+      <dt>Límite elástico <span data-tex="f_{y}">f<sub>y</sub></span> y <span data-tex="\gamma _{M}">γ<sub>M</sub></span></dt><dd>Tensión a partir de la cual el material deja de ser elástico (S235, S275 y S355 en acero; aleaciones 6063, 6061 y 6082 en aluminio; <span data-tex="f_{m,k}">f<sub>m,k</sub></span> en madera). Se divide por el coeficiente parcial <span data-tex="\gamma _{M}">γ<sub>M</sub></span> (1,05 en acero) para obtener la resistencia de cálculo <span data-tex="f_{\text{yd}}">f<sub>yd</sub></span>. El hormigón armado no se comprueba así.</dd>
       <dt>Sección</dt><dd>Forma de la viga vista en corte. Con sus medidas en mm se calculan A, I y W. Los perfiles IPE (doble T estrecha), HEB y HEA (doble T ancha, normal y ligera) y UPN (en U) usan las medidas de catálogo.</dd>
       <dt>A · área</dt><dd>Superficie de la sección, en cm².</dd>
       <dt>I · momento de inercia</dt><dd>Mide cuánto se resiste la sección a doblarse, en cm⁴. Cuanto más material lejos del eje neutro, mayor I y menor flecha.</dd>
-      <dt>W · módulo resistente</dt><dd>W = I / y<sub>máx</sub>, en cm³. Relaciona el momento flector con la tensión máxima: σ = M / W.</dd>
+      <dt>W · módulo resistente</dt><dd><span data-tex="W = I / y_{\text{máx}}">W = I / y<sub>máx</sub></span>, en cm³. Relaciona el momento flector con la tensión máxima: <span data-tex="\sigma = M / W">σ = M / W</span>.</dd>
       <dt>G · eje neutro</dt><dd>Línea que pasa por el centro de gravedad de la sección, donde la tensión de flexión es cero.</dd>
     </dl>
     <h3>Resultados</h3>
     <dl>
-      <dt>R<sub>A</sub>, R<sub>B</sub>, H<sub>A</sub>, M<sub>A</sub></dt><dd>Reacciones de los apoyos: verticales (positivas hacia arriba), horizontal (positiva hacia la derecha) y momento del empotramiento (positivo antihorario).</dd>
+      <dt><span data-tex="R_{A}">R<sub>A</sub></span>, <span data-tex="R_{B}">R<sub>B</sub></span>, <span data-tex="H_{A}">H<sub>A</sub></span>, <span data-tex="M_{A}">M<sub>A</sub></span></dt><dd>Reacciones de los apoyos: verticales (positivas hacia arriba), horizontal (positiva hacia la derecha) y momento del empotramiento (positivo antihorario).</dd>
       <dt>Axil N(x)</dt><dd>Fuerza a lo largo de la viga. Positivo = tracción (la estira); negativo = compresión. Solo aparece si hay cargas inclinadas.</dd>
       <dt>Cortante V(x)</dt><dd>Suma de fuerzas verticales a la izquierda del corte (hacia arriba +). Salta en las cargas puntuales y baja en rampa bajo las repartidas.</dd>
-      <dt>Flector M(x)</dt><dd>Momento que dobla la viga. Positivo = tracción en la fibra inferior (viga «sonriente»). Su máximo está donde V = 0 o en una carga puntual o apoyo.</dd>
+      <dt>Flector M(x)</dt><dd>Momento que dobla la viga. Positivo = tracción en la fibra inferior (viga «sonriente»). Su máximo está donde <span data-tex="V = 0">V = 0</span> o en una carga puntual o apoyo.</dd>
       <dt>M máx y V máx</dt><dd>Mayor valor absoluto de cada diagrama y su posición. Se muestran con su signo.</dd>
-      <dt>σ máx</dt><dd>Tensión normal máxima, en MPa. Sin axil es la de flexión, σ = |M|<sub>máx</sub> / W; con cargas inclinadas se suma también el axil, σ = N/A ± M/W. Compárala con el límite elástico del material (por ejemplo 275 MPa en acero S275).</dd>
-      <dt>Aprovechamiento η</dt><dd>η = σ<sub>máx</sub> / f<sub>yd</sub>. Cumple si no pasa del 100 %. El coeficiente de seguridad n = f<sub>y</sub> / σ<sub>máx</sub> dice cuántas veces cabe la tensión en el límite elástico. <span>Las cargas se usan tal cual: para un estado límite último, mayóralas antes (1,35 permanentes, 1,50 variables).</span></dd>
-      <dt>τ máx</dt><dd>Tensión cortante máxima, τ = V·S / (I·b), casi siempre en el eje neutro. En metales se compara con f<sub>yd</sub>/√3 (von Mises) y en madera con su resistencia a cortante.</dd>
-      <dt>M<sub>B</sub>, H<sub>B</sub></dt><dd>Momento y reacción horizontal del empotramiento B en la viga biempotrada, con los mismos convenios que en A.</dd>
-      <dt>Flecha máx y deformada</dt><dd>Desplazamiento vertical máximo en mm, que se obtiene integrando EI·y'' = M(x). Se compara con la flecha admisible, por ejemplo L/300. <span>L es la distancia entre los apoyos de ese vano; en un voladizo se toma el doble de su longitud, como en el CTE. El CTE pide comprobarla con las cargas sin mayorar.</span></dd>
+      <dt>σ máx</dt><dd>Tensión normal máxima, en MPa. Sin axil es la de flexión, <span data-tex="\sigma = |M|_{\text{máx}} / W">σ = |M|<sub>máx</sub> / W</span>; con cargas inclinadas se suma también el axil, <span data-tex="\sigma = N/A \pm M/W">σ = N/A ± M/W</span>. Compárala con el límite elástico del material (por ejemplo 275 MPa en acero S275).</dd>
+      <dt>Aprovechamiento η</dt><dd><span data-tex="\eta = \sigma _{\text{máx}} / f_{\text{yd}}">η = σ<sub>máx</sub> / f<sub>yd</sub></span>. Cumple si no pasa del 100 %. El coeficiente de seguridad <span data-tex="n = f_{y} / \sigma _{\text{máx}}">n = f<sub>y</sub> / σ<sub>máx</sub></span> dice cuántas veces cabe la tensión en el límite elástico. <span>Las cargas se usan tal cual: para un estado límite último, mayóralas antes (1,35 permanentes, 1,50 variables).</span></dd>
+      <dt>τ máx</dt><dd>Tensión cortante máxima, <span data-tex="\tau = V\cdot S / (I\cdot b)">τ = V·S / (I·b)</span>, casi siempre en el eje neutro. En metales se compara con <span data-tex="f_{\text{yd}}/\sqrt{3}">f<sub>yd</sub>/√3</span> (von Mises) y en madera con su resistencia a cortante.</dd>
+      <dt><span data-tex="M_{B}">M<sub>B</sub></span>, <span data-tex="H_{B}">H<sub>B</sub></span></dt><dd>Momento y reacción horizontal del empotramiento B en la viga biempotrada, con los mismos convenios que en A.</dd>
+      <dt>Flecha máx y deformada</dt><dd>Desplazamiento vertical máximo en mm, que se obtiene integrando <span data-tex="E I\,y'' = M(x)">EI·y'' = M(x)</span>. Se compara con la flecha admisible, por ejemplo L/300. <span>L es la distancia entre los apoyos de ese vano; en un voladizo se toma el doble de su longitud, como en el CTE. El CTE pide comprobarla con las cargas sin mayorar.</span></dd>
       <dt>Resolución paso a paso</dt><dd>El cálculo completo en ecuaciones. Con «Copiar LaTeX» te llevas el código para tu documento.</dd>
       <dt>Descargar PDF</dt><dd>Informe en A4 con los datos, los resultados, los diagramas y la resolución completa, listo para entregar o imprimir.</dd>
     </dl>
@@ -164,7 +166,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 </details></div>
 
 
-<div class="wrap"><main class="movil">
+<div class="wrap"><div class="calc movil">
   <section aria-label="Datos de la viga">
     <h2>Datos</h2>
     <div class="seg tipos" role="group" aria-label="Tipo de viga">
@@ -233,18 +235,19 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
     <div class="acciones" id="acciones"></div>
     <div id="errores" class="antes"></div>
     <div class="kpis antes" id="kpis"></div>
-    <div class="fig antes"><h3>Viga y cargas</h3><svg id="sv-viga" height="150"></svg></div>
-    <div class="fig" id="fig-N" hidden><h3>Axil N(x) · kN <span style="font-weight:400;color:var(--grey)">(positivo: tracción)</span></h3><svg id="sv-N" height="110"></svg></div>
-    <div class="fig"><h3>Cortante V(x) · kN</h3><svg id="sv-V" height="150"></svg></div>
-    <div class="fig"><h3>Flector M(x) · kN·m <span style="font-weight:400;color:var(--grey)">(positivo: tracción abajo)</span></h3><svg id="sv-M" height="150"></svg></div>
-    <div class="fig" id="fig-y" hidden><h3>Deformada y(x) · mm</h3><svg id="sv-y" height="110"></svg></div>
+    <div class="fig antes"><h3>Viga y cargas</h3><svg id="sv-viga" role="img" aria-label="Dibujo de la viga con sus apoyos y cargas" height="150"></svg></div>
+    <div class="fig" id="fig-N" hidden><h3>Axil N(x) · kN <span style="font-weight:400;color:var(--grey)">(positivo: tracción)</span></h3><svg id="sv-N" role="img" aria-label="Diagrama de axiles" height="110"></svg></div>
+    <div class="fig"><h3>Cortante V(x) · kN</h3><svg id="sv-V" role="img" aria-label="Diagrama de cortantes" height="150"></svg></div>
+    <div class="fig"><h3>Flector M(x) · kN·m <span style="font-weight:400;color:var(--grey)">(positivo: tracción abajo)</span></h3><svg id="sv-M" role="img" aria-label="Diagrama de momentos flectores" height="150"></svg></div>
+    <div class="fig" id="fig-y" hidden><h3>Deformada y(x) · mm</h3><svg id="sv-y" role="img" aria-label="Deformada de la viga" height="110"></svg></div>
     <details id="det" open>
-      <summary><span class="pasos-bar">Resolución paso a paso <button type="button" id="copiar-tex">Copiar LaTeX</button></span></summary>
+      <summary>Resolución paso a paso</summary>
+      <div class="pasos-bar"><button type="button" id="copiar-tex">Copiar LaTeX</button></div>
       <textarea id="tex-src" hidden readonly aria-label="Código LaTeX"></textarea>
       <div class="pasos" id="pasos"></div>
     </details>
   </section>
-</main></div>
+</div></div>
 <section class="teoria" id="teoria"><div>
 <h2>Cómo se calcula una viga paso a paso: reacciones, flector y flecha</h2>
 <p>La calculadora sigue el mismo orden que en un examen de resistencia de materiales: primero las reacciones con el equilibrio estático, después las leyes de esfuerzos cortantes y momentos flectores, y por último la tensión normal y la flecha.</p>
@@ -255,34 +258,35 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 <h3>2. Cortante y momento flector</h3>
 <p>Con las cargas hacia abajo positivas, las leyes de esfuerzos cumplen:</p>
 <div class="ec" data-tex="\frac{dV}{dx} = -q(x) \qquad\qquad \frac{dM}{dx} = V(x)">dV/dx = −q(x);  dM/dx = V(x)</div>
-<p>Por eso el momento flector máximo está donde el cortante cambia de signo (V = 0), y bajo una carga puntual el cortante da un salto igual a la carga.</p>
+<p>Por eso el momento flector máximo está donde el cortante cambia de signo (<span data-tex="V = 0">V = 0</span>), y bajo una carga puntual el cortante da un salto igual a la carga.</p>
 <h3>3. Tensión normal y comprobación</h3>
-<div class="ec" data-tex="\sigma_{\max} = \frac{|M|_{\max}}{W} \;\le\; \frac{f_y}{\gamma_M}">σmáx = |M|máx / W ≤ fy / γM</div>
-<p>Si hay cargas inclinadas, aparece también un esfuerzo axil N y su tensión se suma a la de flexión:</p>
+<div class="ec" data-tex="\sigma_{\text{máx}} = \frac{|M|_{\text{máx}}}{W} \;\le\; \frac{f_y}{\gamma_M}">σmáx = |M|máx / W ≤ fy / γM</div>
+<p>Si hay cargas inclinadas, aparece también un esfuerzo axil <span data-tex="N">N</span> y su tensión se suma a la de flexión:</p>
 <div class="ec" data-tex="\sigma = \frac{N}{A} \pm \frac{M}{W}">σ = N/A ± M/W</div>
 <p>El cortante produce además una tensión tangencial, máxima en el eje neutro en las secciones habituales:</p>
-<div class="ec" data-tex="\tau_{\max} = \frac{|V|_{\max}\,S}{I\,b} \;\le\; \frac{f_y}{\sqrt{3}\,\gamma_M}">τmáx = |V|máx·S / (I·b) ≤ fy / (√3·γM)</div>
+<div class="ec" data-tex="\tau_{\text{máx}} = \frac{|V|_{\text{máx}}\,S}{I\,b} \;\le\; \frac{f_y}{\sqrt{3}\,\gamma_M}">τmáx = |V|máx·S / (I·b) ≤ fy / (√3·γM)</div>
 <h3>4. Flecha</h3>
 <p>Se integra dos veces la ecuación de la elástica y las constantes salen de las condiciones de apoyo (flecha nula en los apoyos y, en un empotramiento, también giro nulo):</p>
 <div class="ec" data-tex="E I \, y&#x27;&#x27;(x) = M(x)">E·I·y&#x27;&#x27;(x) = M(x)</div>
-<p>Para casos sencillos se usan las fórmulas de prontuario, por ejemplo en una viga biapoyada de luz L:</p>
-<div class="ec" data-tex="\delta_{\max} = \frac{5\,q\,L^4}{384\,E I}\ \text{(carga repartida)} \qquad \delta_{\max} = \frac{P\,L^3}{48\,E I}\ \text{(puntual en el centro)}">δmáx = 5qL⁴/(384EI) (carga repartida);  δmáx = PL³/(48EI) (puntual en el centro)</div>
+<p>Para casos sencillos se usan las fórmulas de prontuario, por ejemplo en una viga biapoyada de luz <span data-tex="L">L</span>:</p>
+<div class="ec" data-tex="\delta_{\text{máx}} = \frac{5\,q\,L^4}{384\,E I}\ \text{(carga repartida)} \qquad \delta_{\text{máx}} = \frac{P\,L^3}{48\,E I}\ \text{(puntual en el centro)}">δmáx = 5qL⁴/(384EI) (carga repartida);  δmáx = PL³/(48EI) (puntual en el centro)</div>
 
 <h3>Ejemplo resuelto: viga biapoyada con carga puntual y repartida</h3>
-<p>Viga biapoyada de 6 m, perfil IPE 300 de acero S275 (E = 210 GPa, I = 8356 cm⁴, W = 557,1 cm³), con una carga puntual de 10 kN a 2 m del apoyo A y una carga repartida de 5 kN/m en toda la luz. Es el ejemplo que carga el botón «Probar con un ejemplo».</p>
+<p>Viga biapoyada de 6 m, perfil IPE 300 de acero S275 (<span data-tex="E = 210\,\text{GPa}">E = 210 GPa</span>, <span data-tex="I = 8356\,\text{cm}^4">I = 8356 cm<sup>4</sup></span>, <span data-tex="W = 557{,}1\,\text{cm}^3">W = 557,1 cm<sup>3</sup></span>), con una carga puntual de 10 kN a 2 m del apoyo A y una carga repartida de 5 kN/m en toda la luz. Es el ejemplo que carga el botón «Probar con un ejemplo».</p>
 <ol>
-<li><b>Resultante de la repartida:</b> 5 · 6 = 30 kN, aplicada en x = 3 m.</li>
-<li><b>Momentos respecto a A:</b> R<sub>B</sub> · 6 = 10 · 2 + 30 · 3 = 110, así que R<sub>B</sub> = 18,33 kN.</li>
-<li><b>Fuerzas verticales:</b> R<sub>A</sub> = 10 + 30 − 18,33 = 21,67 kN.</li>
-<li><b>Cortante:</b> V(0) = 21,67 kN; justo antes de la puntual V = 21,67 − 5 · 2 = 11,67 kN, y justo después 1,67 kN. Se anula en x = 2 + 1,67 / 5 = 2,33 m.</li>
-<li><b>Flector máximo</b> en x = 2,33 m: M = 21,67 · 2,33 − 10 · 0,33 − 5 · 2,33² / 2 = 33,61 kN·m.</li>
-<li><b>Tensión:</b> σ = 33,61 · 10⁶ N·mm / 557,1 · 10³ mm³ = 60,3 MPa. El límite es 275 / 1,05 = 261,9 MPa, así que el perfil trabaja al 23 % y cumple.</li>
-<li><b>Flecha:</b> integrando la elástica sale una flecha máxima de 7,00 mm en x = 2,91 m, por debajo de L/300 = 20 mm.</li>
+<li><b>Resultante de la repartida</b>, aplicada en <span data-tex="x = 3\,\text{m}">x = 3 m</span>: <div class="ec" data-tex="R = q\,L = 5 \cdot 6 = 30\,\text{kN}">R = q L = 5 ·6 = 30 kN</div></li>
+<li><b>Momentos respecto a A:</b> <div class="ec" data-tex="R_B \cdot 6 = 10 \cdot 2 + 30 \cdot 3 = 110 \quad\Rightarrow\quad R_B = \frac{110}{6} = 18{,}33\,\text{kN}">R<sub>B</sub> ·6 = 10 ·2 + 30 ·3 = 110; ⇒; R<sub>B</sub> = 110/6 = 18,33 kN</div></li>
+<li><b>Fuerzas verticales:</b> <div class="ec" data-tex="R_A = 10 + 30 - 18{,}33 = 21{,}67\,\text{kN}">R<sub>A</sub> = 10 + 30 − 18,33 = 21,67 kN</div></li>
+<li><b>Cortante.</b> Empieza en <span data-tex="V(0) = 21{,}67\,\text{kN}">V(0) = 21,67 kN</span>. Justo antes de la carga puntual vale: <div class="ec" data-tex="V(2^-) = 21{,}67 - 5 \cdot 2 = 11{,}67\,\text{kN}">V(2<sup>−</sup>) = 21,67 − 5 ·2 = 11,67 kN</div> Justo después baja a <span data-tex="V(2^+) = 1{,}67\,\text{kN}">V(2<sup>+</sup>) = 1,67 kN</span>, y se anula en: <div class="ec" data-tex="x = 2 + \frac{1{,}67}{5} = 2{,}33\,\text{m}">x = 2 + 1,67/5 = 2,33 m</div></li>
+<li><b>Flector máximo</b> en <span data-tex="x = 2{,}33\,\text{m}">x = 2,33 m</span>: <div class="ec" data-tex="M_{\text{máx}} = 21{,}67 \cdot 2{,}33 - 10 \cdot 0{,}33 - \frac{5 \cdot 2{,}33^2}{2} = 33{,}61\,\text{kN}\cdot\text{m}">M<sub>máx</sub> = 21,67 ·2,33 − 10 ·0,33 − (5 ·2,33<sup>2</sup>)/2 = 33,61 kN·m</div></li>
+<li><b>Tensión:</b> <div class="ec" data-tex="\sigma = \frac{M_{\text{máx}}}{W} = \frac{33{,}61 \cdot 10^6\,\text{N}\cdot\text{mm}}{557{,}1 \cdot 10^3\,\text{mm}^3} = 60{,}3\,\text{MPa}">σ = M<sub>máx</sub>/W = (33,61 ·10<sup>6</sup> N·mm)/(557,1 ·10<sup>3</sup> mm<sup>3</sup>) = 60,3 MPa</div> <div class="ec" data-tex="\frac{f_y}{\gamma_M} = \frac{275}{1{,}05} = 261{,}9\,\text{MPa}">f<sub>y</sub>/γ<sub>M</sub> = 275/1,05 = 261,9 MPa</div> El perfil trabaja al 23 % y cumple.</li>
+<li><b>Flecha:</b> integrando la elástica sale una flecha máxima en <span data-tex="x = 2{,}91\,\text{m}">x = 2,91 m</span>: <div class="ec" data-tex="\delta_{\text{máx}} = 7{,}00\,\text{mm} \;&lt;\; \frac{L}{300} = 20\,\text{mm}">δ<sub>máx</sub> = 7,00 mm &lt; L/300 = 20 mm</div></li>
 </ol>
 <p class="autor">Hecha por Alejandro Martín, estudiante de ingeniería mecánica, con los mismos pasos que se piden en los exámenes. Si ves un error o echas en falta algo, escribe a <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>. <a href="../#sobre">Sobre el proyecto</a></p>
 </div></section>
 <footer><div class="wrap">Vigas isostáticas e hiperestáticas, continuas y con rótulas, de sección constante. Comprueba siempre los resultados con tus apuntes. La flecha se obtiene integrando EI·y'' = M(x) tramo a tramo.</div></footer>
-<div class="sitepie"><div class="wrap">Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <a href="../">Más calculadoras</a> · <a href="../legal/">Aviso legal y privacidad</a></div></div>
+</main>
+<div class="sitepie" role="contentinfo"><div class="wrap">Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <a href="../">Más calculadoras</a> · <a href="../legal/">Aviso legal y privacidad</a></div></div>
 
 <script src="engine.js"></script>
 <script src="secciones.js"></script>
@@ -653,7 +657,7 @@ function dibujarSeccion(sc, t) {
     // tf a la derecha del ala superior
     aux(x1 + 2, y0, x1 + 20, y0); aux(x1 + 2, y0 + tf, x1 + 20, y0 + tf);
     s += `<line x1="${x1 + 14}" y1="${y0 - 14}" x2="${x1 + 14}" y2="${y0}" stroke="var(--ink)" marker-end="url(#fl)"/><line x1="${x1 + 14}" y1="${y0 + tf + 14}" x2="${x1 + 14}" y2="${y0 + tf}" stroke="var(--ink)" marker-end="url(#fl)"/>`;
-    s += `<text x="${x1 + 20}" y="${y0 + tf / 2 + 4}" style="font-size:13px;font-weight:600">t<tspan dy="3" style="font-size:10px">f</tspan><tspan dy="-3"> = ${n(g.tf)}</tspan></text>`;
+    s += `<text x="${x1 + 24}" y="${y0 + tf / 2 + 4}" style="font-size:13px;font-weight:600">t<tspan dy="3" style="font-size:11.5px">f</tspan><tspan dy="-3"> = ${n(g.tf)}</tspan></text>`;
     // tw con flecha al alma
     flechaA(x1 + 22, cy + hh * 0.18, xw + tw, cy + hh * 0.18, `tw = ${n(g.tw)}`);
   }
@@ -794,7 +798,7 @@ function start(d) {
 }
 const poner = (d) => { start(d); guardar(); };
 function probarEjemplo() { X.cambiar(() => poner(JSON.parse(INICIAL)), true); }
-$('probar').addEventListener('click', () => { probarEjemplo(); document.querySelector('main').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+$('probar').addEventListener('click', () => { probarEjemplo(); document.querySelector('.calc').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
 if (/[?&]ejemplo\b/.test(location.search)) setTimeout(probarEjemplo, 80);
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 if (matchMedia('(max-width:860px)').matches) $('pl-sec').open = false;

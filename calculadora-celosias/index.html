@@ -32,10 +32,10 @@ h1{font-size:clamp(32px,5.5vw,52px);line-height:1.05;margin:0;font-stretch:112%;
 h1 span{color:var(--red)}
 .sub{color:var(--grey);margin:8px 0 0;max-width:70ch}
 .sub a{color:var(--ink)}
-main{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
-@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.calc{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
 h2{font-size:20px;font-stretch:112%;font-weight:800;margin:0 0 10px;border-top:3px solid var(--ink);padding-top:8px}
-label{display:block;font-size:13px;color:var(--grey);margin-bottom:3px}
+label{display:block;font-size:14px;color:var(--grey);margin-bottom:3px}
 input,select,button{font:inherit;font-size:16px;color:var(--ink)}
 input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);background:var(--bg);border-radius:0}
 input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
@@ -43,7 +43,7 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outli
 .btn{min-height:44px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 12px}
 .btn:hover,.btn.main{background:var(--ink);color:var(--bg)}
 .btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.btns .btn{flex:1 1 120px}
-.hint{font-size:13px;color:var(--grey);margin:0 0 10px}
+.hint{font-size:14px;color:var(--grey);margin:0 0 10px}
 .scroll{overflow-x:auto;margin-bottom:8px}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th{font-size:12px;color:var(--grey);font-weight:600;text-align:left;padding:4px 3px;border-bottom:1.5px solid var(--ink)}
@@ -58,7 +58,7 @@ td{padding:3px;border-bottom:1px solid var(--line)}
 .kpi{padding:10px 12px 12px 0}
 .kpi b{display:block;font-size:clamp(22px,2.4vw,28px);font-stretch:112%;font-weight:800;line-height:1.15}
 .kpi b i{font-style:normal;font-size:15px;font-weight:600}
-.kpi small{color:var(--grey);font-size:13px}
+.kpi small{color:var(--grey);font-size:14px}
 .kpi.t b{color:var(--blue)}.kpi.c b{color:var(--red)}
 .seg{display:flex;flex-wrap:wrap;margin-bottom:10px;border:1.5px solid var(--ink)}
 .seg button{flex:1 1 70px;min-height:44px;border:0;background:none;cursor:pointer;font-weight:600}
@@ -90,7 +90,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 .eq .katex-display{margin:0;text-align:left}
 .eq .katex-display>.katex{text-align:left}
 .katex{font-size:1.05em}
-.pasos-bar{display:inline-flex;width:calc(100% - 26px);vertical-align:middle;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pasos-bar{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
 #copiar-tex{min-height:40px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 12px;font-size:14px}
 #copiar-tex:hover{background:var(--ink);color:var(--bg)}
 #tex-src{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;margin-top:8px}
@@ -116,7 +116,9 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 
 </head>
 <body>
-<div class="sitebar"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/" aria-current=page>Celosías</a><a href="../circulo-de-mohr/">Mohr</a><a href="../tablas-vapor-agua/">Vapor</a><a href="../ciclo-refrigeracion-r134a/">R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos<span class="largo"> de aire</span></a></nav></div></div>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<div class="sitebar" role="banner"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/" aria-current=page>Celosías</a><a href="../circulo-de-mohr/">Mohr</a><a href="../tablas-vapor-agua/">Vapor</a><a href="../ciclo-refrigeracion-r134a/">R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos<span class="largo"> de aire</span></a></nav></div></div>
+<main id="contenido">
 <header><div class="wrap">
   <h1>Calculadora de celosías por el <span>método de los nudos</span></h1>
   <p class="sub">Diseña una celosía plana desde una plantilla, dibujándola sobre una cuadrícula o nudo a nudo, y obtén los esfuerzos en cada barra, las reacciones, la deformada y la comprobación a tensión y pandeo, con el método de los nudos y el de las secciones (Ritter) paso a paso. Para vigas, usa la <a href="../calculadora-vigas/">calculadora de vigas</a>.</p>
@@ -128,12 +130,12 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
     <li><b>Crea la celosía</b>Elige una plantilla (Pratt, Howe, Warren o a dos aguas), escribe luz, canto, paneles y carga por nudo, y pulsa «Generar celosía». Para otra forma, pulsa «Empezar de cero» y dibújala.</li>
     <li><b>Dibuja o corrige barras</b>Con la herramienta «Barras», toca un punto de la cuadrícula y luego otro. Las barras se encadenan; toca de nuevo el último punto para soltar. «Borrar» quita nudos o barras.</li>
     <li><b>Pon los apoyos</b>Con «Apoyos», cada toque en un nudo cambia entre libre, fijo, rodillo en x y rodillo en y. Lo habitual es un fijo y un rodillo en x.</li>
-    <li><b>Pon las cargas</b>Con «Cargas», toca un nudo y escribe P (positiva hacia abajo) y F<sub>x</sub> (positiva hacia la derecha), en kN. También puedes escribirlo todo en las tablas de nudos y barras.</li>
+    <li><b>Pon las cargas</b>Con «Cargas», toca un nudo y escribe P (positiva hacia abajo) y <span data-tex="F_{x}">F<sub>x</sub></span> (positiva hacia la derecha), en kN. También puedes escribirlo todo en las tablas de nudos y barras.</li>
     <li><b>Elige material y perfiles</b>Se usan para la tensión, el pandeo y los desplazamientos. Puedes crear varios perfiles y asignarlos barra a barra.</li>
     <li><b>Lee los resultados</b>En el dibujo, azul es tracción y rojo compresión. La tabla da el esfuerzo N, la tensión y la utilización de cada barra; por encima del 100 % no cumple.</li>
     <li><b>Sigue la resolución</b>Tienes el método de los nudos completo. Para una sola barra, tócala con «Ver» y se resuelve por Ritter. «Copiar LaTeX» se lleva las ecuaciones, «Descargar PDF» genera un informe con todo y «Copiar enlace» crea un enlace que abre este mismo problema.</li>
   </ol>
-  <p class="uso-nota">Si aparece «mecanismo», faltan barras o apoyos: revisa que la celosía esté formada por triángulos. Tus datos se guardan en este navegador. Si prefieres verlo ya relleno, pulsa «Probar con un ejemplo».</p>
+  <p class="uso-nota">Si aparece «mecanismo», faltan barras o apoyos: revisa que la celosía esté formada por triángulos. Tus datos se guardan en este navegador. Si prefieres verlo ya relleno, pulsa «Probar con un ejemplo». Con Ctrl+Z deshaces el último cambio y con Ctrl+Y lo rehaces; en el móvil, con los botones de las flechas.</p>
 </details></div>
 <div class="wrap"><details class="guia" id="guia">
   <summary>Glosario: qué significa cada opción y cada resultado</summary>
@@ -152,28 +154,28 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
     <dl>
       <dt>x, y</dt><dd>Coordenadas del nudo en metros, con y hacia arriba.</dd>
       <dt>Apoyo</dt><dd><b>Fijo</b>: impide moverse en x e y (2 reacciones). <b>Rod. x</b>: rodillo que desliza en horizontal y solo impide el movimiento vertical (1 reacción). <b>Rod. y</b>: desliza en vertical y solo impide el horizontal. <b>—</b>: nudo libre.</dd>
-      <dt>F<sub>x</sub> y P</dt><dd>Cargas en el nudo, en kN: F<sub>x</sub> positiva hacia la derecha y P positiva hacia abajo. En una celosía las cargas se aplican siempre en los nudos.</dd>
+      <dt><span data-tex="F_{x}">F<sub>x</sub></span> y P</dt><dd>Cargas en el nudo, en kN: <span data-tex="F_{x}">F<sub>x</sub></span> positiva hacia la derecha y P positiva hacia abajo. En una celosía las cargas se aplican siempre en los nudos.</dd>
       <dt>Barra (nudo i – nudo j)</dt><dd>Elemento recto articulado en sus dos extremos. Solo trabaja a esfuerzo axil.</dd>
       <dt>Perfil</dt><dd>Qué perfil de la lista «Material y perfiles» lleva cada barra. Lo habitual es un perfil más robusto en los cordones y otro más ligero en montantes y diagonales.</dd>
-      <dt>q · carga repartida</dt><dd>Carga vertical en kN/m a lo largo de la barra, positiva hacia abajo. Como en una celosía las cargas deben actuar en los nudos, se sustituye por q·L/2 en cada extremo. Se puede medir por metro de barra (peso propio) o por metro de <b>proyección horizontal</b> (nieve o cubierta en barras inclinadas). <span>La barra cargada también flecta entre nudos; esa flexión no se calcula aquí.</span></dd>
-      <dt>Tipo: barra o cable</dt><dd>Un <b>cable</b> solo resiste tracción. Si con las cargas fuera a quedar comprimido, se <b>destensa</b> (N = 0) y el cálculo se repite sin él hasta que todos los cables activos estén traccionados. Se dibuja en discontinuo, y en gris punteado cuando está flojo.</dd>
-      <dt>Diámetro, E y f<sub>u</sub> del cable</dt><dd>Con el diámetro se calcula A = π·d²/4, como en una barra tirante maciza. <span>En un cable trenzado real usa el diámetro equivalente a su área metálica.</span> E es su módulo de elasticidad (unos 160 GPa en cable de acero) y f<sub>u</sub> su resistencia (1570 MPa es típica en alambre de acero). Los cables no se comprueban a pandeo.</dd>
+      <dt>q · carga repartida</dt><dd>Carga vertical en kN/m a lo largo de la barra, positiva hacia abajo. Como en una celosía las cargas deben actuar en los nudos, se sustituye por <span data-tex="q\cdot L/2">q·L/2</span> en cada extremo. Se puede medir por metro de barra (peso propio) o por metro de <b>proyección horizontal</b> (nieve o cubierta en barras inclinadas). <span>La barra cargada también flecta entre nudos; esa flexión no se calcula aquí.</span></dd>
+      <dt>Tipo: barra o cable</dt><dd>Un <b>cable</b> solo resiste tracción. Si con las cargas fuera a quedar comprimido, se <b>destensa</b> <span data-tex="(N = 0)">(N = 0)</span> y el cálculo se repite sin él hasta que todos los cables activos estén traccionados. Se dibuja en discontinuo, y en gris punteado cuando está flojo.</dd>
+      <dt>Diámetro, E y <span data-tex="f_{u}">f<sub>u</sub></span> del cable</dt><dd>Con el diámetro se calcula <span data-tex="A = \pi \cdot d^2/4">A = π·d²/4</span>, como en una barra tirante maciza. <span>En un cable trenzado real usa el diámetro equivalente a su área metálica.</span> E es su módulo de elasticidad (unos 160 GPa en cable de acero) y <span data-tex="f_{u}">f<sub>u</sub></span> su resistencia (1570 MPa es típica en alambre de acero). Los cables no se comprueban a pandeo.</dd>
     </dl>
   </div>
   <div>
     <h3>Material y perfiles</h3>
     <dl>
-      <dt>Material</dt><dd>Da E (rigidez, en GPa), que influye en los desplazamientos, y f<sub>y</sub> (límite elástico, en MPa), que se usa para comprobar la tensión.</dd>
-      <dt>Perfiles</dt><dd>Puedes crear varios (P1, P2…) y asignarlos en la tabla de barras. «Cordones P1 · resto P2» los reparte automáticamente en las plantillas. A es el área (para la tensión) e I<sub>mín</sub> el momento de inercia respecto al eje débil (para el pandeo). i<sub>mín</sub> = √(I/A) es el radio de giro.</dd>
+      <dt>Material</dt><dd>Da E (rigidez, en GPa), que influye en los desplazamientos, y <span data-tex="f_{y}">f<sub>y</sub></span> (límite elástico, en MPa), que se usa para comprobar la tensión.</dd>
+      <dt>Perfiles</dt><dd>Puedes crear varios (P1, P2…) y asignarlos en la tabla de barras. «Cordones P1 · resto P2» los reparte automáticamente en las plantillas. A es el área (para la tensión) e <span data-tex="I_{\text{mín}}">I<sub>mín</sub></span> el momento de inercia respecto al eje débil (para el pandeo). <span data-tex="i_{\text{mín}} = \sqrt{I/A}">i<sub>mín</sub> = √(I/A)</span> es el radio de giro.</dd>
     </dl>
     <h3>Resultados</h3>
     <dl>
-      <dt>Estructura</dt><dd>Se compara b + r con 2n (barras + reacciones frente a 2 × nudos). <b>Isostática</b>: b + r = 2n, se resuelve solo con equilibrio. <b>Hiperestática</b>: sobran barras o apoyos y se resuelve también por rigidez. <b>Mecanismo</b>: faltan, o hay alguna parte inestable, y la celosía se movería.</dd>
-      <dt>N · esfuerzo axil</dt><dd>Fuerza en cada barra, en kN. Positivo (azul) = tracción: la barra se estira. Negativo (rojo) = compresión: la barra se acorta y puede pandear. El grosor del trazo es proporcional a |N|. Las barras con N = 0 salen en gris discontinuo.</dd>
-      <dt>Reacciones</dt><dd>R<sub>x</sub> y R<sub>y</sub> de cada apoyo, en kN.</dd>
-      <dt>σ · tensión</dt><dd>σ = N / A, en MPa.</dd>
-      <dt>N<sub>cr</sub> · carga crítica de pandeo</dt><dd>Fórmula de Euler para barras biarticuladas: N<sub>cr</sub> = π²·E·I<sub>mín</sub> / L². Una barra comprimida pandea si |N| llega a N<sub>cr</sub>.</dd>
-      <dt>Utilización</dt><dd>El mayor de |σ|/f<sub>y</sub> y |N|/N<sub>cr</sub>. Por encima del 100 % la barra no cumple. <span>No incluye coeficientes de seguridad ni la reducción por pandeo de la normativa: sirve para estudiar, no para dimensionar en un proyecto real.</span></dd>
+      <dt>Estructura</dt><dd>Se compara b + r con 2n (barras + reacciones frente a 2 × nudos). <b>Isostática</b>: <span data-tex="b + r = 2n">b + r = 2n</span>, se resuelve solo con equilibrio. <b>Hiperestática</b>: sobran barras o apoyos y se resuelve también por rigidez. <b>Mecanismo</b>: faltan, o hay alguna parte inestable, y la celosía se movería.</dd>
+      <dt>N · esfuerzo axil</dt><dd>Fuerza en cada barra, en kN. Positivo (azul) = tracción: la barra se estira. Negativo (rojo) = compresión: la barra se acorta y puede pandear. El grosor del trazo es proporcional a |N|. Las barras con <span data-tex="N = 0">N = 0</span> salen en gris discontinuo.</dd>
+      <dt>Reacciones</dt><dd><span data-tex="R_{x}">R<sub>x</sub></span> y <span data-tex="R_{y}">R<sub>y</sub></span> de cada apoyo, en kN.</dd>
+      <dt>σ · tensión</dt><dd><span data-tex="\sigma = N / A">σ = N / A</span>, en MPa.</dd>
+      <dt><span data-tex="N_{cr}">N<sub>cr</sub></span> · carga crítica de pandeo</dt><dd>Fórmula de Euler para barras biarticuladas: <span data-tex="N_{cr} = \pi ^2\cdot E\cdot I_{\text{mín}} / L^2">N<sub>cr</sub> = π²·E·I<sub>mín</sub> / L²</span>. Una barra comprimida pandea si |N| llega a <span data-tex="N_{cr}">N<sub>cr</sub></span>.</dd>
+      <dt>Utilización</dt><dd>El mayor de <span data-tex="|\sigma |/f_{y}">|σ|/f<sub>y</sub></span> y <span data-tex="|N|/N_{cr}">|N|/N<sub>cr</sub></span>. Por encima del 100 % la barra no cumple. <span>No incluye coeficientes de seguridad ni la reducción por pandeo de la normativa: sirve para estudiar, no para dimensionar en un proyecto real.</span></dd>
       <dt>Desplaz. máx. y deformada</dt><dd>Mayor movimiento de un nudo, en mm. La deformada se dibuja muy exagerada (el factor aparece abajo a la derecha).</dd>
       <dt>Método de las secciones (Ritter)</dt><dd>Corta la celosía por tres barras, una de ellas la que eliges, y aísla una de las dos partes. Tomando momentos respecto al <b>punto de Ritter</b> (donde se cruzan las otras dos barras) se despeja el esfuerzo con una sola ecuación. Si las otras dos son paralelas, se suman fuerzas en la dirección perpendicular a ellas. Es el método rápido para obtener una barra concreta sin recorrer todos los nudos.</dd>
       <dt>Resolución paso a paso</dt><dd>Clasificación, cargas repartidas pasadas a los nudos, reacciones, método de los nudos (primero las barras nulas y después nudo a nudo, con dos incógnitas como máximo en cada uno) y comprobación de la barra más cargada, en ecuaciones. Con «Copiar LaTeX» te llevas el código, incluido el corte de Ritter.</dd>
@@ -183,7 +185,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 </details></div>
 
 
-<div class="wrap"><main class="movil">
+<div class="wrap"><div class="calc movil">
   <section aria-label="Datos de la celosía">
     <h2>Plantilla</h2>
     <div class="row">
@@ -270,42 +272,44 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
     </div>
     <div class="pasos" id="ritter" aria-live="polite"></div>
     <details id="det" open>
-      <summary><span class="pasos-bar">Resolución paso a paso <button type="button" id="copiar-tex">Copiar LaTeX</button></span></summary>
+      <summary>Resolución paso a paso</summary>
+      <div class="pasos-bar"><button type="button" id="copiar-tex">Copiar LaTeX</button></div>
       <textarea id="tex-src" hidden readonly aria-label="Código LaTeX"></textarea>
       <div class="pasos" id="pasos"></div>
     </details>
   </section>
-</main></div>
+</div></div>
 <section class="teoria" id="teoria"><div>
 <h2>Cómo se resuelve una celosía por el método de los nudos</h2>
 <p>Una celosía (o cercha) se calcula suponiendo que los nudos son articulaciones y que las cargas actúan solo en los nudos. Así cada barra trabaja únicamente a axil: a tracción (positivo) o a compresión (negativo).</p>
 <h3>1. ¿Es isostática?</h3>
-<p>Con b barras, r reacciones y n nudos, una celosía plana es isostática si además de ser estable cumple:</p>
+<p>Con <span data-tex="b">b</span> barras, <span data-tex="r">r</span> reacciones y <span data-tex="n">n</span> nudos, una celosía plana es isostática si además de ser estable cumple:</p>
 <div class="ec" data-tex="b + r = 2\,n">b + r = 2n</div>
-<p>Si b + r &gt; 2n es hiperestática y la calculadora la resuelve por el método de rigidez; si b + r &lt; 2n es un mecanismo.</p>
+<p>Si <span data-tex="b + r &gt; 2n">b + r &gt; 2n</span> es hiperestática y la calculadora la resuelve por el método de rigidez; si <span data-tex="b + r &lt; 2n">b + r &lt; 2n</span> es un mecanismo.</p>
 <h3>2. Método de los nudos</h3>
 <p>Se aísla cada nudo y se plantean dos ecuaciones de equilibrio. Se empieza por un nudo con solo dos barras desconocidas, y se avanza nudo a nudo. Con los esfuerzos supuestos a tracción (saliendo del nudo):</p>
 <div class="ec" data-tex="\sum F_x = \sum_i N_i \cos\theta_i + F_x = 0 \qquad \sum F_y = \sum_i N_i \sin\theta_i + F_y = 0">ΣFx = Σ Ni·cosθi + Fx = 0;  ΣFy = Σ Ni·senθi + Fy = 0</div>
 <h3>3. Método de las secciones (Ritter)</h3>
 <p>Para obtener una barra concreta sin recorrer toda la celosía, se corta por tres barras que no concurran en un punto y se toman momentos respecto al punto donde se cortan las otras dos. Así queda una ecuación con una sola incógnita.</p>
 <h3>4. Tensión y pandeo de Euler</h3>
-<div class="ec" data-tex="\sigma = \frac{N}{A} \qquad\qquad N_{cr} = \frac{\pi^2 E I_{\min}}{L_k^2}">σ = N / A;  Ncr = π²·E·Imín / Lk²</div>
-<p>En barras biarticuladas la longitud de pandeo L<sub>k</sub> es la longitud de la barra. Solo las barras comprimidas pueden pandear; los cables no admiten compresión.</p>
+<div class="ec" data-tex="\sigma = \frac{N}{A} \qquad\qquad N_{cr} = \frac{\pi^2 E I_{\text{mín}}}{L_k^2}">σ = N / A;  Ncr = π²·E·Imín / Lk²</div>
+<p>En barras biarticuladas la longitud de pandeo <span data-tex="L_k">L<sub>k</sub></span> es la longitud de la barra. Solo las barras comprimidas pueden pandear; los cables no admiten compresión.</p>
 
 <h3>Ejemplo resuelto: celosía Pratt de 12 m</h3>
 <p>Celosía Pratt de 12 m de luz y 2 m de canto con 6 paneles de 2 m, apoyo fijo en el nudo 1 y rodillo en el 7, y 10 kN en cada uno de los 7 nudos del cordón superior (nudos 8 a 14). Barras de tubo 60,3 × 4 mm en acero S275. Es el ejemplo del botón «Probar con un ejemplo».</p>
 <ol>
-<li><b>Isostaticidad:</b> 25 barras + 3 reacciones = 28 = 2 · 14 nudos.</li>
-<li><b>Reacciones:</b> por simetría, R<sub>1</sub> = R<sub>7</sub> = 7 · 10 / 2 = 35 kN.</li>
-<li><b>Nudo 1</b> (apoyo izquierdo, barras 1–2 horizontal y 1–8 vertical): ΣF<sub>y</sub> = 35 + N<sub>1–8</sub> = 0, así que N<sub>1–8</sub> = −35 kN (compresión), y ΣF<sub>x</sub> da N<sub>1–2</sub> = 0 (barra nula).</li>
-<li><b>Nudo 8</b> (arriba a la izquierda, con la diagonal 8–2 a 45°): ΣF<sub>y</sub> = −10 + 35 − N<sub>8–2</sub> · sen 45° = 0, así que N<sub>8–2</sub> = 35,36 kN (tracción). ΣF<sub>x</sub> = N<sub>8–9</sub> + 35,36 · cos 45° = 0, así que N<sub>8–9</sub> = −25 kN.</li>
-<li><b>Ritter en el centro:</b> se corta por la barra 11–12 del cordón superior y se toman momentos respecto al nudo 4 (x = 6 m) de la parte izquierda: 35 · 6 − 10 · (6 + 4 + 2 + 0) = 90 kN·m. El brazo es el canto, 2 m, así que N<sub>11–12</sub> = −90 / 2 = −45 kN (compresión).</li>
-<li><b>Pandeo:</b> con I = 28,17 cm⁴ y L = 2 m, N<sub>cr</sub> = π² · 210 000 · 28,17 · 10⁴ / 2000² = 146,0 kN. La barra más comprimida (45 kN) está al 31 % y cumple.</li>
+<li><b>Isostaticidad:</b> hay 25 barras, 3 reacciones y 14 nudos. <div class="ec" data-tex="b + r = 25 + 3 = 28 = 2 \cdot 14 = 2n">b + r = 25 + 3 = 28 = 2 ·14 = 2n</div></li>
+<li><b>Reacciones</b>, por simetría: <div class="ec" data-tex="R_1 = R_7 = \frac{7 \cdot 10}{2} = 35\,\text{kN}">R<sub>1</sub> = R<sub>7</sub> = (7 ·10)/2 = 35 kN</div></li>
+<li><b>Nudo 1</b> (apoyo izquierdo, barras 1–2 horizontal y 1–8 vertical). El primer esfuerzo es de compresión y la barra 1–2 es nula: <div class="ec" data-tex="\sum F_y = 35 + N_{1-8} = 0 \quad\Rightarrow\quad N_{1-8} = -35\,\text{kN}">ΣF<sub>y</sub> = 35 + N<sub>1−8</sub> = 0; ⇒; N<sub>1−8</sub> = −35 kN</div> <div class="ec" data-tex="\sum F_x = N_{1-2} = 0">ΣF<sub>x</sub> = N<sub>1−2</sub> = 0</div></li>
+<li><b>Nudo 8</b> (arriba a la izquierda, con la diagonal 8–2 a 45°). La diagonal trabaja a tracción y el cordón, a compresión: <div class="ec" data-tex="\sum F_y = -10 + 35 - N_{8-2} \sin 45° = 0 \quad\Rightarrow\quad N_{8-2} = 35{,}36\,\text{kN}">ΣF<sub>y</sub> = −10 + 35 − N<sub>8−2</sub> sen 45° = 0; ⇒; N<sub>8−2</sub> = 35,36 kN</div> <div class="ec" data-tex="\sum F_x = N_{8-9} + 35{,}36 \cos 45° = 0 \quad\Rightarrow\quad N_{8-9} = -25\,\text{kN}">ΣF<sub>x</sub> = N<sub>8−9</sub> + 35,36 cos 45° = 0; ⇒; N<sub>8−9</sub> = −25 kN</div></li>
+<li><b>Ritter en el centro:</b> se corta por la barra 11–12 del cordón superior y se toman momentos respecto al nudo 4 (<span data-tex="x = 6\,\text{m}">x = 6 m</span>) de la parte izquierda: <div class="ec" data-tex="M_4 = 35 \cdot 6 - 10 \cdot (6 + 4 + 2 + 0) = 90\,\text{kN}\cdot\text{m}">M<sub>4</sub> = 35 ·6 − 10 ·(6 + 4 + 2 + 0) = 90 kN·m</div> El brazo es el canto, 2 m, así que la barra está comprimida: <div class="ec" data-tex="N_{11-12} = -\frac{90}{2} = -45\,\text{kN}">N<sub>11−12</sub> = −90/2 = −45 kN</div></li>
+<li><b>Pandeo</b>, con <span data-tex="I = 28{,}17\,\text{cm}^4">I = 28,17 cm<sup>4</sup></span> y <span data-tex="L = 2\,\text{m}">L = 2 m</span>: <div class="ec" data-tex="N_{cr} = \frac{\pi^2 \cdot 210\,000 \cdot 28{,}17 \cdot 10^4}{2000^2} \approx 146{,}0\cdot 10^3\,\text{N} = 146{,}0\,\text{kN}">N<sub>cr</sub> = (π<sup>2</sup> ·210 000 ·28,17 ·10<sup>4</sup>)/2000<sup>2</sup> ≈ 146,0·10<sup>3</sup> N = 146,0 kN</div> La barra más comprimida (45 kN) está al 31 % y cumple.</li>
 </ol>
 <p class="autor">Hecha por Alejandro Martín, estudiante de ingeniería mecánica, con los mismos pasos que se piden en los exámenes. Si ves un error o echas en falta algo, escribe a <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>. <a href="../#sobre">Sobre el proyecto</a></p>
 </div></section>
 <footer><div class="wrap">Celosías planas de nudos articulados. Las cargas repartidas se pasan a los nudos (q·L/2) y su flexión local no se calcula; peso propio despreciado salvo que lo metas como q. Pandeo de Euler con barras biarticuladas (L de pandeo = L de la barra) y sin coeficientes de seguridad. Comprueba siempre con tus apuntes.</div></footer>
-<div class="sitepie"><div class="wrap">Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <a href="../">Más calculadoras</a> · <a href="../legal/">Aviso legal y privacidad</a></div></div>
+</main>
+<div class="sitepie" role="contentinfo"><div class="wrap">Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <a href="../">Más calculadoras</a> · <a href="../legal/">Aviso legal y privacidad</a></div></div>
 
 <script src="truss.js"></script>
 <script src="../comun/extras.js"></script>
@@ -358,9 +362,9 @@ function generar() {
 }
 function pintarTablas() {
   const ap = [['libre', '—'], ['fijo', 'Fijo'], ['rodillo', 'Rod. x'], ['rodilloV', 'Rod. y']];
-  $('tn-nudos').innerHTML = '<tr><th>Nº</th><th>x (m)</th><th>y (m)</th><th>Apoyo</th><th>F<sub>x</sub> (kN)</th><th>P (kN)</th><th></th></tr>' + state.nodos.map((n, k) => `<tr id="fila-n${k}"${k === sel ? ' class="sel"' : ''}><td>${k + 1}</td>${['x', 'y'].map((c) => `<td><input id="n${k}-${c}" data-n="${k}" data-c="${c}" type="text" inputmode="decimal" autocomplete="off" value="${esc(coma(n[c]))}" aria-label="Nudo ${k + 1} ${c}"></td>`).join('')}<td><select id="n${k}-apoyo" data-n="${k}" data-c="apoyo" aria-label="Apoyo del nudo ${k + 1}">${ap.map(([v, l]) => `<option value="${v}"${n.apoyo === v ? ' selected' : ''}>${l}</option>`).join('')}</select></td>${['Fx', 'P'].map((c) => `<td><input id="n${k}-${c}" data-n="${k}" data-c="${c}" type="text" inputmode="decimal" autocomplete="off" value="${esc(coma(n[c]))}" aria-label="Nudo ${k + 1} ${c}"></td>`).join('')}<td><button class="del" type="button" data-deln="${k}" aria-label="Quitar nudo ${k + 1}">×</button></td></tr>`).join('');
+  $('tn-nudos').innerHTML = '<tr><th>Nº</th><th>x (m)</th><th>y (m)</th><th>Apoyo</th><th>F<sub>x</sub> (kN)</th><th>P (kN)</th><th><span class="oculto">Quitar</span></th></tr>' + state.nodos.map((n, k) => `<tr id="fila-n${k}"${k === sel ? ' class="sel"' : ''}><td>${k + 1}</td>${['x', 'y'].map((c) => `<td><input id="n${k}-${c}" data-n="${k}" data-c="${c}" type="text" inputmode="decimal" autocomplete="off" value="${esc(coma(n[c]))}" aria-label="Nudo ${k + 1} ${c}"></td>`).join('')}<td><select id="n${k}-apoyo" data-n="${k}" data-c="apoyo" aria-label="Apoyo del nudo ${k + 1}">${ap.map(([v, l]) => `<option value="${v}"${n.apoyo === v ? ' selected' : ''}>${l}</option>`).join('')}</select></td>${['Fx', 'P'].map((c) => `<td><input id="n${k}-${c}" data-n="${k}" data-c="${c}" type="text" inputmode="decimal" autocomplete="off" value="${esc(coma(n[c]))}" aria-label="Nudo ${k + 1} ${c}"></td>`).join('')}<td><button class="del" type="button" data-deln="${k}" aria-label="Quitar nudo ${k + 1}">×</button></td></tr>`).join('');
   const opP = (b) => state.perfiles.map((_, p) => `<option value="${p + 1}"${perfilDe(b) === p + 1 ? ' selected' : ''}>P${p + 1}</option>`).join('');
-  $('tb-barras').innerHTML = '<tr><th>Nº</th><th>Nudo i</th><th>Nudo j</th><th>Tipo</th><th>Perfil</th><th>q (kN/m)</th><th></th></tr>' + state.barras.map((b, k) => `<tr><td>${k + 1}</td>${['i', 'j'].map((c) => `<td><input id="b${k}-${c}" data-b="${k}" data-c="${c}" type="text" inputmode="numeric" autocomplete="off" value="${esc(b[c])}" aria-label="Barra ${k + 1} nudo ${c}"></td>`).join('')}<td><select id="b${k}-tipo" data-b="${k}" data-c="tipo" aria-label="Tipo del elemento ${k + 1}"><option value="barra">Barra</option><option value="cable"${b.cable ? ' selected' : ''}>Cable</option></select></td>${b.cable ? '<td class="na">—</td><td class="na">—</td>' : `<td><select id="b${k}-p" data-b="${k}" data-c="p" aria-label="Perfil de la barra ${k + 1}">${opP(b)}</select></td><td><input id="b${k}-q" data-b="${k}" data-c="q" type="text" inputmode="decimal" autocomplete="off" value="${esc(b.q ?? '0')}" aria-label="Carga repartida de la barra ${k + 1}"></td>`}<td><button class="del" type="button" data-delb="${k}" aria-label="Quitar barra ${k + 1}">×</button></td></tr>`).join('');
+  $('tb-barras').innerHTML = '<tr><th>Nº</th><th>Nudo i</th><th>Nudo j</th><th>Tipo</th><th>Perfil</th><th>q (kN/m)</th><th><span class="oculto">Quitar</span></th></tr>' + state.barras.map((b, k) => `<tr><td>${k + 1}</td>${['i', 'j'].map((c) => `<td><input id="b${k}-${c}" data-b="${k}" data-c="${c}" type="text" inputmode="numeric" autocomplete="off" value="${esc(b[c])}" aria-label="Barra ${k + 1} nudo ${c}"></td>`).join('')}<td><select id="b${k}-tipo" data-b="${k}" data-c="tipo" aria-label="Tipo del elemento ${k + 1}"><option value="barra">Barra</option><option value="cable"${b.cable ? ' selected' : ''}>Cable</option></select></td>${b.cable ? '<td class="na">—</td><td class="na">—</td>' : `<td><select id="b${k}-p" data-b="${k}" data-c="p" aria-label="Perfil de la barra ${k + 1}">${opP(b)}</select></td><td><input id="b${k}-q" data-b="${k}" data-c="q" type="text" inputmode="decimal" autocomplete="off" value="${esc(b.q ?? '0')}" aria-label="Carga repartida de la barra ${k + 1}"></td>`}<td><button class="del" type="button" data-delb="${k}" aria-label="Quitar barra ${k + 1}">×</button></td></tr>`).join('');
 }
 function pintarPerfiles() {
   $('perfiles').innerHTML = state.perfiles.map((pf, p) => {
@@ -440,7 +444,7 @@ function pintarRitter() {
   $('rb').innerHTML = `<option value="">Automática${ultimoRitter && ultimoRitter.m >= 0 && !v ? ` (barra ${ultimoRitter.m + 1})` : ''}</option>` + Array.from({ length: nb }, (_, k) => `<option value="${k + 1}">Barra ${k + 1} (${c.barras[k].i + 1}–${c.barras[k].j + 1})</option>`).join('');
   $('rb').value = num(v) >= 1 && num(v) <= nb ? v : '';
   const ps = ultimoRitter ? ultimoRitter.pasos : [];
-  $('ritter').innerHTML = ps.map((p) => (p.startsWith('<h4>') ? p : p.startsWith('$$') ? linea(p) : `<p>${linea(p)}</p>`)).join('');
+  $('ritter').innerHTML = ps.map((p) => (p.startsWith('<h4>') ? p.replace('<h4>', '<h4 aria-level="3">') : p.startsWith('$$') ? linea(p) : `<p>${linea(p)}</p>`)).join('');
 }
 
 function etiquetador(W, H) {
@@ -793,8 +797,9 @@ function start(d) {
 }
 const huella = (d) => ({ nodos: d.nodos, barras: d.barras, perfiles: d.perfiles, mat: d.mat, cab: d.cab, qModo: d.qModo });
 const poner = (d) => { sel = -1; inicio = null; modo = 'ver'; start(d); pintarPanel(); guardar(); };
+const restaurar = (d) => { const m = modo; poner(d); modo = m; pintarModo(); dibujar(); };
 function probarEjemplo() { X.cambiar(() => poner(JSON.parse(INICIAL)), true); }
-$('probar').addEventListener('click', () => { probarEjemplo(); document.querySelector('main').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+$('probar').addEventListener('click', () => { probarEjemplo(); document.querySelector('.calc').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
 if (/[?&]ejemplo\b/.test(location.search)) setTimeout(probarEjemplo, 80);
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 if (matchMedia('(max-width:860px)').matches) for (const k of ['nudos', 'barras', 'cables', 'perf', 'esf']) $('pl-' + k).open = false;
@@ -824,7 +829,7 @@ Informe.boton($('acciones'), () => {
     pasos: [['Resolución paso a paso', $('pasos')], ['Método de las secciones (Ritter)', $('ritter')]],
   };
 });
-const X = Extras.iniciar({ clave: 'cerchas-v1', barra: $('acciones'), estado: () => state, valido: valida, poner, huella, vacio: (d) => !d.nodos.length });
+const X = Extras.iniciar({ clave: 'cerchas-v1', barra: $('acciones'), estado: () => state, valido: valida, poner, restaurar, huella, vacio: (d) => !d.nodos.length });
 { // un ejemplo guardado sin tocar no cuenta como datos propios
   const e = JSON.parse(INICIAL), p = Cerchas.plantilla('pratt', 12, 2, 6, 10);
   if (state.mat === e.mat && JSON.stringify(state.perfiles) === JSON.stringify(e.perfiles) && state.nodos.length === p.nodos.length && state.barras.length === p.barras.length

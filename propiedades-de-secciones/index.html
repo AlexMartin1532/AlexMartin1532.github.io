@@ -137,7 +137,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
     <li><b>Comprueba la tabla de Steiner</b>Es la misma tabla que se hace a mano, con el área, las distancias y los dos sumandos de cada pieza.</li>
     <li><b>Sigue la resolución</b>«Copiar LaTeX» se lleva las ecuaciones, «Descargar PDF» genera un informe y «Copiar enlace» crea un enlace que abre esta misma sección.</li>
   </ol>
-  <p class="uso-nota">Con el teclado: las flechas mueven la pieza elegida, Supr la borra y Esc cancela el dibujo. Tus datos se guardan solos en este navegador.</p>
+  <p class="uso-nota">Con el teclado: las flechas mueven la pieza elegida, Supr la borra y Esc cancela el dibujo. Tus datos se guardan solos en este navegador. Con Ctrl+Z deshaces el último cambio y con Ctrl+Y lo rehaces.</p>
 </details></div>
 <div class="wrap"><details class="guia" id="guia">
   <summary>Glosario: qué significa cada opción y cada resultado</summary>
@@ -222,7 +222,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
     </div>
     <svg id="sv" class="sv antes" role="application" tabindex="0" aria-label="Dibujo de la sección. Las flechas mueven la pieza elegida."></svg>
     <div class="pie-dib antes"><span id="ayuda"></span><span id="coord"></span></div>
-    <div class="barra antes"><button type="button" class="mini" id="deshacer" disabled>↶ Deshacer</button><button type="button" class="mini" id="encajar">Encajar</button><button type="button" class="mini" id="menos" aria-label="Alejar">−</button><button type="button" class="mini" id="mas" aria-label="Acercar">+</button></div>
+    <div class="barra antes"><button type="button" class="mini" id="deshacer">↶ Deshacer</button><button type="button" class="mini" id="rehacer">↷ Rehacer</button><button type="button" class="mini" id="encajar">Encajar</button><button type="button" class="mini" id="menos" aria-label="Alejar">−</button><button type="button" class="mini" id="mas" aria-label="Acercar">+</button></div>
     <div class="chk antes">
       <label><input type="checkbox" id="o-ejes"> Ejes</label><label><input type="checkbox" id="o-elip"> Elipse de inercia</label><label><input type="checkbox" id="o-cotas"> Cotas</label><label><input type="checkbox" id="o-num"> Números</label>
     </div>

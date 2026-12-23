@@ -26,10 +26,9 @@ const DEF = () => ({ u: 'mm', ur: 'cm', P: [], op: { ejes: true, elip: false, co
 
 let state = DEF(), sol = null, sel = 0, herr = 'mover', hueco = false, texSrc = '';
 let vista = null; // { k: px por unidad, cx, cy: centro en unidades }
-let gesto = null, borr = null, atras = []; // gesto de arrastre, pieza a medio dibujar e historial
+let gesto = null, borr = null; // gesto de arrastre y pieza a medio dibujar
 const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(state)); } catch (_) { /* sin almacenamiento */ } };
 const copia = () => JSON.stringify(state.P);
-function apuntar(antes) { if (antes !== copia() && atras[atras.length - 1] !== antes) { atras.push(antes); if (atras.length > 60) atras.shift(); } $('deshacer').disabled = !atras.length; }
 const numeros = (p) => { const o = { t: p.t, s: p.s, serie: p.serie, n: p.n }; for (const k of ['x', 'y', 'b', 'h', 'd', 'r']) o[k] = num(p[k]); o.g = p.g === '' || p.g == null ? 0 : num(p.g); if (p.v) o.v = p.v.map((a) => a.map(num)); return o; };
 
 // ---------- cálculo y resultados ----------
@@ -101,7 +100,7 @@ function pintarLista() {
           + `<div><label for="c-${i}-n">Tamaño</label><select id="c-${i}-n" data-k="n">${Object.keys(Secciones.PERFILES[p.serie]).map((n) => `<option${+n === +p.n ? ' selected' : ''}>${n}</option>`).join('')}</select></div></div>`;
       } else if (t.campos.length) h += '<div class="row">' + t.campos.map(([k, l]) => campo(k, `${l} (${u})`, p[k], i)).join('') + '</div>';
       if (p.t === 'poli') {
-        h += '<table class="ver"><thead><tr><th>Vértice</th><th>x (' + u + ')</th><th>y (' + u + ')</th><th></th></tr></thead><tbody>' + p.v.map((a, j) => `<tr><td>${j + 1}</td>${[0, 1].map((e) => `<td><input data-k="v" data-j="${j}" data-e="${e}" type="text" aria-label="${'xy'[e]} del vértice ${j + 1}" value="${esc(a[e])}"></td>`).join('')}<td><button type="button" class="mini" data-a="qv" data-j="${j}" aria-label="Quitar el vértice ${j + 1}"${p.v.length < 4 ? ' disabled' : ''}>×</button></td></tr>`).join('') + '</tbody></table>'
+        h += '<table class="ver"><thead><tr><th>Vértice</th><th>x (' + u + ')</th><th>y (' + u + ')</th><th></th></tr></thead><tbody>' + p.v.map((a, j) => `<tr><td>${j + 1}</td>${[0, 1].map((e) => `<td><input id="c-${i}-v-${j}-${e}" data-k="v" data-j="${j}" data-e="${e}" type="text" aria-label="${'xy'[e]} del vértice ${j + 1}" value="${esc(a[e])}"></td>`).join('')}<td><button type="button" class="mini" data-a="qv" data-j="${j}" aria-label="Quitar el vértice ${j + 1}"${p.v.length < 4 ? ' disabled' : ''}>×</button></td></tr>`).join('') + '</tbody></table>'
           + `<button type="button" class="mini" data-a="mv"${p.v.length >= MAXV ? ' disabled' : ''}>+ Vértice</button>`;
       } else {
         h += '<div class="row">' + campo('x', `x (${u})`, p.x, i) + campo('y', `y (${u})`, p.y, i) + (p.t === 'circ' ? '' : campo('g', 'Giro (°)', p.g, i)) + '</div>';
@@ -117,7 +116,6 @@ function sincronizar() {
   for (const k of ['ejes', 'elip', 'cotas', 'num']) $('o-' + k).checked = state.op[k];
   $('nota-ej').textContent = EJ[state.ej] ? EJ[state.ej].nota : '';
   $('nueva').querySelectorAll('button').forEach((b) => (b.disabled = state.P.length >= MAXP));
-  $('deshacer').disabled = !atras.length;
   document.querySelectorAll('[data-h]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.h === herr)));
   $('hueco').checked = hueco;
   $('sv').classList.toggle('dib', herr !== 'mover');
@@ -126,8 +124,8 @@ function sincronizar() {
   pintarLista();
 }
 function todo(encaja) { if (sel >= state.P.length) sel = state.P.length - 1; if (encaja) vista = null; sincronizar(); calcular(); }
-// Cambia las piezas y guarda el paso anterior para «Deshacer»
-function cambiar(fn, encaja) { const a = copia(); fn(); state.ej = ''; apuntar(a); todo(encaja); if (!encaja) reencajar(); }
+// El historial de deshacer y rehacer lo lleva comun/extras.js comparando el estado tras cada gesto
+function cambiar(fn, encaja) { fn(); state.ej = ''; todo(encaja); if (!encaja) reencajar(); }
 
 // ---------- dibujo ----------
 function el(tag, at, t) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (t != null) e.textContent = t; return e; }
@@ -291,12 +289,12 @@ svg.addEventListener('pointerdown', (ev) => {
   }
   if (herr !== 'mover') { if (state.P.length >= MAXP) return; const q = punto(ev); borr = { t: herr, a: q, b: q }; gesto = { tipo: 'dibujo' }; cap(ev); return; }
   const t = tirador(ev), z = t ? null : bajo(ev);
-  if (t) gesto = { tipo: 'tira', t, antes: copia() };
+  if (t) gesto = { tipo: 'tira', t };
   else if (z) {
     const ya = z.i - 1 === sel;
     if (!ya) { sel = z.i - 1; sincronizar(); if (sol.Z) pintarTablas(!sol.err); dibujar(); }
     if (ev.pointerType === 'touch' && !ya) return;
-    gesto = { tipo: 'mueve', z, ini: mundo(ev), antes: copia(), p0: JSON.parse(JSON.stringify(state.P[sel])) };
+    gesto = { tipo: 'mueve', z, ini: mundo(ev), p0: JSON.parse(JSON.stringify(state.P[sel])) };
   } else if (ev.pointerType !== 'touch') gesto = { tipo: 'vista', ini: [ev.clientX, ev.clientY], c: [vista.cx, vista.cy] };
   if (gesto) cap(ev);
 });
@@ -336,12 +334,13 @@ function soltar() {
   const g = gesto; gesto = null;
   if (g.tipo === 'dibujo') { const p = deBorrador(); borr = null; if (p) { herr = 'mover'; nueva(p); } else dibujar(); return; }
   if (g.tipo === 'vista') return;
-  apuntar(g.antes); sincronizar(); calcular(); reencajar();
+  sincronizar(); calcular(); reencajar();
 }
 svg.addEventListener('pointerup', soltar);
 svg.addEventListener('pointercancel', () => { if (gesto && gesto.tipo === 'dibujo') { borr = null; gesto = null; dibujar(); } else soltar(); });
 svg.addEventListener('pointerleave', () => { $('coord').textContent = ''; });
 svg.addEventListener('keydown', (ev) => {
+  if ((ev.ctrlKey || ev.metaKey) && !ev.shiftKey && ev.key.toLowerCase() === 'z' && quitarVertice()) { ev.preventDefault(); return; }
   const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[ev.key], p = state.P[sel];
   if (ev.key === 'Escape') { borr = null; herr = 'mover'; sincronizar(); dibujar(); } else if (ev.key === 'Enter') cerrarPoli();
   else if ((ev.key === 'Delete' || ev.key === 'Backspace') && p) { ev.preventDefault(); cambiar(() => state.P.splice(sel, 1)); } else if (d && p) {
@@ -355,7 +354,15 @@ $('encajar').addEventListener('click', () => { encajar(); dibujar(); });
 document.querySelectorAll('[data-h]').forEach((b) => b.addEventListener('click', () => { herr = b.dataset.h; borr = null; sincronizar(); dibujar(); }));
 $('hueco').addEventListener('change', (ev) => { hueco = ev.target.checked; });
 $('cerrar').addEventListener('click', cerrarPoli);
-$('deshacer').addEventListener('click', () => { const a = atras.pop(); if (!a) return; state.P = JSON.parse(a); state.ej = ''; borr = null; todo(); reencajar(); });
+// Con un polígono a medio dibujar, deshacer quita el último vértice; si no, los botones hacen lo mismo que Ctrl+Z y Ctrl+Y
+function quitarVertice() {
+  if (!borr || borr.t !== 'poli') return false;
+  borr.v.pop(); if (!borr.v.length) borr = null;
+  $('cerrar').hidden = !borr || borr.v.length < 3; dibujar(); return true;
+}
+const tecla = (key) => dispatchEvent(new KeyboardEvent('keydown', { key, ctrlKey: true, cancelable: true }));
+$('deshacer').addEventListener('click', () => { if (!quitarVertice()) tecla('z'); });
+$('rehacer').addEventListener('click', () => tecla('y'));
 
 // ---------- formulario ----------
 $('nueva').addEventListener('click', (ev) => {
@@ -383,9 +390,6 @@ $('lista').addEventListener('click', (ev) => {
     }
   });
 });
-let antesEscribir = null;
-$('lista').addEventListener('focusin', (ev) => { if (ev.target.matches('input')) antesEscribir = copia(); });
-$('lista').addEventListener('focusout', (ev) => { if (ev.target.matches('input') && antesEscribir) { apuntar(antesEscribir); antesEscribir = null; } });
 $('lista').addEventListener('input', (ev) => {
   const e = ev.target; if (!e.matches('input')) return;
   const p = state.P[+e.closest('.pieza').dataset.i];
@@ -405,7 +409,7 @@ $('ur').addEventListener('change', (ev) => { state.ur = ev.target.value; calcula
 for (const k of ['ejes', 'elip', 'cotas', 'num']) $('o-' + k).addEventListener('change', (ev) => { state.op[k] = ev.target.checked; guardar(); dibujar(); });
 $('steiner').addEventListener('click', (ev) => { const r = ev.target.closest('tr[data-i]'); if (r) { sel = +r.dataset.i; sincronizar(); calcular(); } });
 $('vaciar').addEventListener('click', () => cambiar(() => { state.P = []; }, true));
-$('ej').addEventListener('change', (ev) => { const n = ev.target.value; ev.target.value = ''; if (EJ[n]) X.cambiar(() => { const a = copia(); cargarEjemplo(n); apuntar(a); todo(true); }, true); });
+$('ej').addEventListener('change', (ev) => { const n = ev.target.value; ev.target.value = ''; if (EJ[n]) X.cambiar(() => { cargarEjemplo(n); todo(true); }, true); });
 function cargarEjemplo(n) { state.P = JSON.parse(JSON.stringify(EJ[n].P)); state.u = 'mm'; state.ur = 'cm'; state.ej = n; sel = 0; herr = 'mover'; borr = null; }
 $('copiar-tex').addEventListener('click', async (ev) => {
   const b = ev.currentTarget;
@@ -438,7 +442,9 @@ Informe.boton($('acciones'), () => {
     figuras: [[dibujoInforme, 'Sección con sus ejes']], tituloFiguras: 'Dibujo', pasos: [['Resolución paso a paso', $('pasos')]],
   };
 });
-const X = Extras.iniciar({ clave: CLAVE, barra: $('acciones'), estado: () => state, valido: valida, poner: (d) => { atras = []; poner(d); }, huella: (d) => ({ u: d.u, P: d.P }), vacio: (d) => !d.P.length });
+const X = Extras.iniciar({ clave: CLAVE, barra: $('acciones'), estado: () => state, valido: valida, poner: (d) => poner(d), restaurar, huella: (d) => ({ u: d.u, P: d.P }), vacio: (d) => !d.P.length });
+// Como poner, pero sin perder la pieza elegida, la herramienta ni el encuadre
+function restaurar(d) { const u = state.u; if (!state.P.length) sel = 0; state = d; borr = null; gesto = null; todo(d.u !== u); reencajar(); }
 function poner(d) {
   state = DEF();
   if (valida(d)) {

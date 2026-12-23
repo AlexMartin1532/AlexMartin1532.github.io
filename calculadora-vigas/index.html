@@ -368,8 +368,8 @@ function calcular() {
   const r = Vigas.resolver(viga);
   const errs = [...(r.ok ? [] : r.errores), ...(sc && !sc.ok ? sc.errores : [])];
   $('errores').innerHTML = errs.length ? `<div class="err" role="alert">${errs.map((e) => `<p>${e}</p>`).join('')}</div>` : '';
-  // con datos erróneos se atenúan los resultados anteriores, no el aviso
-  for (const c of $('res').children) if (c.id !== 'errores') c.style.opacity = r.ok ? 1 : .35;
+  // con datos erróneos se ocultan los resultados anteriores (dejando su hueco, para que la página no salte); no el aviso ni los botones
+  for (const c of $('res').children) if (c.id !== 'errores' && c.id !== 'acciones') c.style.visibility = r.ok ? '' : 'hidden';
   $('pdf').disabled = !r.ok;
   if (!r.ok) { ultimo = null; return; }
   ultimo = r;
@@ -393,7 +393,7 @@ function calcular() {
     ['V máx', fmt(r.Vmax.valor) + ' <i>kN</i>', `en x = ${fmt(r.Vmax.x)} m`]);
   if (r.sigma) k.push([r.sigma.conAxil ? 'σ máx (axil + flexión)' : r.hayAxil ? 'σ de flexión, sin axil' : 'σ máx (flexión)', fmt(r.sigma.valor, 1) + ' <i>MPa</i>', `en x = ${fmt(r.sigma.x)} m`]);
   const cp = r.comprobacion;
-  if (cp) k.push(['Aprovechamiento η', fmt(cp.eta * 100, 1) + ' <i>%</i>', cp.cumple ? `Cumple · n = ${fmt(cp.n)}` : `No cumple: σ > f<sub>yd</sub> = ${fmt(cp.fyd, 1)} MPa`, cp.cumple ? 'ok' : 'ko']);
+  if (cp) k.push(['Aprovechamiento η', fmt(cp.eta * 100, 1) + ' <i>%</i>', cp.cumple ? (isFinite(cp.n) ? `Cumple · n = ${fmt(cp.n)}` : 'Cumple · sin tensión') : `No cumple: σ > f<sub>yd</sub> = ${fmt(cp.fyd, 1)} MPa`, cp.cumple ? 'ok' : 'ko']);
   if (r.tau) k.push(['τ máx (cortante)', fmt(r.tau.valor, 1) + ' <i>MPa</i>', r.tau.adm ? `${r.tau.cumple ? 'Cumple' : 'No cumple'} · límite ${fmt(r.tau.adm, 1)} MPa` : `en x = ${fmt(r.tau.x)} m`, r.tau.adm ? (r.tau.cumple ? 'ok' : 'ko') : 0]);
   if (r.flecha) {
     const ad = r.flecha.adm;

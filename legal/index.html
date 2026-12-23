@@ -34,7 +34,7 @@ button.borrar:hover{background:#e4002b;color:#fff}
 </head>
 <body>
 <a class="salto" href="#contenido">Saltar al contenido</a>
-<div class="sitebar" role="banner"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../circulo-de-mohr/">Mohr</a><a href="../tablas-vapor-agua/">Vapor</a><a href="../ciclo-refrigeracion-r134a/">R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos<span class="largo"> de aire</span></a></nav></div></div>
+<div class="sitebar" role="banner"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><details name="menu"><summary>Estructuras</summary><div><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../propiedades-de-secciones/">Propiedades de secciones</a><a href="../circulo-de-mohr/">Círculo de Mohr</a></div></details><details name="menu"><summary>Máquinas</summary><div><a href="../calculadora-engranajes/">Engranajes</a><a href="../trenes-de-engranajes/">Trenes de engranajes</a><a href="../vibraciones-un-grado-de-libertad/">Vibraciones</a></div></details><details name="menu"><summary>Termodinámica</summary><div><a href="../tablas-vapor-agua/">Tablas de vapor</a><a href="../ciclo-rankine/">Ciclo Rankine</a><a href="../ciclo-refrigeracion-r134a/">Refrigerante R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos de aire</a></div></details><details name="menu"><summary>Fluidos</summary><div><a href="../perdidas-de-carga-tuberias/">Pérdidas de carga</a><a href="../punto-funcionamiento-bomba/">Bombas y cavitación</a></div></details></nav></div></div>
 <main class="wrap" id="contenido">
 <h1>Aviso legal y privacidad</h1>
 <p class="upd">Última actualización: 22 de diciembre de 2026.</p>
@@ -96,6 +96,13 @@ button.borrar:hover{background:#e4002b;color:#fff}
 <tr><td><code>aire-v1</code></td><td>Guardar el último ciclo de la calculadora de ciclos de aire.</td></tr>
 <tr><td><code>vapor-v1</code></td><td>Guardar los últimos estados de las tablas de vapor.</td></tr>
 <tr><td><code>r134a-v1</code></td><td>Guardar los últimos estados de la calculadora de R134a.</td></tr>
+<tr><td><code>secciones-v1</code></td><td>Guardar la última sección de la calculadora de propiedades de secciones.</td></tr>
+<tr><td><code>engranajes-v1</code></td><td>Guardar el último par de la calculadora de engranajes.</td></tr>
+<tr><td><code>trenes-v1</code></td><td>Guardar el último tren de la calculadora de trenes de engranajes.</td></tr>
+<tr><td><code>vibra-v1</code></td><td>Guardar el último sistema de la calculadora de vibraciones.</td></tr>
+<tr><td><code>rankine-v1</code></td><td>Guardar el último ciclo de la calculadora del ciclo Rankine.</td></tr>
+<tr><td><code>tuberias-v1</code></td><td>Guardar la última tubería de la calculadora de pérdidas de carga.</td></tr>
+<tr><td><code>bombas-v1</code></td><td>Guardar la última instalación de la calculadora de bombas.</td></tr>
 <tr><td><code>…-previo</code></td><td>Copia de tus datos (por ejemplo, <code>vigas-v1-previo</code>) que se guarda al abrir un ejemplo o un enlace, para poder volver a ellos. Se borra al pulsar «Volver a mis datos».</td></tr>
 </tbody>
 </table>
@@ -107,7 +114,7 @@ button.borrar:hover{background:#e4002b;color:#fff}
 <div class="sitepie" role="contentinfo"><div class="wrap">Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <a href="../">Más calculadoras</a> · <a href="./">Aviso legal y privacidad</a></div></div>
 <script>
 document.getElementById('borrar').addEventListener('click', function () {
-  try { ['tema', 'vigas-v1', 'cerchas-v1', 'mohr-v1', 'aire-v1', 'vapor-v1', 'r134a-v1'].forEach(function (k) { localStorage.removeItem(k); localStorage.removeItem(k + '-previo'); }); } catch (_) {}
+  try { ['tema', 'vigas-v1', 'cerchas-v1', 'mohr-v1', 'aire-v1', 'vapor-v1', 'r134a-v1', 'secciones-v1', 'engranajes-v1', 'trenes-v1', 'vibra-v1', 'rankine-v1', 'tuberias-v1', 'bombas-v1'].forEach(function (k) { localStorage.removeItem(k); localStorage.removeItem(k + '-previo'); }); } catch (_) {}
   document.documentElement.dataset.theme = 'light';
   document.getElementById('borrado').textContent = 'Hecho: no queda nada guardado.';
 });

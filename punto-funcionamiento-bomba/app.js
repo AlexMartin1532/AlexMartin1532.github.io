@@ -166,7 +166,7 @@ function pintarTablas() {
     ['Altura que da la bomba', hay(g.hv, F(g.hB) + ' m'), hay(g.r, F(g.hI) + ' m')],
   ];
   if (isFinite(g.pv) || isFinite(g.pn)) filas.push(['Rendimiento', hay(g.pv, fmt(g.ev, 1) + ' %'), hay(g.pn, fmt(g.en, 1) + ' %')], ['Potencia en el eje', hay(g.pv, F(g.pv) + ' kW'), hay(g.pn, F(g.pn) + ' kW')]);
-  $('tab-reg').innerHTML = '<thead><tr><th></th><th>Con válvula</th><th>Con velocidad</th></tr></thead><tbody>' + filas.map((x) => `<tr>${x.map((y) => `<td>${y}</td>`).join('')}</tr>`).join('') + '</tbody>';
+  $('tab-reg').innerHTML = '<thead><tr><th><span class="oculto">Magnitud</span></th><th>Con válvula</th><th>Con velocidad</th></tr></thead><tbody>' + filas.map((x) => `<tr>${x.map((y) => `<td>${y}</td>`).join('')}</tr>`).join('') + '</tbody>';
 }
 function inline(s) {
   return s.split('$').map((g, k) => (k % 2 ? (window.katex ? katex.renderToString(g, { throwOnError: false }) : esc(g)) : esc(g))).join('').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
@@ -499,10 +499,10 @@ function start(d) {
   sincronizar(); calcular();
 }
 // fórmulas de las ayudas del formulario (comun/teoria.js pinta la guía, el glosario y la teoría)
-if (window.katex) document.querySelectorAll('main [data-tex]').forEach((e) => { katex.render(e.dataset.tex, e, { throwOnError: false }); e.removeAttribute('data-tex'); });
+if (window.katex) document.querySelectorAll('.calc [data-tex]').forEach((e) => { katex.render(e.dataset.tex, e, { throwOnError: false }); e.removeAttribute('data-tex'); });
 window.claude?.hot?.snapshot?.(() => state);
 function probarEjemplo() { const e = $('ej'); e.value = 'pozo'; e.dispatchEvent(new Event('change')); }
-$('probar').addEventListener('click', () => { probarEjemplo(); document.querySelector('main').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+$('probar').addEventListener('click', () => { probarEjemplo(); document.querySelector('.calc').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
 if (/[?&]ejemplo\b/.test(location.search)) setTimeout(probarEjemplo, 80);
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }

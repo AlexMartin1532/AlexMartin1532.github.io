@@ -100,7 +100,7 @@ function pintarLista() {
           + `<div><label for="c-${i}-n">Tamaño</label><select id="c-${i}-n" data-k="n">${Object.keys(Secciones.PERFILES[p.serie]).map((n) => `<option${+n === +p.n ? ' selected' : ''}>${n}</option>`).join('')}</select></div></div>`;
       } else if (t.campos.length) h += '<div class="row">' + t.campos.map(([k, l]) => campo(k, `${l} (${u})`, p[k], i)).join('') + '</div>';
       if (p.t === 'poli') {
-        h += '<table class="ver"><thead><tr><th>Vértice</th><th>x (' + u + ')</th><th>y (' + u + ')</th><th></th></tr></thead><tbody>' + p.v.map((a, j) => `<tr><td>${j + 1}</td>${[0, 1].map((e) => `<td><input id="c-${i}-v-${j}-${e}" data-k="v" data-j="${j}" data-e="${e}" type="text" aria-label="${'xy'[e]} del vértice ${j + 1}" value="${esc(a[e])}"></td>`).join('')}<td><button type="button" class="mini" data-a="qv" data-j="${j}" aria-label="Quitar el vértice ${j + 1}"${p.v.length < 4 ? ' disabled' : ''}>×</button></td></tr>`).join('') + '</tbody></table>'
+        h += '<table class="ver"><thead><tr><th>Vértice</th><th>x (' + u + ')</th><th>y (' + u + ')</th><th><span class="oculto">Quitar</span></th></tr></thead><tbody>' + p.v.map((a, j) => `<tr><td>${j + 1}</td>${[0, 1].map((e) => `<td><input id="c-${i}-v-${j}-${e}" data-k="v" data-j="${j}" data-e="${e}" type="text" aria-label="${'xy'[e]} del vértice ${j + 1}" value="${esc(a[e])}"></td>`).join('')}<td><button type="button" class="mini" data-a="qv" data-j="${j}" aria-label="Quitar el vértice ${j + 1}"${p.v.length < 4 ? ' disabled' : ''}>×</button></td></tr>`).join('') + '</tbody></table>'
           + `<button type="button" class="mini" data-a="mv"${p.v.length >= MAXV ? ' disabled' : ''}>+ Vértice</button>`;
       } else {
         h += '<div class="row">' + campo('x', `x (${u})`, p.x, i) + campo('y', `y (${u})`, p.y, i) + (p.t === 'circ' ? '' : campo('g', 'Giro (°)', p.g, i)) + '</div>';
@@ -459,6 +459,6 @@ function poner(d) {
 let previo = null; try { previo = JSON.parse(localStorage.getItem(CLAVE) || 'null'); } catch (_) { /* datos rotos */ }
 poner(previo);
 function probarEjemplo() { const e = $('ej'); e.value = 't'; e.dispatchEvent(new Event('change')); }
-$('probar').addEventListener('click', () => { probarEjemplo(); document.querySelector('main').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+$('probar').addEventListener('click', () => { probarEjemplo(); document.querySelector('.calc').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
 if (/[?&]ejemplo\b/.test(location.search)) setTimeout(probarEjemplo, 80);
 }

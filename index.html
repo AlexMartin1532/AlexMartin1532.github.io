@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculadoras de ingeniería paso a paso: vigas, celosías, Mohr y termodinámica</title>
-<meta name="description" content="Calculadoras de ingeniería mecánica y estructuras en español que explican la resolución paso a paso: vigas, celosías, círculo de Mohr, tablas de vapor, R134a y ciclos de aire. Gratis y sin registro.">
+<title>Calculadoras de ingeniería paso a paso: vigas, celosías, engranajes y termodinámica</title>
+<meta name="description" content="Calculadoras de ingeniería mecánica y estructuras en español que explican la resolución paso a paso: vigas, celosías, secciones, engranajes, vibraciones, tuberías, bombas y ciclos termodinámicos. Gratis y sin registro.">
 <link rel="canonical" href="https://calculadorasingenieria.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Calculadoras de ingeniería paso a paso">
@@ -39,7 +39,7 @@ h1 span{color:var(--red)}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero .img{display:none}.ejs .ppal{flex:1 1 100%;justify-content:center}}
 .lead{font-size:clamp(16px,1.8vw,19px);color:var(--grey);max-width:62ch;margin:14px 0 0}
 h2{font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:34px 0 14px;font-weight:700;color:var(--grey)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
 .card{display:flex;flex-direction:column;border:1.5px solid var(--ink);color:inherit;text-decoration:none;background:var(--bg);transition:transform .12s}
 .card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--red)}
 .card:focus-visible{outline:3px solid var(--red);outline-offset:3px}
@@ -72,18 +72,18 @@ svg .c{stroke:var(--red);fill:none;stroke-width:2.5;stroke-linejoin:round}
 </head>
 <body>
 <a class="salto" href="#contenido">Saltar al contenido</a>
-<div class="sitebar" role="banner"><div class="wrap"><a class="marca" href="./">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="calculadora-vigas/">Vigas</a><a href="calculadora-celosias/">Celosías</a><a href="circulo-de-mohr/">Mohr</a><a href="tablas-vapor-agua/">Vapor</a><a href="ciclo-refrigeracion-r134a/">R134a</a><a href="ciclos-otto-diesel-brayton/">Ciclos<span class="largo"> de aire</span></a></nav></div></div>
+<div class="sitebar" role="banner"><div class="wrap"><a class="marca" href="./">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><details name="menu"><summary>Estructuras</summary><div><a href="calculadora-vigas/">Vigas</a><a href="calculadora-celosias/">Celosías</a><a href="propiedades-de-secciones/">Propiedades de secciones</a><a href="circulo-de-mohr/">Círculo de Mohr</a></div></details><details name="menu"><summary>Máquinas</summary><div><a href="calculadora-engranajes/">Engranajes</a><a href="trenes-de-engranajes/">Trenes de engranajes</a><a href="vibraciones-un-grado-de-libertad/">Vibraciones</a></div></details><details name="menu"><summary>Termodinámica</summary><div><a href="tablas-vapor-agua/">Tablas de vapor</a><a href="ciclo-rankine/">Ciclo Rankine</a><a href="ciclo-refrigeracion-r134a/">Refrigerante R134a</a><a href="ciclos-otto-diesel-brayton/">Ciclos de aire</a></div></details><details name="menu"><summary>Fluidos</summary><div><a href="perdidas-de-carga-tuberias/">Pérdidas de carga</a><a href="punto-funcionamiento-bomba/">Bombas y cavitación</a></div></details></nav></div></div>
 <main class="wrap" id="contenido">
   <section class="hero">
     <div>
-    <h1>Problemas de estructuras y termodinámica resueltos <span>como en el examen</span></h1>
+    <h1>Problemas de ingeniería mecánica resueltos <span>como en el examen</span></h1>
     <p class="lead">No solo el resultado: cada calculadora escribe la resolución completa, para que entiendas de dónde sale cada número. Gratis, en español y sin registro. Hecha por un estudiante de ingeniería mecánica.</p>
-    <p class="ejs"><a class="ppal" href="calculadora-vigas/?ejemplo">▶ Ver una viga resuelta</a><a href="calculadora-celosias/?ejemplo">Celosía</a><a href="circulo-de-mohr/?ejemplo">Círculo de Mohr</a><a href="tablas-vapor-agua/?ejemplo">Ciclo Rankine</a></p>
+    <p class="ejs"><a class="ppal" href="calculadora-vigas/?ejemplo">▶ Ver una viga resuelta</a><a href="calculadora-celosias/?ejemplo">Celosía</a><a href="circulo-de-mohr/?ejemplo">Círculo de Mohr</a><a href="ciclo-rankine/?ejemplo">Ciclo Rankine</a><a href="calculadora-engranajes/?ejemplo">Engranajes</a></p>
     </div>
     <a class="img" href="calculadora-vigas/?ejemplo" tabindex="-1" aria-hidden="true"><img src="comun/vistas/vigas.webp" width="1000" height="800" alt=""></a>
   </section>
 
-  <h2>Estructuras</h2>
+  <h2>Estructuras y resistencia de materiales</h2>
   <div class="grid">
     <a class="card" href="calculadora-vigas/">
       <svg viewBox="0 0 300 120" aria-hidden="true"><path class="k" d="M30 70h240"/><path class="k" d="M60 70l-10 16h20zM240 70l-10 16h20z"/><path class="r" d="M150 22v38"/><path class="r" d="M144 52l6 10 6-10z"/><path d="M60 70 Q150 104 240 70" stroke="currentColor" fill="none" stroke-width="1.5" stroke-dasharray="4 4" opacity=".45"/></svg>
@@ -95,9 +95,33 @@ svg .c{stroke:var(--red);fill:none;stroke-width:2.5;stroke-linejoin:round}
       <div class="t"><h3>Celosías</h3><p>Pratt, Howe, Warren o dibujo libre. Esfuerzos por el método de los nudos y de Ritter, pandeo de Euler y cables.</p></div>
       <span class="ir">Abrir →</span>
     </a>
+    <a class="card" href="propiedades-de-secciones/">
+      <svg viewBox="0 0 300 120" aria-hidden="true"><path class="k" d="M95 20H205V44H164V104H136V44H95Z"/><path class="c" d="M70 52H232M150 8V114" stroke-dasharray="8 5" stroke-width="1.5"/><circle class="r" cx="150" cy="52" r="4.5"/></svg>
+      <div class="t"><h3>Propiedades de secciones</h3><p>Dibuja una sección compuesta: centro de gravedad, inercias con Steiner, ejes principales y módulos resistentes.</p></div>
+      <span class="ir">Abrir →</span>
+    </a>
     <a class="card" href="circulo-de-mohr/">
       <svg viewBox="0 0 300 120" aria-hidden="true"><path class="k" d="M50 60h210M120 12v98" stroke-width="1.5"/><circle class="c" cx="165" cy="60" r="44"/><path class="k" d="M134 29L196 91"/><circle class="r" cx="134" cy="29" r="4"/><circle class="r" cx="196" cy="91" r="4"/><circle class="r" cx="209" cy="60" r="4"/><circle class="r" cx="121" cy="60" r="4"/></svg>
       <div class="t"><h3>Círculo de Mohr</h3><p>Tensiones principales, cortante máximo y giro del elemento, en 2D y 3D, con los criterios de Tresca y von Mises.</p></div>
+      <span class="ir">Abrir →</span>
+    </a>
+  </div>
+
+  <h2>Máquinas y vibraciones</h2>
+  <div class="grid">
+    <a class="card" href="calculadora-engranajes/">
+      <svg viewBox="0 0 300 120" aria-hidden="true"><path class="c" d="M132.7 56.5L142.9 57.2L142.9 62.8L132.7 63.5L131.7 67.3L140.1 73.1L137.4 77.8L128.2 73.4L125.4 76.2L129.8 85.4L125.1 88.1L119.3 79.7L115.5 80.7L114.8 90.9L109.2 90.9L108.5 80.7L104.7 79.7L98.9 88.1L94.2 85.4L98.6 76.2L95.8 73.4L86.6 77.8L83.9 73.1L92.3 67.3L91.3 63.5L81.1 62.8L81.1 57.2L91.3 56.5L92.3 52.7L83.9 46.9L86.6 42.2L95.8 46.6L98.6 43.8L94.2 34.6L98.9 31.9L104.7 40.3L108.5 39.3L109.2 29.1L114.8 29.1L115.5 39.3L119.3 40.3L125.1 31.9L129.8 34.6L125.4 43.8L128.2 46.6L137.4 42.2L140.1 46.9L131.7 52.7Z"/><circle class="k" cx="112" cy="60" r="5"/><path class="k" d="M223.8 56.0L233.9 57.3L233.9 62.7L223.8 64.0L223.1 68.5L232.3 72.9L230.7 78.0L220.6 76.1L218.6 80.1L226.0 87.2L222.8 91.5L213.8 86.6L210.6 89.8L215.5 98.8L211.2 102.0L204.1 94.6L200.1 96.6L202.0 106.7L196.9 108.3L192.5 99.1L188.0 99.8L186.7 109.9L181.3 109.9L180.0 99.8L175.5 99.1L171.1 108.3L166.0 106.7L167.9 96.6L163.9 94.6L156.8 102.0L152.5 98.8L157.4 89.8L154.2 86.6L145.2 91.5L142.0 87.2L149.4 80.1L147.4 76.1L137.3 78.0L135.7 72.9L144.9 68.5L144.2 64.0L134.1 62.7L134.1 57.3L144.2 56.0L144.9 51.5L135.7 47.1L137.3 42.0L147.4 43.9L149.4 39.9L142.0 32.8L145.2 28.5L154.2 33.4L157.4 30.2L152.5 21.2L156.8 18.0L163.9 25.4L167.9 23.4L166.0 13.3L171.1 11.7L175.5 20.9L180.0 20.2L181.3 10.1L186.7 10.1L188.0 20.2L192.5 20.9L196.9 11.7L202.0 13.3L200.1 23.4L204.1 25.4L211.2 18.0L215.5 21.2L210.6 30.2L213.8 33.4L222.8 28.5L226.0 32.8L218.6 39.9L220.6 43.9L230.7 42.0L232.3 47.1L223.1 51.5Z"/><circle class="k" cx="184" cy="60" r="5"/></svg>
+      <div class="t"><h3>Engranajes</h3><p>Rectos y helicoidales: geometría, recubrimiento, fuerzas y resistencia a flexión y a presión superficial.</p></div>
+      <span class="ir">Abrir →</span>
+    </a>
+    <a class="card" href="trenes-de-engranajes/">
+      <svg viewBox="0 0 300 120" aria-hidden="true"><circle class="k" cx="150" cy="60" r="50"/><circle class="c" cx="150" cy="60" r="18"/><circle class="k" cx="150" cy="26" r="15"/><circle class="k" cx="179.5" cy="77" r="15"/><circle class="k" cx="120.5" cy="77" r="15"/><circle class="r" cx="150" cy="60" r="3.5"/></svg>
+      <div class="t"><h3>Trenes de engranajes</h3><p>Ordinarios y planetarios, conectados entre sí. Relación de transmisión, velocidad y sentido de giro de cada eje.</p></div>
+      <span class="ir">Abrir →</span>
+    </a>
+    <a class="card" href="vibraciones-un-grado-de-libertad/">
+      <svg viewBox="0 0 300 120" aria-hidden="true"><path class="k" d="M44 14H116M80 14V26L68 32L92 42L68 52L92 62L80 68V74"/><path class="k" d="M58 74H102V104H58Z"/><path class="k" d="M150 60H274M150 14V106" stroke-width="1.5"/><path class="c" d="M150 60L152 50.4L154 42.0L156 35.2L158 30.3L160 27.5L162 26.9L164 28.4L166 31.7L168 36.5L170 42.5L172 49.2L174 56.1L176 62.9L178 69.1L180 74.3L182 78.4L184 81.0L186 82.3L188 82.1L190 80.5L192 77.8L194 74.2L196 69.9L198 65.3L200 60.6L202 56.2L204 52.3L206 49.0L208 46.7L210 45.3L212 44.9L214 45.4L216 46.8L218 49.0L220 51.6L222 54.6L224 57.8L226 60.9L228 63.8L230 66.2L232 68.2L234 69.5L236 70.1L238 70.1L240 69.5L242 68.3L244 66.7L246 64.8L248 62.7L250 60.6L252 58.5L254 56.7L256 55.2L258 54.1L260 53.4L262 53.1L264 53.3L266 53.9L268 54.8L270 56.0"/></svg>
+      <div class="t"><h3>Vibraciones</h3><p>Un grado de libertad: libres, amortiguadas y forzadas. Frecuencia natural, resonancia y transmisibilidad, con animación.</p></div>
       <span class="ir">Abrir →</span>
     </a>
   </div>
@@ -109,6 +133,11 @@ svg .c{stroke:var(--red);fill:none;stroke-width:2.5;stroke-linejoin:round}
       <div class="t"><h3>Tablas de vapor</h3><p>Agua según IAPWS-IF97 con diagrama T-s interactivo. Estados, título e interpolación en las tablas explicada.</p></div>
       <span class="ir">Abrir →</span>
     </a>
+    <a class="card" href="ciclo-rankine/">
+      <svg viewBox="0 0 300 120" aria-hidden="true"><path class="k" d="M176 34L226 20V74L176 60Z"/><path class="k" d="M58 34H100V92H58Z"/><path class="c" d="M79 34V22H176V34M212 71V96H100"/><circle class="r" cx="156" cy="96" r="8"/><path class="k" d="M226 47H254"/></svg>
+      <div class="t"><h3>Ciclo Rankine</h3><p>Simple, con recalentamiento y regenerativo. Estados, extracciones, trabajo y rendimiento, con esquema y diagrama T-s.</p></div>
+      <span class="ir">Abrir →</span>
+    </a>
     <a class="card" href="ciclo-refrigeracion-r134a/">
       <svg viewBox="0 0 300 120" aria-hidden="true"><path class="k" d="M40 106V12M40 106h230"/><path class="k" d="M72 106C92 44 130 20 160 20C192 20 206 60 200 106"/><path class="c" d="M103 40V84H202L230 40Z"/><circle class="r" cx="103" cy="40" r="3.5"/><circle class="r" cx="103" cy="84" r="3.5"/><circle class="r" cx="202" cy="84" r="3.5"/><circle class="r" cx="230" cy="40" r="3.5"/></svg>
       <div class="t"><h3>Refrigerante R134a</h3><p>Diagrama p-h, ciclos de refrigeración y bomba de calor: potencia frigorífica, trabajo del compresor y COP.</p></div>
@@ -117,6 +146,20 @@ svg .c{stroke:var(--red);fill:none;stroke-width:2.5;stroke-linejoin:round}
     <a class="card" href="ciclos-otto-diesel-brayton/">
       <svg viewBox="0 0 300 120" aria-hidden="true"><path class="k" d="M40 106V12M40 106h230"/><path class="c" d="M75 28H118C140 52 188 70 240 76V98C170 92 105 70 75 28Z"/><circle class="r" cx="75" cy="28" r="3.5"/><circle class="r" cx="118" cy="28" r="3.5"/><circle class="r" cx="240" cy="76" r="3.5"/><circle class="r" cx="240" cy="98" r="3.5"/></svg>
       <div class="t"><h3>Ciclos de aire</h3><p>Otto, Diesel, mixto y Brayton con regenerador. Estados, calor, trabajo, rendimiento y diagramas p-v y T-s.</p></div>
+      <span class="ir">Abrir →</span>
+    </a>
+  </div>
+
+  <h2>Fluidos</h2>
+  <div class="grid">
+    <a class="card" href="perdidas-de-carga-tuberias/">
+      <svg viewBox="0 0 300 120" aria-hidden="true"><path class="k" d="M40 78H260M40 104H260"/><path class="k" d="M80 78V30M220 78V54" /><path class="c" d="M80 30L220 54" stroke-dasharray="7 5"/><path class="r" d="M120 91H172"/><path class="r" d="M172 85L184 91L172 97Z"/></svg>
+      <div class="t"><h3>Pérdidas de carga</h3><p>Caudal, diámetro o pérdida de una tubería con Darcy-Weisbach y Colebrook, accesorios y diagrama de Moody.</p></div>
+      <span class="ir">Abrir →</span>
+    </a>
+    <a class="card" href="punto-funcionamiento-bomba/">
+      <svg viewBox="0 0 300 120" aria-hidden="true"><path class="k" d="M60 108V12M60 108H256"/><path class="k" d="M60 30Q160 32 236 92"/><path class="c" d="M60 84Q150 80 236 26"/><circle class="r" cx="174" cy="58.5" r="5"/></svg>
+      <div class="t"><h3>Bombas y cavitación</h3><p>Punto de funcionamiento, potencia y NPSH, con bombas en serie o en paralelo y cambio de velocidad.</p></div>
       <span class="ir">Abrir →</span>
     </a>
   </div>
@@ -147,7 +190,7 @@ svg .c{stroke:var(--red);fill:none;stroke-width:2.5;stroke-linejoin:round}
   <h2 id="sobre">Sobre el proyecto</h2>
   <section class="sobre" aria-labelledby="sobre">
     <div>
-      <p>Soy <b>Alejandro Martín</b>, estudiante de ingeniería mecánica. Hago estas calculadoras para resolver los mismos problemas que salen en los exámenes de resistencia de materiales, estructuras y termodinámica, y para que se vea de dónde sale cada número, no solo el resultado final.</p>
+      <p>Soy <b>Alejandro Martín</b>, estudiante de ingeniería mecánica. Hago estas calculadoras para resolver los mismos problemas que salen en los exámenes de resistencia de materiales, estructuras, máquinas, fluidos y termodinámica, y para que se vea de dónde sale cada número, no solo el resultado final.</p>
       <p>Cada herramienta sigue los convenios y las tablas que se usan en clase. Si encuentras un error o quieres que añada una calculadora, escríbeme a <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>.</p>
     </div>
     <ul>

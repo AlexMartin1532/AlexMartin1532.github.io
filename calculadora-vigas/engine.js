@@ -509,8 +509,9 @@
         const [P1, P2] = prim(tr);
         return { a: EI * (ini[k].th + C1 - P1(tr.x1)), b: EI * (ini[k].y - ini[k].th * tr.x1 - P2(tr.x1) + P1(tr.x1) * tr.x1 + C0) };
       });
-      // La flecha máxima está en un extremo de la viga, en una rótula o donde y' = 0
-      const cand = [0, L, ...rotulas];
+      // La flecha máxima está en un extremo de la viga, en una rótula o donde y' = 0. Los límites de tramo se
+      // añaden aparte: si y' = 0 cae justo en uno, la búsqueda por cambio de signo puede no verlo
+      const cand = [0, L, ...rotulas, ...tramos.map((tr) => tr.x2)];
       tramos.forEach((tr) => {
         const m = 60, dx = (tr.x2 - tr.x1) / m;
         for (let q = 0; q < m; q++) {

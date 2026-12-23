@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ciclo Rankine: calcular el rendimiento paso a paso</title>
+<meta name="description" content="Calcula el ciclo Rankine simple, con recalentamiento y regenerativo: estados, fracciones de extracción, trabajo, rendimiento, esquema de la instalación y diagrama T-s, con la resolución paso a paso.">
+<link rel="canonical" href="https://calculadorasingenieria.com/ciclo-rankine/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ciclo Rankine: calcular el rendimiento paso a paso">
+<meta property="og:description" content="Calcula el ciclo Rankine simple, con recalentamiento y regenerativo: estados, fracciones de extracción, trabajo, rendimiento, esquema de la instalación y diagrama T-s, con la resolución paso a paso.">
+<meta property="og:url" content="https://calculadorasingenieria.com/ciclo-rankine/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://calculadorasingenieria.com/comun/vistas/og-rankine.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Calculadora del ciclo Rankine: esquema de la instalación y diagrama T-s">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../comun/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../comun/sitio.css">
+<script src="../comun/tema.js"></script>
+<link href="../comun/fuentes/archivo.css" rel="stylesheet">
+<link rel="stylesheet" href="../comun/katex/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6f6f6f,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--soft:light-dark(#f5f5f5,#181818);--dome:light-dark(#fdecef,#2a1216);--blue:light-dark(#1d4ed8,#7aa2ff);--ora:light-dark(#c25e00,#f0a040);--teal:light-dark(#0e7490,#4fc3d9);--vio:light-dark(#7c22ce,#c58bff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{border-top:10px solid var(--ink);padding:22px 0 10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(32px,5.5vw,52px);line-height:1.05;margin:0;font-stretch:112%;font-weight:800;letter-spacing:-.01em}
+h1 span{color:var(--red)}
+.sub{color:var(--grey);margin:8px 0 0;max-width:75ch}
+.sub a{color:var(--ink)}
+main{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
+
+h2{font-size:20px;font-stretch:112%;font-weight:800;margin:0 0 10px;border-top:3px solid var(--ink);padding-top:8px}
+label{display:block;font-size:13px;color:var(--grey);margin-bottom:3px}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);background:var(--bg);border-radius:0}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-bottom:12px}
+.btn{min-height:44px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 12px}
+.btn:hover,.btn.main{background:var(--ink);color:var(--bg)}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.btns .btn{flex:1 1 120px}
+.hint{font-size:13px;color:var(--grey);margin:0 0 10px}
+.scroll{overflow-x:auto;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--grey);font-weight:600;text-align:left;padding:4px 3px;border-bottom:1.5px solid var(--ink)}
+td{padding:3px;border-bottom:1px solid var(--line);vertical-align:bottom}
+.ed td:first-child{font-weight:800;width:2em;text-align:center;color:var(--red);vertical-align:middle}
+.ed label{margin:0;font-size:12px}
+.ed input,.ed select{min-height:40px;padding:6px}
+.ed .par{width:7.2em}
+.del{border:0;background:none;cursor:pointer;min-height:40px;min-width:36px;font-size:20px;color:var(--grey)}
+.del:hover{color:var(--red)}
+.rerr td{border-bottom:0;color:var(--red);font-size:13px;padding-top:0}
+.chk{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:12px}
+.chk label{display:flex;gap:8px;align-items:center;margin:0;font-size:15px;color:var(--ink);cursor:pointer;min-height:36px}
+.chk input{width:20px;min-height:20px;accent-color:var(--red)}
+.leg{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:13px;color:var(--grey);margin-bottom:6px}
+.leg span::before{content:"";display:inline-block;width:18px;height:3px;margin-right:6px;vertical-align:middle;background:currentColor}
+.leg .lb{color:var(--blue)}.leg .lo{color:var(--ora)}.leg .lt{color:var(--teal)}.leg .lx{color:var(--grey)}.leg .ld{color:var(--ink)}
+.fig{position:relative}
+svg{display:block;width:100%;overflow:visible;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+svg text{font:12px Archivo,sans-serif;fill:var(--ink)}
+#sv{border:1.5px solid var(--line);cursor:crosshair}
+#lect{position:absolute;top:10px;right:10px;background:var(--bg);border:1.5px solid var(--ink);padding:8px 10px;font-size:13px;line-height:1.45;min-width:170px;font-variant-numeric:tabular-nums;pointer-events:none}
+#lect.fijo{pointer-events:auto}
+#lect b{font-size:14px}
+#lect .btn{min-height:36px;font-size:14px;margin-top:6px;width:100%}
+#lect .x{position:absolute;top:0;right:0;border:0;background:none;min-height:30px;min-width:30px;cursor:pointer;color:var(--grey);font-size:18px}
+.res td,.res th{text-align:right;padding:6px 6px;white-space:nowrap}.res td:first-child,.res th:first-child{text-align:center}
+.res td:first-child{font-weight:800;color:var(--red)}
+.bal select{min-height:38px;padding:4px 6px;width:auto;font-size:15px}.bal td{vertical-align:middle}.bal th:nth-child(3){text-align:left}.bal td:nth-child(3){text-align:left;color:var(--grey);font-size:14px}
+.kpi.ac b{color:var(--red)}
+.res td:nth-child(2),.res th:nth-child(2){text-align:left}
+.res tr{cursor:pointer}.res tr.sel td{background:var(--soft)}
+details{border-top:3px solid var(--ink);padding-top:8px;margin-top:18px}
+summary{cursor:pointer;font-weight:800;font-stretch:112%;font-size:20px;min-height:44px}
+.pasos-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
+.pasos-bar select{width:auto;min-height:40px;font-weight:600}
+#copiar-tex,.cop{min-height:40px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 12px;font-size:14px}
+#copiar-tex:hover,.cop:hover{background:var(--ink);color:var(--bg)}
+#tex-src{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;margin-top:8px}
+.pasos{overflow-x:auto}
+.pasos h4{margin:16px 0 6px;font-size:16px;color:var(--red)}
+.pasos p{margin:4px 0;font-variant-numeric:tabular-nums;max-width:75ch}
+.eq{overflow-x:auto;overflow-y:hidden;margin:6px 0 10px;padding:2px 0}
+.eq .katex-display{margin:0;text-align:left}
+.eq .katex-display>.katex{text-align:left}
+.katex{font-size:1.05em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));column-gap:14px;border-top:3px solid var(--ink);margin:4px 0 12px}
+.kpi{padding:8px 10px 10px 0}
+.kpi b{display:block;font-size:clamp(20px,2.2vw,26px);font-stretch:112%;font-weight:800;line-height:1.15}
+.kpi b i{font-style:normal;font-size:14px;font-weight:600}
+.kpi small{color:var(--grey);font-size:13px}
+.guia{margin:14px 0 0;border-top:3px solid var(--ink)}
+.guia .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 28px;padding:6px 0 14px}
+.guia h3{font-size:15px;margin:14px 0 4px;color:var(--red);font-weight:800}
+.guia dl{margin:0}.guia dt{font-weight:700;margin-top:8px}.guia dd{margin:2px 0 0;font-size:15px}
+.guia dd span{color:var(--grey)}
+#cargando{color:var(--grey);font-size:13px;min-height:1.5em;margin:4px 0}
+footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding:14px 0 30px}
+
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-bottom:6px}
+.fig h3{font-size:14px;margin:0 0 4px;color:var(--grey);font-weight:600}
+.sv{border:1.5px solid var(--line);cursor:crosshair}
+.lect{position:absolute;top:28px;right:8px;background:var(--bg);border:1.5px solid var(--ink);padding:6px 9px;font-size:13px;line-height:1.45;min-width:150px;font-variant-numeric:tabular-nums;pointer-events:none}
+.lect b{font-size:14px}
+.leg .lr{color:var(--red)}.leg .lbl{color:var(--blue)}
+.res tr.ideal td{color:var(--grey);font-style:italic}
+.res tr.tot td{font-weight:800;border-top:1.5px solid var(--ink)}
+.err{color:var(--red);font-weight:600;border:1.5px solid var(--red);padding:8px 10px;margin:0 0 12px}
+.fs{border:0;padding:0;margin:0}
+.ciclos{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-bottom:14px;border:1.5px solid var(--ink)}
+.ciclos button{min-height:44px;border:0;background:none;cursor:pointer;font-weight:700;font-size:15px;padding:0 4px}
+.ciclos button:nth-child(odd){border-right:1.5px solid var(--ink)}.ciclos button:nth-child(n+3){border-top:1.5px solid var(--ink)}
+.ciclos button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cal{border-left:4px solid var(--red);padding-left:10px;margin-bottom:14px}.cal .row{margin-bottom:8px}
+.fila{display:flex;gap:6px;align-items:end}.fila>div{flex:1}
+.kpi b{white-space:nowrap;font-size:clamp(20px,2vw,24px)}
+#mas-cal{width:100%;margin-bottom:16px}
+.fig{margin-bottom:18px}.fig h2{margin-bottom:8px}
+#sv-esq{display:block;height:auto;margin:0 auto}
+.res td:nth-child(2){font-size:15px}
+#tcomp td:first-child,#tcomp th:first-child{display:none}
+</style>
+</head>
+<body>
+<div class="sitebar"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../circulo-de-mohr/">Mohr</a><a href="../tablas-vapor-agua/">Vapor</a><a href="../ciclo-rankine/" aria-current="page">Rankine</a><a href="../ciclo-refrigeracion-r134a/">R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos<span class="largo"> de aire</span></a></nav></div></div>
+<header><div class="wrap">
+  <h1>Ciclo Rankine: <span>rendimiento paso a paso</span></h1>
+  <p class="sub">Simple, con recalentamiento, con regeneración o con las dos cosas. Escribe los datos del enunciado y obtén los estados, las fracciones de extracción, el rendimiento, el esquema de la instalación y el diagrama T-s, con la resolución completa. Para estados sueltos del agua usa las <a href="../tablas-vapor-agua/">tablas de vapor</a>.</p>
+  <button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><span class="probar-nota">Rellena un problema típico y muestra el resultado, el paso a paso y la exportación.</span>
+</div></header>
+
+<div class="wrap"><details class="guia uso" id="uso">
+  <summary>Cómo usar la calculadora del ciclo Rankine, paso a paso</summary>
+  <ol>
+    <li><b>Elige el ciclo</b>Simple, con recalentamiento, con regeneración o con ambos. Los datos que se piden cambian con cada uno.</li>
+    <li><b>Elige las unidades</b>Al cambiarlas, los datos que ya hayas escrito se convierten. Vale coma o punto decimal.</li>
+    <li><b>Escribe la caldera y el condensador</b>Presión de la caldera y temperatura de entrada a la turbina, o «Vapor saturado». El condensador se puede dar por presión o por temperatura.</li>
+    <li><b>Pon los rendimientos</b>100 % si la turbina y la bomba son ideales. Si no, el rendimiento isoentrópico del enunciado.</li>
+    <li><b>Añade el recalentamiento y los calentadores</b>Para cada extracción, su presión y el tipo de calentador. Puedes poner hasta tres, en cualquier orden.</li>
+    <li><b>Lee los resultados</b>Los números del esquema y del diagrama T-s son los de la tabla de estados. Toca una fila de la tabla para resaltar ese estado en los dos dibujos.</li>
+    <li><b>Sigue la resolución</b>Está completa al final, con las tablas y los balances de cada calentador. «Copiar LaTeX» se lleva las ecuaciones, «Descargar PDF» genera un informe con todo y «Copiar enlace» crea un enlace que abre este mismo problema.</li>
+  </ol>
+  <p class="uso-nota">Tus datos se guardan en este navegador: al volver encontrarás el último ciclo que calculaste. Si prefieres verlo ya relleno, pulsa «Probar con un ejemplo». Con Ctrl+Z deshaces el último cambio y con Ctrl+Y lo rehaces.</p>
+</details></div>
+<div class="wrap"><details class="guia" id="guia">
+  <summary>Glosario: qué significa cada opción y cada resultado</summary>
+  <div class="cols">
+  <div>
+    <h3>Los ciclos</h3>
+    <dl>
+      <dt>Rankine simple</dt><dd>Es el ciclo de las centrales de vapor: la bomba sube la presión del agua líquida, la caldera la convierte en vapor a presión constante, la turbina lo expande y el condensador lo devuelve a líquido saturado.</dd>
+      <dt>Recalentamiento</dt><dd>El vapor se expande en una turbina de alta, vuelve a la caldera a calentarse y termina de expandirse en una de baja. Permite subir la presión de la caldera sin que el vapor salga demasiado húmedo.</dd>
+      <dt>Regeneración</dt><dd>Se saca parte del vapor de la turbina para precalentar el agua que va a la caldera. Da menos trabajo por kilogramo, pero ahorra más calor y el rendimiento sube.</dd>
+      <dt>Numeración de los estados</dt><dd>Primero la línea de agua, desde la salida del condensador (1) hasta la caldera; después la turbina, y al final los drenajes. <span>Tu enunciado puede numerarlos de otra manera: guíate por el esquema.</span></dd>
+    </dl>
+    <h3>Calentadores</h3>
+    <dl>
+      <dt>Abierto (de mezcla)</dt><dd>El vapor extraído se mezcla con el agua, y sale líquido saturado a la presión de extracción. Necesita una bomba detrás.</dd>
+      <dt>Cerrado, drenaje en cascada</dt><dd>Las corrientes no se mezclan. El vapor se condensa, y el líquido pasa por una válvula al calentador de presión inferior o al condensador.</dd>
+      <dt>Cerrado, drenaje bombeado</dt><dd>El vapor condensado se bombea hasta la presión de la línea de agua y se mezcla con ella después del calentador.</dd>
+      <dt>Diferencia terminal</dt><dd>Grados que le faltan al agua, a la salida de un calentador cerrado, para llegar a la temperatura de saturación del vapor extraído. Con 0 es el calentador ideal. <span>Si tu enunciado da la temperatura de salida del agua, resta: <span data-tex="T_{\text{sat}} - T_{\text{salida}}">T<sub>sat</sub> − T<sub>salida</sub></span>.</span></dd>
+      <dt><span data-tex="y">y</span> · fracción de extracción</dt><dd>Parte de cada kilogramo de vapor de la caldera que se desvía a un calentador. El subíndice es el número del estado de la extracción.</dd>
+    </dl>
+  </div>
+  <div>
+    <h3>Datos</h3>
+    <dl>
+      <dt><span data-tex="\eta_t">η<sub>t</sub></span> · rendimiento de la turbina</dt><dd>Rendimiento isoentrópico: <span data-tex="\eta_t = \dfrac{h_{\text{entrada}} - h_{\text{salida}}}{h_{\text{entrada}} - h_{\text{salida,s}}}">η<sub>t</sub> = (h<sub>entrada</sub> − h<sub>salida</sub>)/(h<sub>entrada</sub> − h<sub>salida,s</sub>)</span>. Los estados con «s» son los de la expansión ideal.</dd>
+      <dt>Rendimiento con extracciones</dt><dd>Hay dos costumbres: aplicarlo siempre desde la entrada de la turbina, o tramo a tramo, de una extracción a la siguiente. El resultado cambia algo, así que mira cuál usan en tu asignatura.</dd>
+      <dt><span data-tex="\eta_b">η<sub>b</sub></span> · rendimiento de la bomba</dt><dd><span data-tex="w_b = \dfrac{v\,\Delta p}{\eta_b}">w<sub>b</sub> = (v Δp)/(η<sub>b</sub>)</span>, con el agua como líquido incompresible.</dd>
+      <dt>Caudal o potencia</dt><dd>Opcional. Con el caudal de vapor se calculan las potencias; con la potencia neta, el caudal necesario.</dd>
+      <dt>Calentamiento del agua de refrigeración</dt><dd>Opcional. Grados que sube el agua que enfría el condensador; con ellos se calcula su caudal.</dd>
+    </dl>
+    <h3>Resultados</h3>
+    <dl>
+      <dt>Rendimiento <span data-tex="\eta">η</span></dt><dd><span data-tex="\eta = w_{\text{neto}}/q_{\text{entra}}">η = w<sub>neto</sub>/q<sub>entra</sub></span>. El calor que entra incluye el del recalentador.</dd>
+      <dt>Trabajos y calores</dt><dd>En kJ por cada kilogramo de vapor que sale de la caldera. Con extracciones, cada equipo se multiplica por la fracción que pasa por él.</dd>
+      <dt>Título a la salida</dt><dd>Fracción de vapor a la salida de la turbina. Conviene que no baje de 0,88 o 0,90, porque las gotas erosionan los álabes.</dd>
+      <dt>Consumo específico</dt><dd>Kilogramos de vapor por cada kWh producido: <span data-tex="3600/w_{\text{neto}}">3600/w<sub>neto</sub></span>.</dd>
+      <dt>Comparación</dt><dd>El mismo problema sin recalentar o sin regenerar, para ver qué aporta cada mejora.</dd>
+      <dt>Diagrama T-s</dt><dd>Rojo: entra calor; azul: sale calor; negro: turbina y bombas; morado: intercambios dentro de los calentadores. Las líneas finas del fondo son isóbaras, isoentálpicas, isócoras y de título constante, y se pueden quitar una a una; las isóbaras del propio ciclo van más marcadas. La expansión real va discontinua, porque solo se conocen sus extremos. <span>Con extracciones no circula la misma masa por todas las líneas, así que el área encerrada no es el trabajo neto.</span></dd>
+    </dl>
+  </div>
+  </div>
+</details></div>
+
+<div class="wrap"><main class="movil">
+  <section aria-label="Datos del ciclo">
+    <h2>Ciclo</h2>
+    <div class="ciclos" role="group" aria-label="Tipo de ciclo">
+      <button type="button" data-ciclo="simple">Simple</button><button type="button" data-ciclo="recal">Recalentamiento</button><button type="button" data-ciclo="regen">Regeneración</button><button type="button" data-ciclo="ambos">Los dos</button>
+    </div>
+    <div class="row">
+      <div><label for="ej">Ejemplos</label><select id="ej"><option value="">Elegir…</option><option value="simple">Rankine simple ideal</option><option value="real">Vapor saturado, turbina y bomba reales</option><option value="recal">Con recalentamiento</option><option value="regen">Regeneración con calentador abierto</option><option value="ambos">Recalentamiento y dos calentadores</option><option value="cascada">Recalentamiento y drenaje en cascada</option></select></div>
+    </div>
+    <p class="hint" id="nota-ej"></p>
+    <div class="row">
+      <div><label for="up">Presión</label><select id="up"><option value="MPa">MPa</option><option value="bar">bar</option><option value="kPa">kPa</option></select></div>
+      <div><label for="tu">Temperatura</label><select id="tu"><option value="C">°C</option><option value="K">K</option></select></div>
+    </div>
+
+    <h2>Caldera y turbina</h2>
+    <div class="row">
+      <div><label for="ent">Entrada a la turbina</label><select id="ent"><option value="T">Temperatura</option><option value="sat">Vapor saturado</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="pcal" id="l-pcal">p de la caldera</label><input id="pcal" type="text" inputmode="decimal"></div>
+      <div id="c-Tcal"><label for="Tcal" id="l-Tcal">T de entrada</label><input id="Tcal" type="text" inputmode="decimal"></div>
+    </div>
+    <div class="row">
+      <div><label for="etat" id="l-etat">η turbina (%)</label><input id="etat" type="text" inputmode="decimal"></div>
+      <div><label for="etab" id="l-etab">η bomba (%)</label><input id="etab" type="text" inputmode="decimal"></div>
+    </div>
+    <div class="row" id="c-conv">
+      <div><label for="conv">η de la turbina con extracciones</label><select id="conv"><option value="ent">Desde la entrada de la turbina</option><option value="tramo">Tramo a tramo</option></select></div>
+    </div>
+
+    <h2>Condensador</h2>
+    <div class="row">
+      <div><label for="mcon">Dato conocido</label><select id="mcon"><option value="p">Presión</option><option value="T">Temperatura</option></select></div>
+      <div><label for="vcon" id="l-vcon">Presión</label><input id="vcon" type="text" inputmode="decimal"></div>
+    </div>
+
+    <div id="c-recal">
+      <h2>Recalentamiento</h2>
+      <div class="row">
+        <div><label for="pr" id="l-pr">p de recalentamiento</label><input id="pr" type="text" inputmode="decimal"></div>
+        <div><label for="Tr" id="l-Tr">T de salida</label><input id="Tr" type="text" inputmode="decimal"></div>
+      </div>
+    </div>
+
+    <div id="c-regen">
+      <h2>Calentadores</h2>
+      <div id="cals"></div>
+      <button type="button" class="btn" id="mas-cal">+ Añadir calentador</button>
+    </div>
+
+    <h2>Potencia (opcional)</h2>
+    <div class="row">
+      <div><label for="mpot">Dato conocido</label><select id="mpot"><option value="m">Caudal de vapor</option><option value="W">Potencia neta</option></select></div>
+      <div><label for="vpot" id="l-vpot">Caudal</label><input id="vpot" type="text" inputmode="decimal"></div>
+    </div>
+    <div class="row">
+      <div><label for="dTw" id="l-dTw">Calentamiento del agua de refrigeración (°C)</label><input id="dTw" type="text" inputmode="decimal"></div>
+    </div>
+  </section>
+
+  <section aria-label="Esquema, diagrama y resultados" id="res">
+    <div class="acciones antes" id="acciones"></div>
+    <div id="error" class="err antes" hidden role="alert"></div>
+    <div class="kpis antes" id="kpis"></div>
+    <div class="fig antes2"><h2>Esquema de la instalación</h2><div class="scroll"><svg id="sv-esq" role="img" aria-label="Esquema de la instalación con los estados numerados"></svg></div></div>
+    <div class="fig" style="position:static"><h2>Diagrama T-s</h2>
+      <div class="leg"><span style="color:var(--red)">Entra calor</span><span class="lb">Sale calor</span><span class="ld">Turbina y bombas</span><span style="color:var(--vio)">Dentro de los calentadores</span></div>
+      <div class="chk"><label><input type="checkbox" id="o-p"> <span style="color:var(--blue)">Isóbaras</span></label><label><input type="checkbox" id="o-h"> <span style="color:var(--ora)">Isoentálpicas (kJ/kg)</span></label><label><input type="checkbox" id="o-v"> <span style="color:var(--teal)">Isócoras (m³/kg)</span></label><label><input type="checkbox" id="o-x"> <span style="color:var(--grey)">Título x</span></label></div>
+      <div style="position:relative"><svg id="sv-ts" class="sv" role="img" aria-label="Diagrama temperatura-entropía del ciclo Rankine"></svg><div class="lect" id="lect-ts" hidden aria-live="polite"></div></div>
+      <p class="hint" id="avisos" style="margin-top:8px"></p>
+    </div>
+    <div><h2>Estados</h2><div class="scroll"><table class="res" id="test"></table></div></div>
+    <div><h2>Equipos</h2><div class="scroll"><table class="res" id="tproc"></table></div></div>
+    <div id="sec-comp"><h2>Qué aporta cada mejora</h2><div class="scroll"><table class="res" id="tcomp"></table></div></div>
+    <details id="det" open>
+      <summary>Resolución paso a paso</summary>
+      <div class="pasos-bar"><span></span><button type="button" id="copiar-tex">Copiar LaTeX</button></div>
+      <textarea id="tex-src" hidden readonly aria-label="Código LaTeX"></textarea>
+      <div class="pasos" id="pasos"></div>
+    </details>
+  </section>
+</main></div>
+<section class="teoria" id="teoria"><div>
+<h2>Cómo se resuelve un ciclo Rankine</h2>
+<p>Se buscan las entalpías de todos los estados en las tablas de vapor y se aplica el primer principio a cada equipo como sistema abierto en régimen estacionario, <span data-tex="q - w = \Delta h">q − w = Δh</span>. Estas fórmulas usan la numeración del ciclo simple: 1 salida del condensador, 2 salida de la bomba, 3 entrada a la turbina y 4 salida.</p>
+<h3>1. Bomba y turbina</h3>
+<p>El agua líquida casi no se comprime, y por eso la bomba consume muy poco. En la turbina, la entropía de entrada da el título de salida:</p>
+<div class="ec" data-tex="w_b = \frac{v_1\,(p_2 - p_1)}{\eta_b} \qquad x_{4s} = \frac{s_3 - s_f}{s_{fg}} \qquad h_4 = h_3 - \eta_t\,(h_3 - h_{4s})">wb = v1(p2 − p1)/ηb;  x4s = (s3 − sf)/sfg;  h4 = h3 − ηt(h3 − h4s)</div>
+<h3>2. Rendimiento</h3>
+<div class="ec" data-tex="\eta = \frac{w_t - w_b}{q_{\text{entra}}} = \frac{(h_3 - h_4) - (h_2 - h_1)}{h_3 - h_2} = 1 - \frac{h_4 - h_1}{h_3 - h_2}">η = (wt − wb)/qentra = ((h3 − h4) − (h2 − h1))/(h3 − h2) = 1 − (h4 − h1)/(h3 − h2)</div>
+<p>Sube si aumentan la presión o la temperatura de la caldera, o si baja la presión del condensador. Subir solo la presión de la caldera, o bajar la del condensador, empeora el título a la salida de la turbina; el recalentamiento lo corrige.</p>
+<h3>3. Fracción de extracción</h3>
+<p>Con regeneración, la incógnita es la fracción <span data-tex="y">y</span> que se extrae. Sale del balance de energía del calentador. En uno abierto y en uno cerrado con drenaje:</p>
+<div class="ec" data-tex="\text{abierto: }\ y = \frac{h_{\text{salida}} - h_{\text{agua}}}{h_{\text{ext}} - h_{\text{agua}}} \qquad \text{cerrado: }\ y = \frac{h_{\text{salida}} - h_{\text{agua}}}{h_{\text{ext}} - h_{\text{drenaje}}}">abierto: y = (hsalida − hagua)/(hext − hagua);  cerrado: y = (hsalida − hagua)/(hext − hdrenaje)</div>
+<p>Son las expresiones para un solo calentador por el que pasa 1 kg de agua. Con varios, se resuelven del de mayor presión al de menor, descontando lo ya extraído.</p>
+
+<h3>Ejemplo resuelto: ciclo regenerativo con un calentador abierto</h3>
+<p>El vapor entra en la turbina a 15 MPa y 600 °C, y el condensador está a 10 kPa. Se extrae vapor a 1,2 MPa para un calentador abierto. La turbina y las bombas son isoentrópicas. Es el ejemplo del botón «Probar con un ejemplo».</p>
+<ol>
+<li><b>Bomba 1:</b> a 10 kPa, <span data-tex="h_1 = 191{,}81\,\text{kJ/kg}">h<sub>1</sub> = 191,81 kJ/kg</span> y <span data-tex="v_1 = 0{,}0010103\,\text{m}^3\text{/kg}">v<sub>1</sub> = 0,0010103 m<sup>3</sup>/kg</span>. <div class="ec" data-tex="w_{b,1} = v_1\,(p_2 - p_1) = 0{,}0010103 \cdot (1200 - 10) = 1{,}20\,\text{kJ/kg}">w<sub>b,1</sub> = v<sub>1</sub> (p<sub>2</sub> − p<sub>1</sub>) = 0,0010103 · (1200 − 10) = 1,20 kJ/kg</div> <div class="ec" data-tex="h_2 = h_1 + w_{b,1} = 191{,}81 + 1{,}20 = 193{,}01\,\text{kJ/kg}">h<sub>2</sub> = h<sub>1</sub> + w<sub>b,1</sub> = 191,81 + 1,20 = 193,01 kJ/kg</div></li>
+<li><b>Calentador y bomba 2:</b> sale líquido saturado a 1,2 MPa, con <span data-tex="h_3 = 798{,}50\,\text{kJ/kg}">h<sub>3</sub> = 798,50 kJ/kg</span> y <span data-tex="v_3 = 0{,}0011385\,\text{m}^3\text{/kg}">v<sub>3</sub> = 0,0011385 m<sup>3</sup>/kg</span>. <div class="ec" data-tex="w_{b,3} = v_3\,(p_4 - p_3) = 0{,}0011385 \cdot (15000 - 1200) = 15{,}71\,\text{kJ/kg}">w<sub>b,3</sub> = v<sub>3</sub> (p<sub>4</sub> − p<sub>3</sub>) = 0,0011385 · (15000 − 1200) = 15,71 kJ/kg</div> <div class="ec" data-tex="h_4 = h_3 + w_{b,3} = 798{,}50 + 15{,}71 = 814{,}21\,\text{kJ/kg}">h<sub>4</sub> = h<sub>3</sub> + w<sub>b,3</sub> = 798,50 + 15,71 = 814,21 kJ/kg</div></li>
+<li><b>Entrada a la turbina:</b> a 15 MPa y 600 °C, <span data-tex="h_5 = 3583{,}31\,\text{kJ/kg}">h<sub>5</sub> = 3583,31 kJ/kg</span> y <span data-tex="s_5 = 6{,}6797\,\text{kJ/(kg}\cdot\text{K)}">s<sub>5</sub> = 6,6797 kJ/(kg·K)</span>.</li>
+<li><b>Expansión:</b> con esa entropía, a 1,2 MPa el vapor está a 217,2 °C y <span data-tex="h_6 = 2858{,}88\,\text{kJ/kg}">h<sub>6</sub> = 2858,88 kJ/kg</span>. A 10 kPa el título es <span data-tex="x_7 = 0{,}8041">x<sub>7</sub> = 0,8041</span> y <span data-tex="h_7 = 2115{,}29\,\text{kJ/kg}">h<sub>7</sub> = 2115,29 kJ/kg</span>.</li>
+<li><b>Fracción extraída:</b> <div class="ec" data-tex="y = \frac{h_3 - h_2}{h_6 - h_2} = \frac{798{,}50 - 193{,}01}{2858{,}88 - 193{,}01} = 0{,}2271">y = (h<sub>3</sub> − h<sub>2</sub>)/(h<sub>6</sub> − h<sub>2</sub>) = (798,50 − 193,01)/(2858,88 − 193,01) = 0,2271</div></li>
+<li><b>Calores:</b> <div class="ec" data-tex="q_{\text{entra}} = h_5 - h_4 = 3583{,}31 - 814{,}21 = 2769{,}10\,\text{kJ/kg}">q<sub>entra</sub> = h<sub>5</sub> − h<sub>4</sub> = 3583,31 − 814,21 = 2769,10 kJ/kg</div> <div class="ec" data-tex="q_{\text{sale}} = (1 - y)\,(h_7 - h_1) = 0{,}7729 \cdot (2115{,}29 - 191{,}81) = 1486{,}61\,\text{kJ/kg}">q<sub>sale</sub> = (1 − y) (h<sub>7</sub> − h<sub>1</sub>) = 0,7729 · (2115,29 − 191,81) = 1486,61 kJ/kg</div></li>
+<li><b>Rendimiento:</b> <div class="ec" data-tex="\eta = 1 - \frac{q_{\text{sale}}}{q_{\text{entra}}} = 1 - \frac{1486{,}61}{2769{,}10} = 0{,}463 = 46{,}3\,\%">η = 1 − (q<sub>sale</sub>)/(q<sub>entra</sub>) = 1 − (1486,61)/(2769,10) = 0,463 = 46,3 %</div> Sin regeneración sería del 43,0 %.</li>
+</ol>
+<p class="autor">Hecha por Alejandro Martín, estudiante de ingeniería mecánica, con los mismos pasos que se piden en los exámenes. Si ves un error o echas en falta algo, escribe a <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>. <a href="../#sobre">Sobre el proyecto</a></p>
+</div></section>
+<footer><div class="wrap">Propiedades del agua según IAPWS-IF97, de 0 a 800 °C y hasta 100 MPa. No se incluyen pérdidas de carga ni de calor en las tuberías. Comprueba siempre con tus apuntes.</div></footer>
+<div class="sitepie"><div class="wrap">Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <a href="../">Más calculadoras</a> · <a href="../legal/">Aviso legal y privacidad</a></div></div>
+
+<script src="../comun/katex/katex.min.js"></script>
+<script src="../tablas-vapor-agua/if97.js"></script>
+<script src="rankine.js"></script>
+<script src="../comun/extras.js"></script>
+<script src="../comun/informe.js"></script>
+<script src="app.js"></script>
+<script src="../comun/teoria.js" defer></script>
+<script src="../comun/ecuaciones.js" defer></script>
+</body>
+</html>

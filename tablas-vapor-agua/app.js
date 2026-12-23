@@ -58,29 +58,29 @@ const L = (k, x) => LX(F[k](x));
 const LV = (k, x) => L(k, x) + lu(k);
 
 // ---------- estado de la página ----------
-const DEF = () => ({ unit: 'kPa', rows: [], vista: 'full', unir: 'ciclo', op: { p: true, x: true, h: false, v: false }, ver: 0, ej: 'rankine', tipos: [], mdot: '' });
+const DEF = () => ({ unit: 'kPa', rows: [], vista: 'full', unir: 'ciclo', op: { p: true, x: true, h: true, v: true }, lineas: 2, ver: 0, ej: 'rankine', tipos: [], mdot: '' });
 
 function ejemplo(nombre) {
   const kp = (pkPa) => String(pkPa / (FP[state.unit] * 1000)).replace('.', ',');
   if (nombre === 'rankine') {
-    return { rows: [['px', kp(10), '0'], ['pse', kp(10000), '1'], ['pT', kp(10000), '500'], ['pse', kp(10), '3']], unir: 'ciclo', op: { h: false }, nota: 'Ejemplo: ciclo Rankine simple entre 10 kPa y 10 MPa con vapor a 500 °C. 1 sale del condensador como líquido saturado, 1→2 bomba isoentrópica, 2→3 caldera a p constante, 3→4 turbina isoentrópica y 4→1 condensador.' };
+    return { rows: [['px', kp(10), '0'], ['pse', kp(10000), '1'], ['pT', kp(10000), '500'], ['pse', kp(10), '3']], unir: 'ciclo', nota: 'Ejemplo: ciclo Rankine simple entre 10 kPa y 10 MPa con vapor a 500 °C. 1 sale del condensador como líquido saturado, 1→2 bomba isoentrópica, 2→3 caldera a p constante, 3→4 turbina isoentrópica y 4→1 condensador.' };
   }
   if (nombre === 'recal') {
-    return { rows: [['px', kp(10), '0'], ['pse', kp(15000), '1'], ['pT', kp(15000), '600'], ['pse', kp(4000), '3'], ['pT', kp(4000), '600'], ['pse', kp(10), '5']], unir: 'ciclo', op: { h: false }, nota: 'Ejemplo: Rankine con recalentamiento. Turbina de alta de 15 MPa a 4 MPa, recalentamiento hasta 600 °C y turbina de baja hasta 10 kPa.' };
+    return { rows: [['px', kp(10), '0'], ['pse', kp(15000), '1'], ['pT', kp(15000), '600'], ['pse', kp(4000), '3'], ['pT', kp(4000), '600'], ['pse', kp(10), '5']], unir: 'ciclo', nota: 'Ejemplo: Rankine con recalentamiento. Turbina de alta de 15 MPa a 4 MPa, recalentamiento hasta 600 °C y turbina de baja hasta 10 kPa.' };
   }
   if (nombre === 'real') {
-    return { rows: [['px', kp(10), '0'], ['pis', kp(10000), '1', '85'], ['pT', kp(10000), '500'], ['pis', kp(10), '3', '85']], unir: 'ciclo', op: { h: false }, nota: 'Ejemplo: el mismo Rankine (10 kPa, 10 MPa, 500 °C) con turbina y bomba de rendimiento isoentrópico 85 %. Las salidas 2 y 4 se calculan a partir del estado isoentrópico; fíjate en que 3→4 ya no es vertical: la entropía aumenta.' };
+    return { rows: [['px', kp(10), '0'], ['pis', kp(10000), '1', '85'], ['pT', kp(10000), '500'], ['pis', kp(10), '3', '85']], unir: 'ciclo', nota: 'Ejemplo: el mismo Rankine (10 kPa, 10 MPa, 500 °C) con turbina y bomba de rendimiento isoentrópico 85 %. Las salidas 2 y 4 se calculan a partir del estado isoentrópico; fíjate en que 3→4 ya no es vertical: la entropía aumenta.' };
   }
   if (nombre === 'valv') {
-    return { rows: [['px', kp(2000), '0'], ['phe', kp(100), '1']], unir: 'orden', op: { h: true }, nota: 'Ejemplo: líquido saturado a 2 MPa que se estrangula en una válvula hasta 100 kPa. La entalpía se conserva (1→2 sigue una isoentálpica) y parte del líquido se evapora.' };
+    return { rows: [['px', kp(2000), '0'], ['phe', kp(100), '1']], unir: 'orden', nota: 'Ejemplo: líquido saturado a 2 MPa que se estrangula en una válvula hasta 100 kPa. La entalpía se conserva (1→2 sigue una isoentálpica) y parte del líquido se evapora.' };
   }
-  return { rows: [['Tx', '120', '0,25'], ['px', kp(200), '0,9'], ['ps', kp(500), '6,5'], ['Ts', '150', '7,2']], unir: 'no', op: { h: false }, nota: 'Ejemplo: varios estados de vapor húmedo y uno sobrecalentado, definidos con pares distintos.' };
+  return { rows: [['Tx', '120', '0,25'], ['px', kp(200), '0,9'], ['ps', kp(500), '6,5'], ['Ts', '150', '7,2']], unir: 'no', nota: 'Ejemplo: varios estados de vapor húmedo y uno sobrecalentado, definidos con pares distintos.' };
 }
 const filasDe = (e) => e.rows.map(([par, a, b, c]) => (c ? { par, a, b, c } : { par, a, b }));
 function cargarEjemplo(nombre) {
   const e = ejemplo(nombre);
   state.rows = filasDe(e);
-  state.unir = e.unir; Object.assign(state.op, e.op); state.ver = 0; state.ej = nombre; state.tipos = [];
+  state.unir = e.unir; state.ver = 0; state.ej = nombre; state.tipos = [];
 }
 
 // ---------- resolver un estado ----------
@@ -183,6 +183,31 @@ function cruces(fam, key, c) {
   }
   return out;
 }
+// Isócora punto a punto: a cada T, mezcla si v cae en la campana y si no se busca p (v baja al subir p)
+function isocora(v) {
+  const pts = [], add = (o) => pts.push({ s: o.s, T: o.T - K });
+  let dentro = null;
+  const punto = (T) => {
+    const sat = T < W.Tc ? W.satT(T) : null;
+    const liq = sat && v < sat.L.v; // sale de la campana por el lado del líquido
+    if (sat && !liq && v <= sat.V.v) return { o: W.mezcla(sat, (v - sat.L.v) / (sat.V.v - sat.L.v)), m: true };
+    let a = Math.log(liq ? sat.p * (1 + 1e-12) : W.pmin), b = Math.log(sat && !liq ? sat.p * (1 - 1e-12) : W.pmax);
+    if (W.pt(T, Math.exp(b)).v > v) return null;
+    for (let k = 0; k < 26; k++) { const c = (a + b) / 2; if (W.pt(T, Math.exp(c)).v > v) a = c; else b = c; }
+    return { o: W.pt(T, Math.exp((a + b) / 2)), m: false, liq };
+  };
+  for (let t = 0; t <= 800; t += t < 400 ? 5 : 20) {
+    const T = Math.max(273.16, t + K), q = punto(T);
+    if (!q) { if (pts.length) break; continue; }
+    if (dentro !== null && dentro.m && !q.m && !q.liq) { // vértice en la curva de vapor saturado
+      let a = dentro.T, b = T;
+      for (let k = 0; k < 24; k++) { const c = (a + b) / 2; if (W.satT(c).V.v >= v) a = c; else b = c; }
+      add(W.satT(a).V);
+    }
+    add(q.o); dentro = { m: q.m, T };
+  }
+  return pts;
+}
 const P_VER = [0.001, 0.01, 0.1, 0.5, 1, 2, 5, 10, W.pc, 50, 100];
 const H_VER = [500, 1000, 1500, 2000, 2500, 3000, 3500, 4000];
 const V_VER = [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100];
@@ -197,7 +222,7 @@ function precalcular() {
   ps.sort((a, b) => b - a);
   const fam = ps.map((p) => isobara(p, Tg));
   D.isoh = H_VER.map((h) => ({ c: h, pts: cruces(fam, 'h', h) }));
-  D.isov = V_VER.map((v) => ({ c: v, pts: cruces(fam, 'v', v) }));
+  D.isov = V_VER.map((v) => ({ c: v, pts: isocora(v) }));
   D.listo = true;
 }
 
@@ -249,6 +274,22 @@ function dibujar() {
     if (ang > 90 || ang < -90) { ang += 180; anchor = 'start'; }
     return `<text class="${cls}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" dy="-4" text-anchor="${anchor}" transform="rotate(${ang.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})" style="fill:${color};font-size:11px">${esc(txt)}</text>`;
   };
+  // Rótulo centrado sobre la línea, en el primer hueco libre a partir de la altura T0
+  const huecos = [];
+  const rotulo = (pts, txt, color, T0) => {
+    const orden = pts.map((q, i) => i).slice(1, -1).sort((a, b) => Math.abs(pts[a].T - T0) - Math.abs(pts[b].T - T0));
+    for (const i of orden) {
+      const q = pts[i], x = X(q.s), y = Y(q.T);
+      if (x < m.l + 14 || x > w - m.r - 14 || y < m.t + 14 || y > h - m.b - 14) continue;
+      if (huecos.some(([a, b]) => Math.abs(a - x) < 30 && Math.abs(b - y) < 18)) continue;
+      huecos.push([x, y]);
+      const a = pts[i - 1], b = pts[i + 1];
+      let ang = Math.atan2(Y(b.T) - Y(a.T), X(b.s) - X(a.s)) * 180 / Math.PI;
+      if (ang > 90) ang -= 180; else if (ang < -90) ang += 180;
+      return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" dy="4" text-anchor="middle" transform="rotate(${ang.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})" style="fill:${color};font-size:11px;paint-order:stroke;stroke:var(--bg);stroke-width:3px">${esc(txt)}</text>`;
+    }
+    return '';
+  };
   let s = `<defs><clipPath id="cp"><rect x="${m.l}" y="${m.t}" width="${w - m.l - m.r}" height="${h - m.t - m.b}"/></clipPath></defs>`;
   // rejilla
   const dT = Tmax > 400 ? 100 : 50;
@@ -265,8 +306,11 @@ function dibujar() {
     s += `<path d="${path(domoL.concat(domoV))}" fill="none" stroke="var(--ink)" stroke-width="2.4"/></g>`;
     if (state.op.x) { const T0 = Tmax * 0.04; let q = D.domo.find((d) => d.T >= T0) || D.domo[0]; s += [1, 3, 5, 7, 9].map((k) => `<text x="${X(q.sL + k / 10 * (q.sV - q.sL))}" y="${Y(T0) - 4}" text-anchor="middle" style="fill:var(--grey);font-size:11px">${k === 1 ? 'x = 0,1' : '0,' + k}</text>`).join(''); }
     if (state.op.p) for (const l of D.isob.slice().reverse()) s += etiqueta(l.pts, U() === 'kPa' && l.p >= 1 ? limpio(l.p) + ' MPa' : limpio(pU(l.p)) + ' ' + U(), 'var(--blue)', 'lp');
-    if (state.op.h) for (const l of D.isoh) s += etiqueta(l.pts, String(l.c), 'var(--ora)', 'lh');
-    if (state.op.v) for (const l of D.isov) s += etiqueta(l.pts, limpio(l.c), 'var(--teal)', 'lv');
+    for (const [x, y] of puestas) huecos.push([x, y], [x - 6, y + 18], [x - 12, y + 34]);
+    for (const { o } of resueltos) if (o) huecos.push([X(o.s), Y(o.T - K)], [X(o.s) + 14, Y(o.T - K) - 12]);
+    huecos.push([X(4.41) + 25, Y(374) - 10], [X(4.41) + 55, Y(374) - 10]);
+    if (state.op.h) for (const l of D.isoh) s += rotulo(l.pts, String(l.c), 'var(--ora)', l.c < 2700 ? Tmax * 0.2 : 0);
+    if (state.op.v) for (const l of D.isov) s += rotulo(l.pts, limpio(l.c), 'var(--teal)', Tmax * 0.68);
     const c = D.domo[D.domo.length - 1];
     if (c.T <= Tmax) s += `<circle cx="${X(c.sL)}" cy="${Y(c.T)}" r="4" fill="var(--ink)"/><text x="${X(c.sL) + 8}" y="${Y(c.T) - 8}" style="font-size:11px">Punto crítico</text>`;
     // procesos
@@ -799,7 +843,8 @@ const X = Extras.iniciar({
 function start(d) {
   state = DEF();
   if (!d || !Array.isArray(d.rows)) d = guardado();
-  if (d && Array.isArray(d.rows)) Object.assign(state, d, { op: { ...state.op, ...(d.op || {}) }, tipos: Array.isArray(d.tipos) ? d.tipos : [] });
+  // los datos sin «lineas» son de cuando isoentálpicas e isócoras venían apagadas: se encienden una vez
+  if (d && Array.isArray(d.rows)) Object.assign(state, d, { lineas: 2, op: { ...state.op, ...(d.op || {}), ...(d.lineas ? {} : { h: true, v: true }) }, tipos: Array.isArray(d.tipos) ? d.tipos : [] });
   else cargarEjemplo('rankine');
   // un ejemplo guardado sin tocar no cuenta como datos propios
   if (state.ej && JSON.stringify(state.rows) === JSON.stringify(filasDe(ejemplo(state.ej)))) X.marcarEjemplo();

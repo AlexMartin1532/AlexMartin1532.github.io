@@ -131,9 +131,9 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
     <li><b>Elige qué quieres calcular</b>«Pérdida» si conoces el caudal y el diámetro. «Caudal» si conoces el diámetro y la energía disponible. «Diámetro» si conoces el caudal y la pérdida que te puedes permitir.</li>
     <li><b>Elige el fluido</b>Para agua y aire basta la temperatura. Con «Otro fluido» escribes tú la densidad y la viscosidad, dinámica o cinemática.</li>
     <li><b>Describe la tubería</b>Longitud, diámetro interior y material. Si es un tubo comercial, elígelo en la lista y se rellena el diámetro.</li>
-    <li><b>Añade los accesorios</b>Entradas, codos, tes y válvulas, con su número. El coeficiente K sale solo y puedes cambiarlo por el de tus tablas.</li>
-    <li><b>Pon el desnivel</b>z<sub>2</sub> − z<sub>1</sub> es positivo si la tubería sube. Solo influye en las presiones, no en la pérdida por rozamiento.</li>
-    <li><b>Lee el diagrama de Moody</b>El punto rojo es tu tubería. Pasa el ratón o el dedo para leer f y ε/D en cualquier otro punto.</li>
+    <li><b>Añade los accesorios</b>Entradas, codos, tes y válvulas, con su número. El coeficiente <span data-tex="K">K</span> sale solo y puedes cambiarlo por el de tus tablas.</li>
+    <li><b>Pon el desnivel</b><span data-tex="z_2 - z_1">z<sub>2</sub> − z<sub>1</sub></span> es positivo si la tubería sube. Solo influye en las presiones, no en la pérdida por rozamiento.</li>
+    <li><b>Lee el diagrama de Moody</b>El punto rojo es tu tubería. Pasa el ratón o el dedo para leer <span data-tex="f">f</span> y <span data-tex="\varepsilon/D">ε/D</span> en cualquier otro punto.</li>
     <li><b>Sigue la resolución</b>Está completa al final. «Copiar LaTeX» se lleva las ecuaciones, «Descargar PDF» genera un informe con todo y «Copiar enlace» crea un enlace que abre este mismo problema.</li>
   </ol>
   <p class="uso-nota">Puedes usar coma o punto decimal. Si prefieres verlo ya relleno, pulsa «Probar con un ejemplo». Tus datos se guardan solos en este navegador.</p>
@@ -144,27 +144,27 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
   <div>
     <h3>Datos</h3>
     <dl>
-      <dt>Diámetro interior D</dt><dd>El del hueco por el que pasa el fluido, no el nominal ni el exterior. Un tubo de acero DN 100 de serie media tiene 105,3 mm de diámetro interior.</dd>
-      <dt>Rugosidad ε</dt><dd>Altura media de las irregularidades de la pared, en mm. Los valores de la lista son de tubos nuevos; con los años suben por corrosión e incrustaciones.</dd>
-      <dt>Coeficiente K</dt><dd>Pérdida de un accesorio medida en alturas de velocidad: h = K·V²/2g. Los valores varían entre libros y fabricantes; si tu enunciado da otros, escríbelos.</dd>
-      <dt>Salida a un depósito</dt><dd>K = 1: el chorro pierde toda su energía cinética al frenarse dentro del depósito. En los problemas entre dos depósitos hay que contar entrada y salida.</dd>
-      <dt>Pérdida disponible h<sub>L</sub></dt><dd>Energía por unidad de peso que se puede gastar en rozamiento. Entre dos depósitos abiertos es la diferencia de altura entre sus superficies.</dd>
-      <dt>Caída de presión p<sub>1</sub> − p<sub>2</sub></dt><dd>La diferencia entre dos manómetros. Una parte vence el desnivel y el resto es pérdida: h<sub>L</sub> = (p<sub>1</sub> − p<sub>2</sub>)/ρg − (z<sub>2</sub> − z<sub>1</sub>).</dd>
+      <dt>Diámetro interior <span data-tex="D">D</span></dt><dd>El del hueco por el que pasa el fluido, no el nominal ni el exterior. Un tubo de acero DN 100 de serie media tiene 105,3 mm de diámetro interior.</dd>
+      <dt>Rugosidad <span data-tex="\varepsilon">ε</span></dt><dd>Altura media de las irregularidades de la pared, en mm. Los valores de la lista son de tubos nuevos; con los años suben por corrosión e incrustaciones.</dd>
+      <dt>Coeficiente <span data-tex="K">K</span></dt><dd>Pérdida de un accesorio medida en alturas de velocidad: <span data-tex="h = K\,\dfrac{V^2}{2g}">h = K·V²/2g</span>. Los valores varían entre libros y fabricantes; si tu enunciado da otros, escríbelos.</dd>
+      <dt>Salida a un depósito</dt><dd><span data-tex="K = 1">K = 1</span>: el chorro pierde toda su energía cinética al frenarse dentro del depósito. En los problemas entre dos depósitos hay que contar entrada y salida.</dd>
+      <dt>Pérdida disponible <span data-tex="h_L">h<sub>L</sub></span></dt><dd>Energía por unidad de peso que se puede gastar en rozamiento. Entre dos depósitos abiertos es la diferencia de altura entre sus superficies.</dd>
+      <dt>Caída de presión <span data-tex="p_1 - p_2">p<sub>1</sub> − p<sub>2</sub></span></dt><dd>La diferencia entre dos manómetros. Una parte vence el desnivel y el resto es pérdida: <span data-tex="h_L = \dfrac{p_1 - p_2}{\rho g} - (z_2 - z_1)">h<sub>L</sub> = (p<sub>1</sub> − p<sub>2</sub>)/ρg − (z<sub>2</sub> − z<sub>1</sub>)</span>.</dd>
       <dt>Unidades</dt><dd>Cambiar la unidad solo cambia la etiqueta, no convierte el número que has escrito.</dd>
-      <dt>Fórmula de f</dt><dd>Colebrook-White es la de referencia y la del diagrama de Moody, pero hay que iterar. Haaland y Swamee-Jain dan f directamente, con una diferencia que suele ser menor del 3 %.</dd>
+      <dt>Fórmula de <span data-tex="f">f</span></dt><dd>Colebrook-White es la de referencia y la del diagrama de Moody, pero hay que iterar. Haaland y Swamee-Jain dan <span data-tex="f">f</span> directamente, con una diferencia que suele ser menor del 3 %.</dd>
     </dl>
   </div>
   <div>
     <h3>Resultados</h3>
     <dl>
-      <dt>Número de Reynolds Re</dt><dd>Compara inercia y viscosidad. Por debajo de 2300 el flujo es laminar; por encima de 4000, turbulento. En medio hay una transición en la que f no está bien definido.</dd>
-      <dt>Factor de fricción f</dt><dd>El de Darcy, que es el del diagrama de Moody. <span>Algunos libros de ingeniería química usan el de Fanning, que es la cuarta parte.</span></dd>
-      <dt>Pérdida lineal h<sub>f</sub></dt><dd>La del rozamiento con la pared a lo largo del tubo recto.</dd>
-      <dt>Pérdidas singulares h<sub>s</sub></dt><dd>Las que se concentran en codos, válvulas, entradas y salidas. También se llaman locales o menores, aunque en tubos cortos pueden ser las mayores.</dd>
+      <dt>Número de Reynolds <span data-tex="Re">Re</span></dt><dd>Compara inercia y viscosidad. Por debajo de 2300 el flujo es laminar; por encima de 4000, turbulento. En medio hay una transición en la que <span data-tex="f">f</span> no está bien definido.</dd>
+      <dt>Factor de fricción <span data-tex="f">f</span></dt><dd>El de Darcy, que es el del diagrama de Moody. <span>Algunos libros de ingeniería química usan el de Fanning, que es la cuarta parte.</span></dd>
+      <dt>Pérdida lineal <span data-tex="h_f">h<sub>f</sub></span></dt><dd>La del rozamiento con la pared a lo largo del tubo recto.</dd>
+      <dt>Pérdidas singulares <span data-tex="h_s">h<sub>s</sub></span></dt><dd>Las que se concentran en codos, válvulas, entradas y salidas. También se llaman locales o menores, aunque en tubos cortos pueden ser las mayores.</dd>
       <dt>Longitud equivalente</dt><dd>Metros de tubo recto que perderían lo mismo que los accesorios.</dd>
-      <dt>Δp por rozamiento</dt><dd>La pérdida h<sub>L</sub> pasada a presión, ρgh<sub>L</sub>. Si hay desnivel, la diferencia real entre manómetros es p<sub>1</sub> − p<sub>2</sub>, que lo incluye.</dd>
-      <dt>Potencia perdida</dt><dd>ρgQh<sub>L</sub>. Una bomba tendría que dar esa potencia al fluido solo para vencer el rozamiento, sin contar su rendimiento.</dd>
-      <dt>Curva de la instalación</dt><dd>Pérdida de carga para cada caudal. En régimen turbulento crece casi con Q²: con el doble de caudal, casi cuatro veces más pérdida.</dd>
+      <dt><span data-tex="\Delta p">Δp</span> por rozamiento</dt><dd>La pérdida <span data-tex="h_L">h<sub>L</sub></span> pasada a presión, <span data-tex="\rho g h_L">ρgh<sub>L</sub></span>. Si hay desnivel, la diferencia real entre manómetros es <span data-tex="p_1 - p_2">p<sub>1</sub> − p<sub>2</sub></span>, que lo incluye.</dd>
+      <dt>Potencia perdida</dt><dd><span data-tex="\rho g Q h_L">ρgQh<sub>L</sub></span>. Una bomba tendría que dar esa potencia al fluido solo para vencer el rozamiento, sin contar su rendimiento.</dd>
+      <dt>Curva de la instalación</dt><dd>Pérdida de carga para cada caudal. En régimen turbulento crece casi con <span data-tex="Q^2">Q²</span>: con el doble de caudal, casi cuatro veces más pérdida.</dd>
       <dt>Tubo comercial</dt><dd>Al calcular el diámetro, el primer tubo de la serie cuyo interior es igual o mayor que el necesario, y la pérdida que tendría.</dd>
     </dl>
   </div>
@@ -225,37 +225,38 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 </main></div>
 <section class="teoria" id="teoria"><div>
 <h2>Cómo se calcula la pérdida de carga de una tubería</h2>
-<p>Un fluido que circula por un tubo pierde energía por el rozamiento con la pared y por los remolinos que se forman en codos, válvulas y cambios de sección. Esa energía, expresada en metros de columna del propio fluido, es la pérdida de carga h<sub>L</sub>.</p>
+<p>Un fluido que circula por un tubo pierde energía por el rozamiento con la pared y por los remolinos que se forman en codos, válvulas y cambios de sección. Esa energía, expresada en metros de columna del propio fluido, es la pérdida de carga <span data-tex="h_L">h<sub>L</sub></span>.</p>
 <h3>1. Velocidad y número de Reynolds</h3>
 <div class="ec" data-tex="V = \frac{4Q}{\pi D^2} \qquad Re = \frac{\rho V D}{\mu} = \frac{V D}{\nu}">V = 4Q/(πD²);  Re = ρVD/μ = VD/ν</div>
-<p>Con Re menor que 2300 el flujo es laminar. Con Re mayor que 4000 es turbulento.</p>
+<p>Con <span data-tex="Re">Re</span> menor que 2300 el flujo es laminar. Con <span data-tex="Re">Re</span> mayor que 4000 es turbulento.</p>
 <h3>2. Factor de fricción</h3>
 <p>En régimen laminar tiene solución exacta y no depende de la rugosidad. En régimen turbulento se usa la ecuación de Colebrook-White, que es la que está dibujada en el diagrama de Moody:</p>
-<div class="ec" data-tex="f = \frac{64}{Re}\ \text{(laminar)} \qquad \frac{1}{\sqrt{f}} = -2\log_{10}\left(\frac{\varepsilon/D}{3{,}7} + \frac{2{,}51}{Re\sqrt{f}}\right)\ \text{(turbulento)}">f = 64/Re (laminar);  1/√f = −2·log(ε/(3,7D) + 2,51/(Re√f)) (turbulento)</div>
-<p>Como f está en los dos lados, se itera: se supone un valor, se calcula otro y se repite. Con tres o cuatro vueltas suele bastar.</p>
+<div class="ec" data-tex="\text{Laminar:}\quad f = \frac{64}{Re}">Laminar: f = 64/Re</div>
+<div class="ec" data-tex="\text{Turbulento:}\quad \frac{1}{\sqrt{f}} = -2\log_{10}\left(\frac{\varepsilon/D}{3{,}7} + \frac{2{,}51}{Re\sqrt{f}}\right)">Turbulento: 1/√f = −2·log(ε/(3,7D) + 2,51/(Re√f))</div>
+<p>Como <span data-tex="f">f</span> está en los dos lados, se itera: se supone un valor, se calcula otro y se repite. Con tres o cuatro vueltas suele bastar.</p>
 <h3>3. Pérdidas lineales y singulares</h3>
 <div class="ec" data-tex="h_f = f\,\frac{L}{D}\,\frac{V^2}{2g} \qquad h_s = \sum K\,\frac{V^2}{2g} \qquad h_L = h_f + h_s">hf = f·(L/D)·V²/2g;  hs = ΣK·V²/2g;  hL = hf + hs</div>
 <h3>4. Ecuación de la energía entre dos puntos</h3>
 <div class="ec" data-tex="\frac{p_1}{\rho g} + \frac{V_1^2}{2g} + z_1 = \frac{p_2}{\rho g} + \frac{V_2^2}{2g} + z_2 + h_L">p1/ρg + V1²/2g + z1 = p2/ρg + V2²/2g + z2 + hL</div>
-<p>En un tubo de diámetro constante las velocidades se simplifican y queda p<sub>1</sub> − p<sub>2</sub> = ρg(h<sub>L</sub> + z<sub>2</sub> − z<sub>1</sub>).</p>
+<p>En un tubo de diámetro constante las velocidades se simplifican y queda <span data-tex="p_1 - p_2 = \rho g\,(h_L + z_2 - z_1)">p<sub>1</sub> − p<sub>2</sub> = ρg(h<sub>L</sub> + z<sub>2</sub> − z<sub>1</sub>)</span>.</p>
 <h3>5. Los tres problemas típicos</h3>
 <ul>
-<li><b>Hallar la pérdida</b> con Q y D conocidos: es directo. Solo hay que iterar en Colebrook.</li>
-<li><b>Hallar el caudal</b> con D y h<sub>L</sub> conocidos: sin la velocidad no hay Re, así que se supone f, se despeja V y se corrige f.</li>
-<li><b>Hallar el diámetro</b> con Q y h<sub>L</sub> conocidos: se supone f, se despeja D y se corrige f. Al final se elige el tubo comercial igual o mayor.</li>
+<li><b>Hallar la pérdida</b> con <span data-tex="Q">Q</span> y <span data-tex="D">D</span> conocidos: es directo. Solo hay que iterar en Colebrook.</li>
+<li><b>Hallar el caudal</b> con <span data-tex="D">D</span> y <span data-tex="h_L">h<sub>L</sub></span> conocidos: sin la velocidad no hay <span data-tex="Re">Re</span>, así que se supone <span data-tex="f">f</span>, se despeja <span data-tex="V">V</span> y se corrige <span data-tex="f">f</span>.</li>
+<li><b>Hallar el diámetro</b> con <span data-tex="Q">Q</span> y <span data-tex="h_L">h<sub>L</sub></span> conocidos: se supone <span data-tex="f">f</span>, se despeja <span data-tex="D">D</span> y se corrige <span data-tex="f">f</span>. Al final se elige el tubo comercial igual o mayor.</li>
 </ul>
 
 <h3>Ejemplo resuelto: agua por una tubería de acero</h3>
-<p>Circulan 10 L/s de agua a 20 °C (ρ = 998,2 kg/m³ y ν = 1,003·10<sup>−6</sup> m²/s) por 200 m de tubo de acero comercial de 100 mm de diámetro interior (ε = 0,045 mm), con dos codos roscados de 90° (K = 1,5) y una válvula de compuerta abierta (K = 0,15). Se pide la pérdida de carga. Es el ejemplo del botón «Probar con un ejemplo».</p>
+<p>Circulan 10 L/s de agua a 20 °C (<span data-tex="\rho = 998{,}2\,\mathrm{kg/m^3}">ρ = 998,2 kg/m³</span> y <span data-tex="\nu = 1{,}003 \cdot 10^{-6}\,\mathrm{m^2/s}">ν = 1,003·10<sup>−6</sup> m²/s</span>) por 200 m de tubo de acero comercial de 100 mm de diámetro interior (<span data-tex="\varepsilon = 0{,}045\,\mathrm{mm}">ε = 0,045 mm</span>), con dos codos roscados de 90° (<span data-tex="K = 1{,}5">K = 1,5</span>) y una válvula de compuerta abierta (<span data-tex="K = 0{,}15">K = 0,15</span>). Se pide la pérdida de carga. Es el ejemplo del botón «Probar con un ejemplo».</p>
 <ol>
-<li><b>Velocidad:</b> A = π · 0,1²/4 = 0,007854 m² y V = 0,01/0,007854 = 1,273 m/s.</li>
-<li><b>Reynolds:</b> Re = 1,273 · 0,1/(1,003·10<sup>−6</sup>) = 126 900. Es turbulento.</li>
-<li><b>Rugosidad relativa:</b> ε/D = 0,045/100 = 0,00045.</li>
-<li><b>Factor de fricción:</b> se empieza con el de tubo rugoso, 0,01631. Colebrook da 0,01974, después 0,01949 y se queda en f = 0,01951.</li>
-<li><b>Pérdida lineal:</b> h<sub>f</sub> = 0,01951 · (200/0,1) · 1,273²/(2 · 9,81) = 3,224 m.</li>
-<li><b>Pérdidas singulares:</b> ΣK = 2 · 1,5 + 0,15 = 3,15 y h<sub>s</sub> = 3,15 · 1,273²/(2 · 9,81) = 0,260 m.</li>
-<li><b>Total:</b> h<sub>L</sub> = 3,224 + 0,260 = 3,484 m, que son 998,2 · 9,81 · 3,484 = 34 120 Pa = 34,12 kPa.</li>
-<li><b>Potencia perdida:</b> P = 34 120 · 0,01 = 341 W.</li>
+<li><b>Velocidad:</b> <div class="ec" data-tex="A = \frac{\pi D^2}{4} = \frac{\pi \cdot 0{,}1^2}{4} = 0{,}007854\,\mathrm{m^2}">A = π · 0,1²/4 = 0,007854 m²</div> <div class="ec" data-tex="V = \frac{Q}{A} = \frac{0{,}01}{0{,}007854} = 1{,}273\,\mathrm{m/s}">V = 0,01/0,007854 = 1,273 m/s</div></li>
+<li><b>Reynolds:</b> <div class="ec" data-tex="Re = \frac{V D}{\nu} = \frac{1{,}273 \cdot 0{,}1}{1{,}003 \cdot 10^{-6}} = 126\,900">Re = 1,273 · 0,1/(1,003·10<sup>−6</sup>) = 126 900</div> Es turbulento.</li>
+<li><b>Rugosidad relativa:</b> <div class="ec" data-tex="\frac{\varepsilon}{D} = \frac{0{,}045}{100} = 0{,}00045">ε/D = 0,045/100 = 0,00045</div></li>
+<li><b>Factor de fricción:</b> se empieza con el de tubo rugoso y se corrige con Colebrook hasta que no cambia: <div class="ec" data-tex="f_0 = \left[-2\log_{10}\left(\frac{0{,}00045}{3{,}7}\right)\right]^{-2} = 0{,}01631">f0 = [−2·log(0,00045/3,7)]^(−2) = 0,01631</div> <div class="ec" data-tex="\frac{1}{\sqrt{f_1}} = -2\log_{10}\left(\frac{0{,}00045}{3{,}7} + \frac{2{,}51}{126\,900\sqrt{f_0}}\right) = 7{,}117 \quad\Rightarrow\quad f_1 = 0{,}01974">1/√f1 = −2·log(0,00045/3,7 + 2,51/(126 900·√0,01631)) = 7,117, luego f1 = 0,01974</div> <div class="ec" data-tex="f_2 = 0{,}01949 \qquad f_3 = 0{,}01951 \qquad f_4 = 0{,}01951">f2 = 0,01949;  f3 = 0,01951;  f4 = 0,01951</div></li>
+<li><b>Pérdida lineal:</b> <div class="ec" data-tex="h_f = f\,\frac{L}{D}\,\frac{V^2}{2g} = 0{,}01951 \cdot \frac{200}{0{,}1} \cdot \frac{1{,}273^2}{2 \cdot 9{,}81} = 3{,}224\,\mathrm{m}">hf = 0,01951 · (200/0,1) · 1,273²/(2 · 9,81) = 3,224 m</div></li>
+<li><b>Pérdidas singulares:</b> <div class="ec" data-tex="\sum K = 2 \cdot 1{,}5 + 0{,}15 = 3{,}15">ΣK = 2 · 1,5 + 0,15 = 3,15</div> <div class="ec" data-tex="h_s = \sum K\,\frac{V^2}{2g} = 3{,}15 \cdot \frac{1{,}273^2}{2 \cdot 9{,}81} = 0{,}260\,\mathrm{m}">hs = 3,15 · 1,273²/(2 · 9,81) = 0,260 m</div></li>
+<li><b>Total:</b> <div class="ec" data-tex="h_L = h_f + h_s = 3{,}224 + 0{,}260 = 3{,}484\,\mathrm{m}">hL = 3,224 + 0,260 = 3,484 m</div> <div class="ec" data-tex="\Delta p = \rho g h_L = 998{,}2 \cdot 9{,}81 \cdot 3{,}484 = 34\,120\,\mathrm{Pa} = 34{,}12\,\mathrm{kPa}">Δp = 998,2 · 9,81 · 3,484 = 34 120 Pa = 34,12 kPa</div></li>
+<li><b>Potencia perdida:</b> <div class="ec" data-tex="P = \rho g Q h_L = \Delta p\,Q = 34\,120 \cdot 0{,}01 = 341\,\mathrm{W}">P = 34 120 · 0,01 = 341 W</div></li>
 </ol>
 <p class="autor">Hecha por Alejandro Martín, estudiante de ingeniería mecánica, con los mismos pasos que se piden en los exámenes. Si ves un error o echas en falta algo, escribe a <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>. <a href="../#sobre">Sobre el proyecto</a></p>
 </div></section>

@@ -1,4 +1,4 @@
-// Engranajes: par cilíndrico recto o helicoidal, trenes ordinarios y trenes planetarios.
+// Engranajes: par cilíndrico recto o helicoidal.
 // Sin DOM: calcula geometría, cinemática, fuerzas y resistencia, con la resolución en LaTeX.
 // Se puede cargar en Node para probar. Longitudes en mm, fuerzas en N, pares en N·m, tensiones en MPa.
 (function (g) {
@@ -318,134 +318,6 @@
     return Object.assign(r, { tipo: 'par', pasos: S.pasos, avisos: av, c });
   }
 
-  // ---------- tren ordinario ----------
-  function tren(c) {
-    const E = c.et;
-    if (!E.length) return { err: 'Añade al menos una etapa.' };
-    for (let j = 0; j < E.length; j++) {
-      const e = E[j];
-      if (![e.a, e.b].every((q) => entero(q) && q >= 5 && q <= 400)) return { err: `Etapa ${j + 1}: los dientes deben ser enteros entre 5 y 400.` };
-      if (!(e.m > 0) || e.m > 100) return { err: `Etapa ${j + 1}: el módulo debe ser mayor que cero.` };
-      if (e.int && e.b < e.a + 8) return { err: `Etapa ${j + 1}: la corona interior necesita al menos 8 dientes más que el piñón.` };
-    }
-    if (!Number.isFinite(c.n1) || c.n1 === 0) return { err: 'Escribe la velocidad de entrada n₁ (distinta de cero).' };
-    if (!(c.eta > 0 && c.eta <= 1)) return { err: 'El rendimiento por etapa debe estar entre 0 y 1.' };
-    const conP = Number.isFinite(c.pot) && c.pot !== 0;
-    if (conP && !(c.pot > 0)) return { err: 'La potencia o el par deben ser mayores que cero.' };
-    const S = secciones(), av = [];
-    const w1 = Math.abs(c.n1) * 2 * PI / 60, T1 = conP ? (c.modoP === 'T' ? c.pot : c.pot * 1000 / w1) : NaN;
-    const ejes = [{ n: c.n1, T: T1, P: T1 * w1 }];
-    let it = 1;
-    const et = E.map((e, j) => {
-      const s = e.int ? 1 : -1, i = s * e.b / e.a, p = ejes[j];
-      it *= i;
-      ejes.push({ n: p.n / i, T: p.T * Math.abs(i) * c.eta, P: p.P * c.eta });
-      const loca = j > 0 && !e.int && !E[j - 1].int && E[j - 1].b === e.a && E[j - 1].m === e.m;
-      return { ...e, i, loca, da: e.m * e.a, db: e.m * e.b, dist: e.m * (e.int ? e.b - e.a : e.a + e.b) / 2 };
-    });
-    const ne = et.length;
-
-    S.P('Planteamiento');
-    S.p('Los ejes son fijos y cada etapa es un par de engranajes. La conducida de una etapa y la motriz de la siguiente van en el mismo eje, así que giran a la misma velocidad. En cada engrane exterior cambia el sentido de giro (signo $-$); en uno interior se conserva (signo $+$).');
-    S.p('Datos: ' + et.map((e, j) => `etapa ${j + 1}, $z_{${2 * j + 1}} = ${e.a}$ y $z_{${2 * j + 2}} = ${e.b}$${e.int ? ' (corona interior)' : ''}`).join('; ') + '.');
-    S.P('Relación de transmisión de cada etapa');
-    S.eq(X`\begin{aligned}${et.map((e, j) => X`i_${j + 1} &= ${e.int ? '+' : '-'}\frac{z_{${2 * j + 2}}}{z_{${2 * j + 1}}} = ${e.int ? '' : '-'}\frac{${e.b}}{${e.a}} = ${L(e.i, 4)}`).join('\\\\ ')}\end{aligned}`);
-    et.forEach((e, j) => { if (e.loca) S.p(`La rueda conducida de la etapa ${j} es también la motriz de la ${j + 1} (${e.a} dientes en las dos): es una rueda loca. Sus dientes se simplifican al multiplicar, así que no cambia el valor de la relación total, solo el sentido de giro.`); });
-    S.P('Relación total y velocidad de salida');
-    if (ne > 1) S.eq(X`i = \frac{n_{\text{ent}}}{n_{\text{sal}}} = ${et.map((_, j) => 'i_' + (j + 1)).join('\\, ')} = ${et.map((e) => Lp(e.i, 4)).join(' \\cdot ')} = ${L(it, 4)}`);
-    else S.eq(X`i = \frac{n_{\text{ent}}}{n_{\text{sal}}} = i_1 = ${L(it, 4)}`);
-    S.eq(X`\begin{aligned}${ejes.slice(1).map((e, j) => X`n_{${j + 2}} &= \frac{n_{${j + 1}}}{i_${j + 1}} = \frac{${L(ejes[j].n, 2)}}{${Lp(et[j].i, 4)}} = ${L(e.n, 2)}\,\mathrm{rpm}`).join('\\\\ ')}\end{aligned}`);
-    S.p(`Aquí $n_k$ es la velocidad del eje $k$. La salida gira en ${it > 0 ? 'el mismo sentido que' : 'sentido contrario a'} la entrada.`);
-    if (conP) {
-      S.P('Par y potencia en cada eje');
-      S.eq(c.modoP === 'T' ? X`P_1 = T_1\,\omega_1 = ${LF(T1)} \cdot ${L(w1, 2)} = ${LF(T1 * w1)}\,\mathrm{W}` : X`T_1 = \frac{P_1}{\omega_1} = \frac{${LF(T1 * w1)}}{${L(w1, 2)}} = ${LF(T1)}\,\mathrm{N\,m}`);
-      S.eq(X`\begin{aligned}${ejes.slice(1).map((e, j) => X`T_{${j + 2}} &= T_{${j + 1}}\,|i_${j + 1}|\,\eta = ${LF(ejes[j].T)} \cdot ${L(Math.abs(et[j].i), 4)} \cdot ${L(c.eta)} = ${LF(e.T)}\,\mathrm{N\,m}`).join('\\\\ ')}\end{aligned}`);
-      S.eq(X`P_{\text{sal}} = P_1\,\eta^{${ne}} = ${LF(ejes[0].P)} \cdot ${L(c.eta)}^{${ne}} = ${LF(ejes[ne].P)}\,\mathrm{W}`);
-      et.forEach((e, j) => { e.Ft = 2000 * ejes[j].T / e.da; e.Fr = e.Ft * Math.tan(20 * RAD); });
-      S.p('Fuerza tangencial en cada engrane, con dientes rectos:');
-      S.eq(X`\begin{aligned}${et.map((e, j) => X`F_{t,${j + 1}} &= \frac{2T_{${j + 1}}}{m\,z_{${2 * j + 1}}} = \frac{2 \cdot ${LF(ejes[j].T)} \cdot 1000}{${L(e.m)} \cdot ${e.a}} = ${LF(e.Ft)}\,\mathrm{N}`).join('\\\\ ')}\end{aligned}`);
-    }
-    S.P('Distancias entre ejes');
-    S.eq(X`\begin{aligned}${et.map((e, j) => X`a_${j + 1} &= \frac{m\,(z_{${2 * j + 2}} ${e.int ? '-' : '+'} z_{${2 * j + 1}})}{2} = \frac{${L(e.m)} \cdot (${e.b} ${e.int ? '-' : '+'} ${e.a})}{2} = ${L(e.dist)}\,\mathrm{mm}`).join('\\\\ ')}\end{aligned}`);
-    et.forEach((e, j) => {
-      if (Math.max(e.b / e.a, e.a / e.b) > 8) av.push(`Etapa ${j + 1}: una relación de ${N(Math.max(e.b / e.a, e.a / e.b), 1)} en una sola etapa es muy grande. Lo normal es no pasar de 6 u 8.`);
-      if (Math.min(e.a, e.b) < 17) av.push(`Etapa ${j + 1}: con ${Math.min(e.a, e.b)} dientes habría socavado sin corregir el dentado.`);
-    });
-    return { tipo: 'tren', et, ejes, i: it, conP, pasos: S.pasos, avisos: av, c };
-  }
-
-  // ---------- tren planetario ----------
-  const MIEM = { s: 'Sol', r: 'Corona', c: 'Portasatélites' }, ART = { s: 'el sol', r: 'la corona', c: 'el portasatélites' };
-  function plan(c) {
-    const { zs, zr, N: np } = c;
-    if (![zs, zr].every((q) => entero(q) && q >= 5 && q <= 400)) return { err: 'Los dientes del sol y de la corona deben ser enteros entre 5 y 400.' };
-    const zp = (zr - zs) / 2;
-    if (!(zp >= 5)) return { err: 'La corona debe tener al menos 10 dientes más que el sol para que quepan los satélites.' };
-    if (!entero(zp)) return { err: `Con z del sol = ${zs} y z de la corona = ${zr}, el satélite tendría ${fmt(zp, 1)} dientes. La diferencia debe ser par.` };
-    if (!(entero(np) && np >= 1 && np <= 8)) return { err: 'El número de satélites debe ser un entero entre 1 y 8.' };
-    if (!(c.m > 0)) return { err: 'El módulo debe ser mayor que cero.' };
-    const con = ['s', 'r', 'c'].filter((k) => k !== c.inc), n = {};
-    for (const k of con) { n[k] = c.n[k]; if (!Number.isFinite(n[k])) return { err: `Escribe la velocidad ${('de ' + ART[k]).replace('de el', 'del')} (0 si está parado).` }; }
-    if (con.every((k) => n[k] === 0)) return { err: 'Las dos velocidades conocidas son cero: el tren está parado.' };
-    const R = zr / zs, S = secciones(), av = [];
-    if (c.inc === 's') n.s = n.c * (1 + R) - R * n.r; else if (c.inc === 'r') n.r = (n.c * (1 + R) - n.s) / R; else n.c = (n.s + R * n.r) / (1 + R);
-    for (const k in n) if (Math.abs(n[k]) < 1e-9) n[k] = 0;
-    n.p = n.c - (n.s - n.c) * zs / zp;
-    const V = { s: 'n_s', r: 'n_r', c: 'n_c' }, U = '\\,\\mathrm{rpm}';
-
-    S.P('Geometría y condiciones de montaje');
-    S.p('El sol, los satélites y la corona tienen el mismo módulo. Como el sol y la corona son coaxiales, $z_r = z_s + 2z_p$:');
-    S.eq(X`z_p = \frac{z_r - z_s}{2} = \frac{${zr} - ${zs}}{2} = ${zp}`);
-    const mont = (zs + zr) / np, okM = entero(mont);
-    S.p(`Para montar ${np} satélites repartidos por igual, $(z_s + z_r)/N$ debe ser entero:`);
-    S.eq(X`\frac{z_s + z_r}{N} = \frac{${zs} + ${zr}}{${np}} = ${L(mont)}`);
-    S.p(okM ? 'Es entero: se pueden montar equidistantes.' : 'No es entero: con ese número de satélites no encajan a la misma distancia unos de otros.');
-    let okV = true;
-    if (np > 1) {
-      const izq = (zs + zp) * Math.sin(PI / np); okV = izq > zp + 2;
-      S.p('Para que dos satélites vecinos no se toquen:');
-      S.eq(X`(z_s + z_p)\sin\frac{180^\circ}{N} = ${zs + zp} \cdot \sin\frac{180^\circ}{${np}} = ${L(izq, 2)} ${okV ? '>' : '\\le'} z_p + 2 = ${zp + 2}`);
-    }
-    if (!okM) av.push(`Con ${np} satélites no se pueden montar equidistantes: (zs + zr)/N debe ser entero.`);
-    if (!okV) av.push('Los satélites vecinos chocan entre sí. Pon menos satélites o más dientes en el sol.');
-    if (Math.min(zs, zp) < 17) av.push(`Con ${Math.min(zs, zp)} dientes habría socavado sin corregir el dentado.`);
-
-    S.P('Ecuación de Willis');
-    S.p('Un observador que gira con el portasatélites ve un tren ordinario: el sol mueve al satélite y el satélite a la corona. En ese sistema las velocidades son relativas a $n_c$:');
-    S.eq(X`\frac{n_s - n_c}{n_r - n_c} = \left(-\frac{z_p}{z_s}\right)\left(+\frac{z_r}{z_p}\right) = -\frac{z_r}{z_s} = -\frac{${zr}}{${zs}} = ${L(-R, 4)}`);
-    S.p('Los dientes del satélite se simplifican. Quitando denominadores:');
-    S.eq(X`z_s\,n_s + z_r\,n_r = (z_s + z_r)\,n_c`);
-    S.P('Velocidades');
-    S.p('Datos: ' + con.map((k) => `$${V[k]} = ${L(n[k])}$ rpm${n[k] === 0 ? (k === 'r' ? ' (parada)' : ' (parado)') : ''}`).join(' y ') + '.');
-    if (c.inc === 's') S.eq(X`n_s = \frac{(z_s + z_r)\,n_c - z_r\,n_r}{z_s} = \frac{${zs + zr} \cdot ${Lp(n.c)} - ${zr} \cdot ${Lp(n.r)}}{${zs}} = ${L(n.s)}${U}`);
-    if (c.inc === 'r') S.eq(X`n_r = \frac{(z_s + z_r)\,n_c - z_s\,n_s}{z_r} = \frac{${zs + zr} \cdot ${Lp(n.c)} - ${zs} \cdot ${Lp(n.s)}}{${zr}} = ${L(n.r)}${U}`);
-    if (c.inc === 'c') S.eq(X`n_c = \frac{z_s\,n_s + z_r\,n_r}{z_s + z_r} = \frac{${zs} \cdot ${Lp(n.s)} + ${zr} \cdot ${Lp(n.r)}}{${zs + zr}} = ${L(n.c)}${U}`);
-    S.p('Velocidad absoluta de los satélites, con el engrane entre sol y satélite:');
-    S.eq(X`n_p = n_c - (n_s - n_c)\,\frac{z_s}{z_p} = ${L(n.c)} - (${L(n.s)} - ${Lp(n.c)}) \cdot \frac{${zs}}{${zp}} = ${L(n.p)}${U}`);
-    const fijo = con.find((k) => n[k] === 0), ent = con.find((k) => n[k] !== 0);
-    let i = NaN;
-    if (fijo && n[c.inc] !== 0) {
-      i = n[ent] / n[c.inc];
-      S.P('Relación de transmisión');
-      S.p(`Entra por ${ART[ent]}, sale por ${ART[c.inc]} y ${ART[fijo]} está ${fijo === 'r' ? 'parada' : 'parado'}:`);
-      S.eq(X`i = \frac{${V[ent]}}{${V[c.inc]}} = \frac{${L(n[ent])}}{${L(n[c.inc])}} = ${L(i, 4)}`);
-      S.p(`${Math.abs(i) > 1 ? 'Reduce' : 'Multiplica'} la velocidad y la salida gira en ${i > 0 ? 'el mismo sentido que' : 'sentido contrario a'} la entrada.`);
-    }
-    let T = null, P = null;
-    if (Number.isFinite(c.T) && c.T !== 0) {
-      // sin pérdidas: Ts : Tr : Tc = 1 : R : −(1 + R)
-      const base = { s: 1, r: R, c: -(1 + R) }, k = c.T / base[c.mt];
-      T = { s: k, r: k * R, c: -k * (1 + R) }; P = {};
-      for (const q in T) P[q] = T[q] * n[q] * 2 * PI / 60;
-      S.P('Pares sin pérdidas');
-      S.p('El satélite está en equilibrio, así que recibe la misma fuerza tangencial del sol y de la corona. Los pares exteriores son proporcionales a los dientes y suman cero:');
-      S.eq(X`\frac{T_s}{z_s} = \frac{T_r}{z_r} = -\frac{T_c}{z_s + z_r}`);
-      S.eq(X`T_s = ${LF(T.s)}\,\mathrm{N\,m}, \qquad T_r = ${LF(T.r)}\,\mathrm{N\,m}, \qquad T_c = ${LF(T.c)}\,\mathrm{N\,m}`);
-      S.p(`Potencias $P = T\\,\\omega$: ${['s', 'r', 'c'].map((q) => `$P_${q} = ${LF(P[q])}$ W`).join(', ')}. Una potencia positiva entra en el tren y una negativa sale; la suma es cero.`);
-    }
-    return { tipo: 'plan', zs, zr, zp, N: np, m: c.m, n, i, T, P, okM, okV, fijo, ent, inc: c.inc, d: { s: c.m * zs, p: c.m * zp, r: c.m * zr }, pasos: S.pasos, avisos: av, c };
-  }
-
   // ---------- contorno del diente (para dibujar) ----------
   // Puntos [r, ángulo] de medio diente, del pie a la cabeza, con el diente centrado en ángulo 0
   function perfil(o) {
@@ -480,5 +352,5 @@
     return out.join('\n');
   }
 
-  g.Engranajes = { par, tren, plan, nucleo, formaISO, yLewis, inv, invInversa, contorno, estandar, latex, fmt, N, F, MAT, KV, MODULOS, MIEM };
+  g.Engranajes = { par, nucleo, formaISO, yLewis, inv, invInversa, contorno, estandar, latex, fmt, N, F, MAT, KV, MODULOS };
 })(typeof window !== 'undefined' ? window : globalThis);

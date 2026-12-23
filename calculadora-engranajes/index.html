@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculadora de engranajes paso a paso: rectos, helicoidales y planetarios</title>
-<meta name="description" content="Calcula engranajes rectos y helicoidales (diámetros, recubrimiento, fuerzas, resistencia a flexión y a presión superficial), trenes ordinarios y planetarios, con dibujo animado, resolución paso a paso, teoría y ejemplo resuelto.">
+<title>Calculadora de engranajes paso a paso: rectos y helicoidales</title>
+<meta name="description" content="Calcula engranajes rectos y helicoidales: módulo, diámetros, recubrimiento, fuerzas y resistencia a flexión y a presión superficial, con dibujo animado, resolución paso a paso, teoría y ejemplo resuelto.">
 <link rel="canonical" href="https://calculadorasingenieria.com/calculadora-engranajes/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Calculadora de engranajes paso a paso: rectos, helicoidales y planetarios">
-<meta property="og:description" content="Calcula engranajes rectos y helicoidales (diámetros, recubrimiento, fuerzas, resistencia a flexión y a presión superficial), trenes ordinarios y planetarios, con dibujo animado, resolución paso a paso, teoría y ejemplo resuelto.">
+<meta property="og:title" content="Calculadora de engranajes paso a paso: rectos y helicoidales">
+<meta property="og:description" content="Calcula engranajes rectos y helicoidales: módulo, diámetros, recubrimiento, fuerzas y resistencia a flexión y a presión superficial, con dibujo animado, resolución paso a paso, teoría y ejemplo resuelto.">
 <meta property="og:url" content="https://calculadorasingenieria.com/calculadora-engranajes/">
 <meta property="og:locale" content="es_ES">
 <meta property="og:image" content="https://calculadorasingenieria.com/comun/vistas/og-engranajes.jpg">
@@ -49,15 +49,7 @@ th{font-size:12px;color:var(--grey);font-weight:600;text-align:right;padding:4px
 td{padding:6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 .res td:first-child,.res th:first-child{text-align:left}
 .res td:first-child{font-weight:700}
-.res td:first-child i{font-style:normal;display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:0}
-.res tr[data-th]{cursor:pointer}.res tr[data-th]:hover td{background:var(--soft)}
 .res tr.sel td{background:var(--dome)}
-.chk{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:12px}
-.chk label{display:flex;gap:8px;align-items:center;margin:0;font-size:15px;color:var(--ink);cursor:pointer;min-height:36px}
-.chk input{width:20px;min-height:20px;accent-color:var(--red)}
-.leg{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:13px;color:var(--grey);margin-bottom:6px}
-.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:currentColor}
-.leg .lr{color:var(--red)}.leg .lb{color:var(--blue)}.leg .lo{color:var(--ora)}.leg .lt{color:var(--teal)}.leg .ld{color:var(--ink)}
 .figs{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:6px}
 .fig{position:relative}
 .fig h3{font-size:14px;margin:0 0 4px;color:var(--grey);font-weight:600}
@@ -65,23 +57,16 @@ svg{display:block;width:100%;overflow:visible;touch-action:manipulation;user-sel
 svg text{font:12px Archivo,sans-serif;fill:var(--ink)}
 .sv{border:1.5px solid var(--line);overflow:hidden}
 .anim{display:flex;align-items:center;gap:12px;margin:8px 0 0}
-.anim button,.mini{min-height:40px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;font-size:14px;padding:0 12px;white-space:nowrap}
-.anim button:hover,.mini:hover{background:var(--ink);color:var(--bg)}
+.anim button{min-height:40px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;font-size:14px;padding:0 12px;white-space:nowrap}
+.anim button:hover{background:var(--ink);color:var(--bg)}
 .anim input{flex:1}
 .anim label{margin:0;white-space:nowrap}
-.etapa{border:1.5px solid var(--line);padding:8px 10px 0;margin-bottom:10px}
-.etapa>div:first-child{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px}
-.etapa b{font-size:15px}
 .si{color:light-dark(#0b7a3b,#55c98a);font-weight:700}.no{color:var(--red);font-weight:700}
 .res tr.sel td{font-weight:700}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1.5px solid var(--ink);margin:6px 0 0}
 .seg button{min-height:40px;border:0;border-right:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;font-size:14px;padding:0 4px}
 .seg button:last-child{border-right:0}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.modos{display:grid;grid-template-columns:1fr 1fr 1fr;margin-bottom:14px;border:1.5px solid var(--ink)}
-.modos button{min-height:46px;border:0;border-right:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:700;font-size:15px;padding:0 4px}
-.modos button:last-child{border-right:0}
-.modos button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .err{color:var(--red);font-weight:600;border:1.5px solid var(--red);padding:8px 10px;margin:0 0 12px}
 details{border-top:3px solid var(--ink);padding-top:8px;margin-top:18px}
 summary{cursor:pointer;font-weight:800;font-stretch:112%;font-size:20px;min-height:44px}
@@ -115,15 +100,14 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 <div class="sitebar"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../circulo-de-mohr/">Mohr</a><a href="../tablas-vapor-agua/">Vapor</a><a href="../ciclo-refrigeracion-r134a/">R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos<span class="largo"> de aire</span></a></nav></div></div>
 <header><div class="wrap">
   <h1>Cálculo de engranajes <span>paso a paso</span></h1>
-  <p class="sub">Calcula un par de engranajes rectos o helicoidales: diámetros, recubrimiento, interferencia, fuerzas y resistencia del diente. También trenes ordinarios y planetarios, con las ruedas dibujadas a escala y en movimiento. Para dimensionar el eje te servirán la <a href="../calculadora-vigas/">calculadora de vigas</a> y el <a href="../circulo-de-mohr/">círculo de Mohr</a>.</p>
+  <p class="sub">Calcula un par de engranajes rectos o helicoidales: diámetros, recubrimiento, interferencia, fuerzas y resistencia del diente. Las ruedas salen dibujadas a escala y en movimiento. Para conectar varias etapas o planetarios está la <a href="../trenes-de-engranajes/">calculadora de trenes de engranajes</a>, y para dimensionar el eje, la <a href="../calculadora-vigas/">calculadora de vigas</a> y el <a href="../circulo-de-mohr/">círculo de Mohr</a>.</p>
   <button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><span class="probar-nota">Rellena un problema típico y muestra el resultado, el paso a paso y la exportación.</span>
 </div></header>
 
 <div class="wrap"><details class="guia uso" id="uso">
   <summary>Cómo usar la calculadora de engranajes, paso a paso</summary>
   <ol>
-    <li><b>Elige qué quieres calcular</b>«Par» para dos ruedas que engranan, «Tren» para varias etapas con ejes fijos y «Planetario» para sol, satélites y corona.</li>
-    <li><b>Escribe la geometría</b>En un par, el módulo, los dientes de cada rueda y el ancho. Con <span data-tex="\beta = 0">β = 0</span> los dientes son rectos. Puedes usar coma o punto decimal.</li>
+    <li><b>Escribe la geometría</b>Pon el módulo, los dientes de cada rueda y el ancho. Con <span data-tex="\beta = 0">β = 0</span> los dientes son rectos. Puedes usar coma o punto decimal.</li>
     <li><b>Añade la potencia o el par</b>Con la velocidad del piñón salen las fuerzas y la resistencia. Si dejas vacías la potencia y la velocidad, solo se calcula la geometría.</li>
     <li><b>Elige material y método</b>Lewis es el método clásico de clase. ISO 6336 simplificado añade la concentración de tensiones, el recubrimiento y la hélice.</li>
     <li><b>Mira el dibujo</b>Mueve la barra o pulsa el botón para girar las ruedas. En «Línea de engrane» se ve por dónde se tocan los dientes, y en «Fuerzas», hacia dónde empujan.</li>
@@ -145,12 +129,6 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
       <dt>Diámetros <span data-tex="d">d</span>, <span data-tex="d_{b}">d<sub>b</sub></span>, <span data-tex="d_{a}">d<sub>a</sub></span>, <span data-tex="d_{f}">d<sub>f</sub></span>, <span data-tex="d_{w}">d<sub>w</sub></span></dt><dd>Primitivo, de base (donde nace la evolvente), de cabeza, de pie y de funcionamiento. <span data-tex="d_{w}">d<sub>w</sub></span> solo difiere de <span data-tex="d">d</span> si <span data-tex="x_1 + x_2">x<sub>1</sub> + x<sub>2</sub></span> no es cero.</dd>
       <dt>Recubrimiento <span data-tex="\varepsilon">ε</span></dt><dd>Número medio de parejas de dientes en contacto. <span data-tex="\varepsilon_{\alpha}">ε<sub>α</sub></span> es el de perfil y <span data-tex="\varepsilon_{\beta}">ε<sub>β</sub></span> el que añade la hélice.</dd>
       <dt>Socavado e interferencia</dt><dd>El socavado lo produce la herramienta al tallar ruedas con pocos dientes. La interferencia es el choque de la cabeza de una rueda con el pie de la otra.</dd>
-    </dl>
-    <h3>Trenes</h3>
-    <dl>
-      <dt>Relación de transmisión <span data-tex="i">i</span></dt><dd>Velocidad de entrada entre velocidad de salida. Con <span data-tex="|i| &gt; 1">|i| &gt; 1</span> el tren reduce. El signo − indica que la salida gira al revés.</dd>
-      <dt>Rueda loca</dt><dd>Rueda intermedia que engrana con dos a la vez. Cambia el sentido de giro, pero no el valor de <span data-tex="i">i</span>. Para ponerla, repite sus dientes y su módulo: conducida en una etapa y motriz en la siguiente.</dd>
-      <dt>Sol, satélites, corona y portasatélites</dt><dd>El sol es la rueda central, la corona tiene los dientes por dentro y los satélites giran entre los dos, montados en el portasatélites.</dd>
     </dl>
   </div>
   <div>
@@ -174,31 +152,19 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 
 <div class="wrap"><main class="movil">
   <section aria-label="Datos">
-    <h2>Tipo de cálculo</h2>
-    <div class="modos" role="group" aria-label="Tipo de cálculo">
-      <button type="button" data-modo="par">Par</button><button type="button" data-modo="tren">Tren</button><button type="button" data-modo="plan">Planetario</button>
-    </div>
+    <h2>Ejemplos</h2>
     <div class="row">
-      <div><label for="ej">Ejemplos</label><select id="ej"><option value="">Elegir…</option>
-        <optgroup label="Par de engranajes">
+      <div><label for="ej">Problema resuelto</label><select id="ej"><option value="">Elegir…</option>
         <option value="recto">Reductor de dientes rectos</option>
         <option value="helic">Reductor helicoidal</option>
         <option value="soc">Piñón de 12 dientes, con socavado</option>
         <option value="corr">El mismo piñón, corregido</option>
-        <option value="lewis">Comprobación con Lewis</option></optgroup>
-        <optgroup label="Tren ordinario">
-        <option value="dos">Reductor de dos etapas</option>
-        <option value="loca">Rueda loca</option>
-        <option value="intr">Etapa con corona interior</option></optgroup>
-        <optgroup label="Planetario">
-        <option value="cfija">Corona parada</option>
-        <option value="pfijo">Portasatélites parado</option>
-        <option value="dosent">Dos entradas</option></optgroup>
+        <option value="lewis">Comprobación con Lewis</option>
       </select></div>
     </div>
     <p class="hint" id="nota-ej"></p>
 
-    <div class="m-par">
+    <div>
       <h2>Geometría</h2>
       <div class="row">
         <div><label for="m">Módulo m (mm)</label><input id="m" type="text" inputmode="decimal"></div>
@@ -216,38 +182,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
       </div>
     </div>
 
-    <div class="m-tren">
-      <h2>Etapas</h2>
-      <p class="hint">La conducida de cada etapa va en el mismo eje que la motriz de la siguiente.</p>
-      <div id="etapas"></div>
-      <p><button type="button" class="mini" id="mas">+ Añadir etapa</button></p>
-    </div>
-
-    <div class="m-plan">
-      <h2>Geometría</h2>
-      <div class="row">
-        <div><label for="zs">Dientes sol</label><input id="zs" type="text" inputmode="numeric"></div>
-        <div><label for="zr">Dientes corona</label><input id="zr" type="text" inputmode="numeric"></div>
-      </div>
-      <div class="row">
-        <div><label for="np">Satélites N</label><input id="np" type="text" inputmode="numeric"></div>
-        <div><label for="mp">Módulo m (mm)</label><input id="mp" type="text" inputmode="decimal"></div>
-      </div>
-      <h2>Velocidades</h2>
-      <div class="row"><div><label for="inc">Velocidad que se busca</label><select id="inc"><option value="c">Portasatélites</option><option value="r">Corona</option><option value="s">Sol</option></select></div></div>
-      <p class="hint">Escribe las otras dos, con signo. Pon 0 en la que esté parada.</p>
-      <div class="row">
-        <div><label for="ns">Sol (rpm)</label><input id="ns" type="text"></div>
-        <div><label for="nr">Corona (rpm)</label><input id="nr" type="text"></div>
-        <div><label for="nc">Portasat. (rpm)</label><input id="nc" type="text"></div>
-      </div>
-      <div class="row">
-        <div><label for="mt">Par conocido en</label><select id="mt"><option value="s">Sol</option><option value="r">Corona</option><option value="c">Portasatélites</option></select></div>
-        <div><label for="T">Par (N·m, opcional)</label><input id="T" type="text"></div>
-      </div>
-    </div>
-
-    <div class="m-pot">
+    <div>
       <h2>Potencia y velocidad</h2>
       <div class="row">
         <div><label for="modoP">Dato conocido</label><select id="modoP"><option value="P">Potencia (kW)</option><option value="T">Par (N·m)</option></select></div>
@@ -255,11 +190,11 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
       </div>
       <div class="row">
         <div><label for="n1">Velocidad n₁ (rpm)</label><input id="n1" type="text" inputmode="decimal"></div>
-        <div><label for="eta" id="l-eta">Rendimiento η</label><input id="eta" type="text" inputmode="decimal"></div>
+        <div><label for="eta">Rendimiento η</label><input id="eta" type="text" inputmode="decimal"></div>
       </div>
     </div>
 
-    <div class="m-par">
+    <div>
       <h2>Resistencia</h2>
       <div class="row"><div><label for="met">Método</label><select id="met"><option value="iso">ISO 6336 simplificado</option><option value="lewis">Lewis y Hertz</option></select></div></div>
       <div class="row"><div><label for="mat1">Material del piñón</label><select id="mat1"></select></div></div>
@@ -295,7 +230,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
     <div class="kpis antes" id="kpis"></div>
     <p class="err antes" id="avisos" hidden></p>
     <div class="figs antes">
-      <div class="fig"><h3 id="t-gen">Engranajes</h3><svg id="sv-gen" class="sv" role="img" aria-label="Dibujo a escala de los engranajes"></svg>
+      <div class="fig"><h3>Engranajes a escala</h3><svg id="sv-gen" class="sv" role="img" aria-label="Dibujo a escala de los engranajes"></svg>
         <div class="anim"><button type="button" id="play" aria-pressed="false">▶ Girar</button><label for="giro">Posición</label><input id="giro" type="range" min="0" max="360" step="0.5" value="0"></div>
       </div>
       <div class="fig" id="f-det"><h3 id="t-det">Detalle</h3><svg id="sv-det" class="sv" role="img" aria-label="Detalle del engrane"></svg>
@@ -303,7 +238,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
         <p class="hint" id="n-det" style="margin-top:8px"></p>
       </div>
     </div>
-    <h2 id="t-tab">Resultados</h2>
+    <h2 id="t-tab">Piñón y rueda</h2>
     <div class="scroll"><table class="res" id="tab"></table></div>
     <div id="d-mod"><h2>Módulos normalizados</h2>
       <p class="hint">Mismo problema con otros módulos y la misma proporción b/m. S es el menor de los dos engranajes.</p>
@@ -331,9 +266,6 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 <h3>5. Resistencia del diente</h3>
 <p>Un diente puede romperse por el pie, por flexión, o picarse en el flanco, por presión de contacto. Hay que comprobar las dos cosas en las dos ruedas:</p>
 <div class="ec" data-tex="\sigma_F = \frac{K F_t}{b\,m}\,Y_{Fa}Y_{Sa}Y_\varepsilon Y_\beta \qquad \sigma_H = Z_E Z_H Z_\varepsilon Z_\beta\sqrt{\frac{K F_t}{b\,d_1}\cdot\frac{i+1}{i}}">σF = K·Ft/(b·m)·YFa·YSa·Yε·Yβ;  σH = ZE·ZH·Zε·Zβ·√(K·Ft/(b·d1)·(i+1)/i)</div>
-<h3>6. Trenes ordinarios y planetarios</h3>
-<p>En un tren de ejes fijos se multiplican las relaciones de cada etapa. En un planetario se aplica la ecuación de Willis, que usa velocidades relativas al portasatélites:</p>
-<div class="ec" data-tex="i = i_1\,i_2\cdots i_k \qquad \frac{n_s - n_c}{n_r - n_c} = -\frac{z_r}{z_s}">i = i1·i2·…·ik;  (ns − nc)/(nr − nc) = −zr/zs</div>
 
 <h3>Ejemplo resuelto: reductor de dientes rectos</h3>
 <p>Un motor de 5 kW a 1450 rpm mueve un piñón de 20 dientes que engrana con una rueda de 60. El módulo es <span data-tex="m = 3\,\text{mm}">m = 3 mm</span>, el ancho <span data-tex="b = 30\,\text{mm}">b = 30 mm</span> y <span data-tex="\alpha = 20^\circ">α = 20°</span>. Las dos ruedas son de 42CrMo4 bonificado (<span data-tex="\sigma_{F\text{lim}} = 314\,\text{MPa}">σ<sub>Flim</sub> = 314 MPa</span> y <span data-tex="\sigma_{H\text{lim}} = 767\,\text{MPa}">σ<sub>Hlim</sub> = 767 MPa</span>), con <span data-tex="K_A = 1{,}25">K<sub>A</sub> = 1,25</span> y <span data-tex="K_\beta = 1{,}2">K<sub>β</sub> = 1,2</span>. Es el ejemplo del botón «Probar con un ejemplo».</p>

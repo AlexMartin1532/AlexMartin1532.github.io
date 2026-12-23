@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de trenes de engranajes paso a paso: ordinarios y planetarios</title>
+<meta name="description" content="Monta trenes de engranajes ordinarios y planetarios, conéctalos entre sí y obtén la relación de transmisión, la velocidad y el sentido de giro de cada eje, con dibujo animado y resolución paso a paso.">
+<link rel="canonical" href="https://calculadorasingenieria.com/trenes-de-engranajes/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de trenes de engranajes paso a paso: ordinarios y planetarios">
+<meta property="og:description" content="Monta trenes de engranajes ordinarios y planetarios, conéctalos entre sí y obtén la relación de transmisión, la velocidad y el sentido de giro de cada eje, con dibujo animado y resolución paso a paso.">
+<meta property="og:url" content="https://calculadorasingenieria.com/trenes-de-engranajes/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://calculadorasingenieria.com/comun/vistas/og-trenes.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Calculadora de trenes de engranajes">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../comun/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../comun/sitio.css">
+<script src="../comun/tema.js"></script>
+<link href="../comun/fuentes/archivo.css" rel="stylesheet">
+<link rel="stylesheet" href="../comun/katex/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6f6f6f,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--soft:light-dark(#f5f5f5,#181818);--dome:light-dark(#fdecef,#2a1216);--e1:light-dark(#c8102e,#ff6b7f);--e2:light-dark(#1d4ed8,#7aa2ff);--e3:light-dark(#0b7a3b,#55c98a);--e4:light-dark(#b45309,#f0a040);--e5:light-dark(#7e22ce,#c792ff);--e6:light-dark(#0e7490,#4fc3d9);--e7:light-dark(#be185d,#ff8cc0);--e8:light-dark(#4d7c0f,#a8d64f);--e9:light-dark(#5b4636,#cdb09a);--e10:light-dark(#3730a3,#a5a0ff);--e11:light-dark(#0f5f58,#5fd9c9);--e12:light-dark(#7f1d1d,#ff9a8a);--sat:light-dark(#4b5563,#b6bec9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{border-top:10px solid var(--ink);padding:22px 0 10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(32px,5.5vw,52px);line-height:1.05;margin:0;font-stretch:112%;font-weight:800;letter-spacing:-.01em}
+h1 span{color:var(--red)}
+.sub{color:var(--grey);margin:8px 0 0;max-width:75ch}
+.sub a{color:var(--ink)}
+main{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:20px;font-stretch:112%;font-weight:800;margin:0 0 10px;border-top:3px solid var(--ink);padding-top:8px}
+label{display:block;font-size:13px;color:var(--grey);margin-bottom:3px}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);background:var(--bg);border-radius:0}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+input[type=range]{border:0;padding:0;accent-color:var(--red);min-height:36px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-bottom:12px}
+.hint{font-size:13px;color:var(--grey);margin:0 0 10px}
+.dos{grid-template-columns:1fr 1fr}
+.mas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.mini:disabled{opacity:.4;cursor:default}
+.vel{grid-template-columns:1fr 1fr auto;align-items:end}
+.vel .mini{min-height:44px}
+.scroll{overflow-x:auto;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--grey);font-weight:600;text-align:right;padding:4px 6px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+td{padding:6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.res td:first-child,.res th:first-child{text-align:left}
+.res td:first-child{font-weight:700}
+.res td:first-child i{font-style:normal;display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:0}
+.figs{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:6px}
+.fig{position:relative}
+.fig h3{font-size:14px;margin:0 0 4px;color:var(--grey);font-weight:600}
+svg{display:block;width:100%;overflow:visible;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+svg text{font:12px Archivo,sans-serif;fill:var(--ink)}
+.sv{border:1.5px solid var(--line);overflow:hidden}
+.anim{display:flex;align-items:center;gap:12px;margin:8px 0 0}
+.anim button,.mini{min-height:40px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;font-size:14px;padding:0 12px;white-space:nowrap}
+.anim button:hover,.mini:hover{background:var(--ink);color:var(--bg)}
+.anim input{flex:1}
+.anim label{margin:0;white-space:nowrap}
+.etapa{border:1.5px solid var(--line);padding:8px 10px 0;margin-bottom:10px}
+.etapa>div:first-child{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px}
+.etapa b{font-size:15px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1.5px solid var(--ink);margin:6px 0 0}
+.seg button{min-height:40px;border:0;border-right:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;font-size:14px;padding:0 4px}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.err{color:var(--red);font-weight:600;border:1.5px solid var(--red);padding:8px 10px;margin:0 0 12px}
+details{border-top:3px solid var(--ink);padding-top:8px;margin-top:18px}
+summary{cursor:pointer;font-weight:800;font-stretch:112%;font-size:20px;min-height:44px}
+.pasos-bar{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
+#copiar-tex{min-height:40px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 12px;font-size:14px}
+#copiar-tex:hover{background:var(--ink);color:var(--bg)}
+#tex-src{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;margin-top:8px}
+.pasos{overflow-x:auto}
+.pasos h4{margin:16px 0 6px;font-size:16px;color:var(--red)}
+.pasos p{margin:4px 0;font-variant-numeric:tabular-nums;max-width:75ch}
+.eq{overflow-x:auto;overflow-y:hidden;margin:6px 0 10px;padding:2px 0}
+.eq .katex-display{margin:0;text-align:left}
+.eq .katex-display>.katex{text-align:left}
+.katex{font-size:1.05em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));column-gap:14px;border-top:3px solid var(--ink);margin:4px 0 12px}
+.kpi{padding:8px 10px 10px 0}
+.kpi b{display:block;white-space:nowrap;font-size:clamp(19px,2vw,25px);font-stretch:112%;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi b i{font-style:normal;font-size:14px;font-weight:600}
+.kpi small{color:var(--grey);font-size:13px}
+.guia{margin:14px 0 0;border-top:3px solid var(--ink)}
+.guia .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 28px;padding:6px 0 14px}
+.guia h3{font-size:15px;margin:14px 0 4px;color:var(--red);font-weight:800}
+.guia dl{margin:0}.guia dt{font-weight:700;margin-top:8px}.guia dd{margin:2px 0 0;font-size:15px}
+.guia dd span{color:var(--grey)}
+footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding:14px 0 30px}
+@media(max-width:480px){.res th,.res td{padding-left:3px;padding-right:3px}.res td{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="sitebar"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../circulo-de-mohr/">Mohr</a><a href="../tablas-vapor-agua/">Vapor</a><a href="../ciclo-refrigeracion-r134a/">R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos<span class="largo"> de aire</span></a></nav></div></div>
+<header><div class="wrap">
+  <h1>Trenes de engranajes <span>paso a paso</span></h1>
+  <p class="sub">Monta un tren etapa a etapa, con pares exteriores, coronas interiores y planetarios, y conéctalos como quieras. Obtienes la relación entre la entrada y la salida, la velocidad de cada eje y cómo va cambiando el sentido de giro. Para dimensionar una pareja de ruedas está la <a href="../calculadora-engranajes/">calculadora de engranajes</a>.</p>
+  <button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><span class="probar-nota">Rellena un problema típico y muestra el resultado, el paso a paso y la exportación.</span>
+</div></header>
+
+<div class="wrap"><details class="guia uso" id="uso">
+  <summary>Cómo usar la calculadora de trenes de engranajes, paso a paso</summary>
+  <ol>
+    <li><b>Numera los ejes de tu problema</b>Cada eje lleva un número romano. Todo lo que va montado en el mismo eje gira a la vez, así que basta con darle el mismo número.</li>
+    <li><b>Añade las etapas</b>«+ Par exterior», «+ Corona interior» y «+ Planetario» crean una etapa nueva conectada al eje de salida. Escribe sus dientes y su módulo.</li>
+    <li><b>Conecta unas con otras</b>En cada etapa eliges a qué eje va cada elemento. Para unir dos trenes, pon el mismo eje en la salida de uno y en la entrada del otro. En un planetario, el elemento que no gira se marca como «Parado».</li>
+    <li><b>Escribe las velocidades conocidas</b>Normalmente basta con una. Un planetario con dos entradas necesita dos. Positivo es antihorario ↺ y negativo es horario ↻.</li>
+    <li><b>Elige entrada y salida</b>La relación de transmisión se calcula entre esos dos ejes. Puedes cambiarlos para ver otra relación del mismo tren.</li>
+    <li><b>Mira cómo gira</b>Pulsa «Girar». En «Montado» se ve el conjunto y en «Por etapas», cada tren por separado, con las velocidades y los sentidos.</li>
+    <li><b>Sigue la resolución</b>Está completa al final. «Copiar LaTeX» se lleva las ecuaciones, «Descargar PDF» genera un informe con todo y «Copiar enlace» crea un enlace que abre este mismo problema.</li>
+  </ol>
+  <p class="uso-nota">Si prefieres verlo ya relleno, pulsa «Probar con un ejemplo». Tus datos se guardan solos en este navegador. Con Ctrl+Z deshaces el último cambio y con Ctrl+Y lo rehaces.</p>
+</details></div>
+<div class="wrap"><details class="guia" id="guia">
+  <summary>Glosario: qué significa cada opción y cada resultado</summary>
+  <div class="cols">
+  <div>
+    <h3>Montar el tren</h3>
+    <dl>
+      <dt>Eje</dt><dd>Todo lo que gira unido: un árbol con sus ruedas, una corona o un portasatélites. Dos elementos con el mismo eje tienen la misma velocidad.</dd>
+      <dt>Par exterior</dt><dd>Dos ruedas con los dientes por fuera. El sentido de giro se invierte.</dd>
+      <dt>Piñón y corona interior</dt><dd>La corona tiene los dientes por dentro. Las dos giran en el mismo sentido.</dd>
+      <dt>Planetario</dt><dd>El sol es la rueda central, la corona lo rodea y los satélites giran entre los dos, montados en el portasatélites. Los dientes del satélite salen solos: <span data-tex="z_p = (z_r - z_s)/2">z<sub>p</sub> = (z<sub>r</sub> − z<sub>s</sub>)/2</span>.</dd>
+      <dt>Rueda loca</dt><dd>Engrana con dos ruedas a la vez. Cambia el sentido de giro, pero no el valor de <span data-tex="i">i</span>. Para ponerla, repite sus dientes, su módulo y su eje: conducida en una etapa y motriz en la siguiente.</dd>
+      <dt>Módulo <span data-tex="m">m</span></dt><dd>Fija el tamaño del dibujo y las distancias entre ejes. No cambia las velocidades.</dd>
+      <dt>Dibujar hacia</dt><dd>Hacia dónde se coloca la segunda rueda en el dibujo. No cambia el cálculo.</dd>
+    </dl>
+  </div>
+  <div>
+    <h3>Velocidades y resultados</h3>
+    <dl>
+      <dt>Relación de transmisión <span data-tex="i">i</span></dt><dd>Velocidad de entrada entre velocidad de salida. Con <span data-tex="|i| &gt; 1">|i| &gt; 1</span> el tren reduce. El signo − indica que la salida gira al revés.</dd>
+      <dt>Sentido de giro</dt><dd>↺ antihorario, velocidad positiva. ↻ horario, velocidad negativa.</dd>
+      <dt>Grados de libertad</dt><dd>Cuántas velocidades hay que conocer para saber todas las demás. Un tren ordinario tiene uno. Un planetario sin nada parado tiene dos.</dd>
+      <dt>Potencia o par</dt><dd>Es opcional. Se aplica en el eje de entrada, y sale el par de los demás ejes.</dd>
+      <dt>Rendimiento <span data-tex="\eta">η</span> por etapa</dt><dd>Parte de la potencia que pasa a la etapa siguiente. Solo se usa si las etapas van una detrás de otra. En los demás montajes el reparto de pares se calcula sin pérdidas, y la página lo avisa.</dd>
+      <dt>Par de retención</dt><dd>El que hay que hacer para que el elemento parado de un planetario no gire.</dd>
+    </dl>
+  </div>
+  </div>
+</details></div>
+
+<div class="wrap"><main class="movil">
+  <section aria-label="Datos">
+    <h2>Ejemplos</h2>
+    <div class="row">
+      <div><label for="ej">Problema resuelto</label><select id="ej"><option value="">Elegir…</option>
+        <optgroup label="Trenes conectados">
+        <option value="mixto">Par de engranajes y planetario</option>
+        <option value="dosplan">Dos planetarios en serie</option>
+        <option value="lazo">Planetario con dos entradas del mismo motor</option>
+        <option value="realim">Planetario con la salida realimentada</option></optgroup>
+        <optgroup label="Tren ordinario">
+        <option value="dos">Reductor de dos etapas</option>
+        <option value="loca">Rueda loca</option>
+        <option value="intr">Etapa con corona interior</option>
+        <option value="ramas">Un motor y dos ramas</option></optgroup>
+        <optgroup label="Un planetario">
+        <option value="cfija">Corona parada</option>
+        <option value="pfijo">Portasatélites parado</option>
+        <option value="dosent">Dos entradas independientes</option></optgroup>
+      </select></div>
+    </div>
+    <p class="hint" id="nota-ej"></p>
+    <h2>Etapas</h2>
+    <p class="hint">Dos elementos en el mismo eje giran juntos. Así se conecta una etapa con otra.</p>
+    <div id="etapas"></div>
+    <div class="mas"><button type="button" class="mini" data-mas="ext">+ Par exterior</button><button type="button" class="mini" data-mas="int">+ Corona interior</button><button type="button" class="mini" data-mas="plan">+ Planetario</button></div>
+    <h2>Velocidades conocidas</h2>
+    <p class="hint">Positiva es antihoraria ↺ y negativa, horaria ↻.</p>
+    <div id="vels"></div>
+    <div class="mas"><button type="button" class="mini" id="mas-vel">+ Otra velocidad</button></div>
+    <h2>Entrada y salida</h2>
+    <div class="row dos">
+      <div><label for="ent">Eje de entrada</label><select id="ent"></select></div>
+      <div><label for="sal">Eje de salida</label><select id="sal"></select></div>
+    </div>
+    <div class="row dos">
+      <div><label for="modoP">En la entrada se conoce</label><select id="modoP"><option value="P">Potencia (kW)</option><option value="T">Par (N·m)</option></select></div>
+      <div><label for="pot">Potencia (kW, opcional)</label><input id="pot" type="text" inputmode="decimal"></div>
+    </div>
+    <div class="row dos"><div><label for="eta">Rendimiento por etapa η</label><input id="eta" type="text" inputmode="decimal"></div><div></div></div>
+  </section>
+
+  <section aria-label="Resultados" id="res">
+    <div class="acciones" id="acciones"></div>
+    <div id="error" class="err antes" hidden role="alert"></div>
+    <div class="kpis antes" id="kpis"></div>
+    <p class="err antes" id="avisos" hidden></p>
+    <div class="figs antes">
+      <div class="fig"><div class="seg" id="vista" role="group" aria-label="Qué se dibuja" style="margin:0 0 8px"><button type="button" data-v="junto">Montado</button><button type="button" data-v="etapas">Por etapas</button></div>
+        <svg id="sv-gen" class="sv" role="img" aria-label="Dibujo a escala del tren de engranajes"></svg>
+        <div class="anim"><button type="button" id="play" aria-pressed="false">▶ Girar</button><label for="giro">Posición</label><input id="giro" type="range" min="0" max="360" step="0.5" value="0"></div>
+        <p class="hint" id="n-dib" style="margin-top:8px"></p>
+      </div>
+    </div>
+    <div id="d-tab"><h2>Ejes</h2>
+    <div class="scroll"><table class="res" id="tab"></table></div>
+    <h2>Relaciones entre ruedas</h2>
+    <p class="hint">Cada i divide la velocidad de la primera pieza entre la de la segunda, medidas desde fuera. En un planetario no coincide con el cociente de dientes, porque el portasatélites también gira.</p>
+    <div class="scroll"><table class="res" id="tab-rel"></table></div></div>
+    <details id="det" open>
+      <summary>Resolución paso a paso</summary>
+      <div class="pasos-bar"><button type="button" id="copiar-tex">Copiar LaTeX</button></div>
+      <textarea id="tex-src" hidden readonly aria-label="Código LaTeX"></textarea>
+      <div class="pasos" id="pasos"></div>
+    </details>
+  </section>
+</main></div>
+<section class="teoria" id="teoria"><div>
+<h2>Cómo se resuelve un tren de engranajes</h2>
+<p>Un tren se resuelve etapa a etapa. Cada etapa da una ecuación entre las velocidades de sus ejes, y los elementos que comparten eje tienen la misma velocidad.</p>
+<h3>1. Una pareja de ruedas</h3>
+<p>En el punto de contacto las dos ruedas llevan la misma velocidad, así que gira más deprisa la que tiene menos dientes. Si el engrane es exterior, el sentido se invierte. Si es interior, se conserva:</p>
+<div class="ec" data-tex="\text{exterior: } i = \frac{n_1}{n_2} = -\frac{z_2}{z_1} \qquad \text{interior: } i = \frac{n_1}{n_2} = +\frac{z_2}{z_1}">exterior: i = n1/n2 = −z2/z1;  interior: i = n1/n2 = +z2/z1</div>
+<h3>2. Varias etapas en serie</h3>
+<p>Cuando la salida de una etapa es la entrada de la siguiente, las relaciones se multiplican con su signo:</p>
+<div class="ec" data-tex="i = i_1\,i_2\cdots i_k">i = i1·i2·…·ik</div>
+<p>Con un número par de engranes exteriores la salida gira como la entrada, y con un número impar, al revés.</p>
+<h3>3. Trenes planetarios: ecuación de Willis</h3>
+<p>El eje de los satélites se mueve, así que no se pueden comparar las velocidades directamente. Un observador subido al portasatélites sí ve un tren ordinario. Por eso se usan velocidades relativas a él:</p>
+<div class="ec" data-tex="\frac{n_s - n_c}{n_r - n_c} = -\frac{z_r}{z_s} \qquad z_s\,n_s + z_r\,n_r = (z_s + z_r)\,n_c">(ns − nc)/(nr − nc) = −zr/zs;  zs·ns + zr·nr = (zs + zr)·nc</div>
+<p>Aquí <span data-tex="n_s">n<sub>s</sub></span>, <span data-tex="n_r">n<sub>r</sub></span> y <span data-tex="n_c">n<sub>c</sub></span> son las velocidades del sol, la corona y el portasatélites. Hay que conocer dos de las tres.</p>
+<h3>4. Trenes conectados</h3>
+<p>Se escribe la ecuación de cada etapa con los ejes comunes. Si hay tantas ecuaciones como velocidades desconocidas, el tren está determinado. Si dos trenes se unen en más de un punto, como un planetario que recibe el giro por el sol y por la corona, las relaciones ya no se multiplican y hay que resolver las ecuaciones juntas.</p>
+<h3>5. Pares</h3>
+<p>Lo que se pierde en velocidad se gana en par, salvo las pérdidas:</p>
+<div class="ec" data-tex="T_\text{sal} = T_\text{ent}\,i\,\eta">Tsal = Tent·i·η</div>
+
+<h3>Ejemplo resuelto: un par de engranajes que mueve un planetario</h3>
+<p>Un motor de 5 kW gira a 1500 rpm en sentido antihorario. En su eje I lleva una rueda de 20 dientes que engrana con otra de 50, montada en el eje II. Ese eje mueve el sol de un planetario, de 24 dientes. La corona tiene 72 dientes y está parada. La salida es el portasatélites, el eje III. El rendimiento de cada etapa es <span data-tex="0{,}98">0,98</span>. Es el ejemplo del botón «Probar con un ejemplo».</p>
+<ol>
+<li><b>Par de engranajes:</b> es exterior, así que el eje II gira al revés que el motor. <div class="ec" data-tex="i_1 = -\frac{50}{20} = -2{,}5 \qquad n_{\mathrm{II}} = \frac{1500}{-2{,}5} = -600\,\text{rpm}">i<sub>1</sub> = −50/20 = −2,5;  n<sub>II</sub> = 1500/(−2,5) = −600 rpm</div></li>
+<li><b>Planetario:</b> con la corona parada, <span data-tex="n_r = 0">n<sub>r</sub> = 0</span> en la ecuación de Willis. <div class="ec" data-tex="n_{\mathrm{III}} = \frac{24 \cdot (-600) + 72 \cdot 0}{24 + 72} = -150\,\text{rpm}">n<sub>III</sub> = (24 · (−600) + 72 · 0)/(24 + 72) = −150 rpm</div> <div class="ec" data-tex="i_2 = \frac{-600}{-150} = 4">i<sub>2</sub> = −600/(−150) = 4</div> El portasatélites gira en el mismo sentido que el sol.</li>
+<li><b>Relación total:</b> las etapas van en serie. <div class="ec" data-tex="i = i_1\,i_2 = (-2{,}5) \cdot 4 = -10">i = i<sub>1</sub>·i<sub>2</sub> = (−2,5) · 4 = −10</div> La salida va diez veces más despacio y en sentido contrario al motor.</li>
+<li><b>Satélites:</b> tienen <span data-tex="(72 - 24)/2 = 24">(72 − 24)/2 = 24</span> dientes. <div class="ec" data-tex="n_{\text{sat}} = -150 - (-600 + 150) \cdot \frac{24}{24} = 300\,\text{rpm}">n<sub>sat</sub> = −150 − (−600 + 150) · 24/24 = 300 rpm</div></li>
+<li><b>Pares:</b> <div class="ec" data-tex="T_{\mathrm{I}} = \frac{5000}{157{,}08} = 31{,}83\,\text{N}\,\text{m}">T<sub>I</sub> = 5000/157,08 = 31,83 N·m</div> <div class="ec" data-tex="|T_{\mathrm{II}}| = 31{,}83 \cdot 2{,}5 \cdot 0{,}98 = 77{,}99\,\text{N}\,\text{m}">|T<sub>II</sub>| = 31,83 · 2,5 · 0,98 = 77,99 N·m</div> <div class="ec" data-tex="|T_{\mathrm{III}}| = 77{,}99 \cdot 4 \cdot 0{,}98 = 305{,}7\,\text{N}\,\text{m}">|T<sub>III</sub>| = 77,99 · 4 · 0,98 = 305,7 N·m</div></li>
+</ol>
+<p class="autor">Hecha por Alejandro Martín, estudiante de ingeniería mecánica, con los mismos pasos que se piden en los exámenes. Si ves un error o echas en falta algo, escribe a <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>. <a href="../#sobre">Sobre el proyecto</a></p>
+</div></section>
+<footer><div class="wrap">Engranajes cilíndricos con α = 20° y sin desplazamiento, dibujados a escala. En el dibujo «Montado» las ruedas de un mismo eje se ven una delante de otra. Cinemática exacta, y pares con un rendimiento constante por etapa.</div></footer>
+<div class="sitepie"><div class="wrap">Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <a href="../">Más calculadoras</a> · <a href="../legal/">Aviso legal y privacidad</a></div></div>
+
+
+<script src="../comun/katex/katex.min.js"></script>
+<script src="../calculadora-engranajes/engranajes.js"></script>
+<script src="trenes.js"></script>
+<script src="../comun/extras.js"></script>
+<script src="../comun/informe.js"></script>
+<script src="app.js"></script>
+<script src="../comun/teoria.js" defer></script>
+<script src="../comun/ecuaciones.js" defer></script>
+</body>
+</html>

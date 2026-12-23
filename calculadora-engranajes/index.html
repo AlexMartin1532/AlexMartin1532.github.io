@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de engranajes paso a paso: rectos y helicoidales</title>
+<meta name="description" content="Calcula engranajes rectos y helicoidales: módulo, diámetros, recubrimiento, fuerzas y resistencia a flexión y a presión superficial, con dibujo animado, resolución paso a paso, teoría y ejemplo resuelto.">
+<link rel="canonical" href="https://calculadorasingenieria.com/calculadora-engranajes/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de engranajes paso a paso: rectos y helicoidales">
+<meta property="og:description" content="Calcula engranajes rectos y helicoidales: módulo, diámetros, recubrimiento, fuerzas y resistencia a flexión y a presión superficial, con dibujo animado, resolución paso a paso, teoría y ejemplo resuelto.">
+<meta property="og:url" content="https://calculadorasingenieria.com/calculadora-engranajes/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://calculadorasingenieria.com/comun/vistas/og-engranajes.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Calculadora de engranajes">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../comun/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../comun/sitio.css">
+<script src="../comun/tema.js"></script>
+<link href="../comun/fuentes/archivo.css" rel="stylesheet">
+<link rel="stylesheet" href="../comun/katex/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6f6f6f,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--soft:light-dark(#f5f5f5,#181818);--dome:light-dark(#fdecef,#2a1216);--blue:light-dark(#1d4ed8,#7aa2ff);--ora:light-dark(#c25e00,#f0a040);--teal:light-dark(#0e7490,#4fc3d9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{border-top:10px solid var(--ink);padding:22px 0 10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(32px,5.5vw,52px);line-height:1.05;margin:0;font-stretch:112%;font-weight:800;letter-spacing:-.01em}
+h1 span{color:var(--red)}
+.sub{color:var(--grey);margin:8px 0 0;max-width:75ch}
+.sub a{color:var(--ink)}
+main{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:20px;font-stretch:112%;font-weight:800;margin:0 0 10px;border-top:3px solid var(--ink);padding-top:8px}
+label{display:block;font-size:13px;color:var(--grey);margin-bottom:3px}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);background:var(--bg);border-radius:0}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+input[type=range]{border:0;padding:0;accent-color:var(--red);min-height:36px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-bottom:12px}
+.hint{font-size:13px;color:var(--grey);margin:0 0 10px}
+.scroll{overflow-x:auto;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--grey);font-weight:600;text-align:right;padding:4px 6px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+td{padding:6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.res td:first-child,.res th:first-child{text-align:left}
+.res td:first-child{font-weight:700}
+.res tr.sel td{background:var(--dome)}
+.figs{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:6px}
+.fig{position:relative}
+.fig h3{font-size:14px;margin:0 0 4px;color:var(--grey);font-weight:600}
+svg{display:block;width:100%;overflow:visible;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+svg text{font:12px Archivo,sans-serif;fill:var(--ink)}
+.sv{border:1.5px solid var(--line);overflow:hidden}
+.anim{display:flex;align-items:center;gap:12px;margin:8px 0 0}
+.anim button{min-height:40px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;font-size:14px;padding:0 12px;white-space:nowrap}
+.anim button:hover{background:var(--ink);color:var(--bg)}
+.anim input{flex:1}
+.anim label{margin:0;white-space:nowrap}
+.si{color:light-dark(#0b7a3b,#55c98a);font-weight:700}.no{color:var(--red);font-weight:700}
+.res tr.sel td{font-weight:700}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1.5px solid var(--ink);margin:6px 0 0}
+.seg button{min-height:40px;border:0;border-right:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;font-size:14px;padding:0 4px}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.err{color:var(--red);font-weight:600;border:1.5px solid var(--red);padding:8px 10px;margin:0 0 12px}
+details{border-top:3px solid var(--ink);padding-top:8px;margin-top:18px}
+summary{cursor:pointer;font-weight:800;font-stretch:112%;font-size:20px;min-height:44px}
+.pasos-bar{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
+#copiar-tex{min-height:40px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 12px;font-size:14px}
+#copiar-tex:hover{background:var(--ink);color:var(--bg)}
+#tex-src{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;margin-top:8px}
+.pasos{overflow-x:auto}
+.pasos h4{margin:16px 0 6px;font-size:16px;color:var(--red)}
+.pasos p{margin:4px 0;font-variant-numeric:tabular-nums;max-width:75ch}
+.eq{overflow-x:auto;overflow-y:hidden;margin:6px 0 10px;padding:2px 0}
+.eq .katex-display{margin:0;text-align:left}
+.eq .katex-display>.katex{text-align:left}
+.katex{font-size:1.05em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));column-gap:14px;border-top:3px solid var(--ink);margin:4px 0 12px}
+.kpi{padding:8px 10px 10px 0}
+.kpi b{display:block;white-space:nowrap;font-size:clamp(19px,2vw,25px);font-stretch:112%;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi b i{font-style:normal;font-size:14px;font-weight:600}
+.kpi small{color:var(--grey);font-size:13px}
+.kpi.ko b{color:var(--red)}
+.guia{margin:14px 0 0;border-top:3px solid var(--ink)}
+.guia .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 28px;padding:6px 0 14px}
+.guia h3{font-size:15px;margin:14px 0 4px;color:var(--red);font-weight:800}
+.guia dl{margin:0}.guia dt{font-weight:700;margin-top:8px}.guia dd{margin:2px 0 0;font-size:15px}
+.guia dd span{color:var(--grey)}
+footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding:14px 0 30px}
+@media(max-width:480px){.res th,.res td{padding-left:3px;padding-right:3px}.res td{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="sitebar"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../circulo-de-mohr/">Mohr</a><a href="../tablas-vapor-agua/">Vapor</a><a href="../ciclo-refrigeracion-r134a/">R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos<span class="largo"> de aire</span></a></nav></div></div>
+<header><div class="wrap">
+  <h1>Cálculo de engranajes <span>paso a paso</span></h1>
+  <p class="sub">Calcula un par de engranajes rectos o helicoidales: diámetros, recubrimiento, interferencia, fuerzas y resistencia del diente. Las ruedas salen dibujadas a escala y en movimiento. Para conectar varias etapas o planetarios está la <a href="../trenes-de-engranajes/">calculadora de trenes de engranajes</a>, y para dimensionar el eje, la <a href="../calculadora-vigas/">calculadora de vigas</a> y el <a href="../circulo-de-mohr/">círculo de Mohr</a>.</p>
+  <button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><span class="probar-nota">Rellena un problema típico y muestra el resultado, el paso a paso y la exportación.</span>
+</div></header>
+
+<div class="wrap"><details class="guia uso" id="uso">
+  <summary>Cómo usar la calculadora de engranajes, paso a paso</summary>
+  <ol>
+    <li><b>Escribe la geometría</b>Pon el módulo, los dientes de cada rueda y el ancho. Con <span data-tex="\beta = 0">β = 0</span> los dientes son rectos. Puedes usar coma o punto decimal.</li>
+    <li><b>Añade la potencia o el par</b>Con la velocidad del piñón salen las fuerzas y la resistencia. Si dejas vacías la potencia y la velocidad, solo se calcula la geometría.</li>
+    <li><b>Elige material y método</b>Lewis es el método clásico de clase. ISO 6336 simplificado añade la concentración de tensiones, el recubrimiento y la hélice.</li>
+    <li><b>Mira el dibujo</b>Mueve la barra o pulsa el botón para girar las ruedas. En «Línea de engrane» se ve por dónde se tocan los dientes, y en «Fuerzas», hacia dónde empujan.</li>
+    <li><b>Lee los avisos y la tabla de módulos</b>Avisan de socavado, interferencia o poco recubrimiento. La tabla indica el menor módulo normalizado que cumple.</li>
+    <li><b>Sigue la resolución</b>Está completa al final. «Copiar LaTeX» se lleva las ecuaciones, «Descargar PDF» genera un informe con todo y «Copiar enlace» crea un enlace que abre este mismo problema.</li>
+  </ol>
+  <p class="uso-nota">Si prefieres verlo ya relleno, pulsa «Probar con un ejemplo». Tus datos se guardan solos en este navegador. Con Ctrl+Z deshaces el último cambio y con Ctrl+Y lo rehaces.</p>
+</details></div>
+<div class="wrap"><details class="guia" id="guia">
+  <summary>Glosario: qué significa cada opción y cada resultado</summary>
+  <div class="cols">
+  <div>
+    <h3>Geometría del par</h3>
+    <dl>
+      <dt>Módulo <span data-tex="m">m</span></dt><dd>Tamaño del diente: <span data-tex="m = d/z">m = d/z</span>, en mm. Dos ruedas que engranan tienen el mismo. En dentado helicoidal se da el módulo normal <span data-tex="m_{n}">m<sub>n</sub></span>.</dd>
+      <dt>Ángulo de presión <span data-tex="\alpha">α</span></dt><dd>Inclinación de la línea por la que se empujan los dientes. El valor normalizado es 20°.</dd>
+      <dt>Ángulo de hélice <span data-tex="\beta">β</span></dt><dd>0° en dientes rectos. En helicoidales suele estar entre 8° y 25°. El engrane es más suave, pero aparece fuerza axial.</dd>
+      <dt>Desplazamiento <span data-tex="x">x</span></dt><dd>Corrección del dentado: la herramienta se separa <span data-tex="x\,m">x·m</span> del centro de la rueda. Con <span data-tex="x &gt; 0">x &gt; 0</span> el diente tiene el pie más ancho y se evita el socavado.</dd>
+      <dt>Diámetros <span data-tex="d">d</span>, <span data-tex="d_{b}">d<sub>b</sub></span>, <span data-tex="d_{a}">d<sub>a</sub></span>, <span data-tex="d_{f}">d<sub>f</sub></span>, <span data-tex="d_{w}">d<sub>w</sub></span></dt><dd>Primitivo, de base (donde nace la evolvente), de cabeza, de pie y de funcionamiento. <span data-tex="d_{w}">d<sub>w</sub></span> solo difiere de <span data-tex="d">d</span> si <span data-tex="x_1 + x_2">x<sub>1</sub> + x<sub>2</sub></span> no es cero.</dd>
+      <dt>Recubrimiento <span data-tex="\varepsilon">ε</span></dt><dd>Número medio de parejas de dientes en contacto. <span data-tex="\varepsilon_{\alpha}">ε<sub>α</sub></span> es el de perfil y <span data-tex="\varepsilon_{\beta}">ε<sub>β</sub></span> el que añade la hélice.</dd>
+      <dt>Socavado e interferencia</dt><dd>El socavado lo produce la herramienta al tallar ruedas con pocos dientes. La interferencia es el choque de la cabeza de una rueda con el pie de la otra.</dd>
+    </dl>
+  </div>
+  <div>
+    <h3>Fuerzas y resistencia</h3>
+    <dl>
+      <dt><span data-tex="F_{t}">F<sub>t</sub></span>, <span data-tex="F_{r}">F<sub>r</sub></span>, <span data-tex="F_{a}">F<sub>a</sub></span></dt><dd>Componentes tangencial, radial y axial de la fuerza entre dientes. Son las que cargan los ejes y los rodamientos.</dd>
+      <dt><span data-tex="K_{A}">K<sub>A</sub></span> · factor de servicio</dt><dd>1 con motor eléctrico y carga uniforme. 1,25 a 1,5 con choques moderados. 1,75 o más con choques fuertes.</dd>
+      <dt><span data-tex="K_{v}">K<sub>v</sub></span> · factor de velocidad</dt><dd>Aumento de carga por los choques entre dientes. Se estima con la velocidad y el acabado, o lo escribes tú.</dd>
+      <dt><span data-tex="K_{\beta}">K<sub>β</sub></span> · reparto a lo ancho</dt><dd>Los ejes se deforman y un extremo del diente carga más. Entre 1,1 y 1,3 en montajes rígidos.</dd>
+      <dt><span data-tex="\sigma_{F}">σ<sub>F</sub></span> y <span data-tex="S_{F}">S<sub>F</sub></span></dt><dd>Tensión de flexión en el pie del diente y su coeficiente de seguridad frente a la rotura por fatiga.</dd>
+      <dt><span data-tex="\sigma_{H}">σ<sub>H</sub></span> y <span data-tex="S_{H}">S<sub>H</sub></span></dt><dd>Presión de contacto entre flancos y su coeficiente frente a las picaduras. <span data-tex="\sigma_{H}">σ<sub>H</sub></span> crece con la raíz de la carga, así que el margen en carga es <span data-tex="S_H^2">S<sub>H</sub>²</span>.</dd>
+      <dt><span data-tex="\sigma_{F\text{lim}}">σ<sub>Flim</sub></span> y <span data-tex="\sigma_{H\text{lim}}">σ<sub>Hlim</sub></span></dt><dd>Límites de fatiga del material a flexión y a contacto. Los de la lista son orientativos, para la calidad MQ de ISO 6336-5 y la dureza indicada. Elige «Personalizado» para usar los de tu enunciado.</dd>
+      <dt>Lewis</dt><dd>Trata el diente como una viga en voladizo, con un factor de forma <span data-tex="Y">Y</span> de tabla. No incluye la concentración de tensiones. Vale para <span data-tex="\alpha = 20^\circ">α = 20°</span> sin desplazamiento.</dd>
+      <dt>ISO 6336 simplificado</dt><dd>Usa <span data-tex="Y_{Fa}">Y<sub>Fa</sub></span>, <span data-tex="Y_{Sa}">Y<sub>Sa</sub></span>, <span data-tex="Y_{\varepsilon}">Y<sub>ε</sub></span>, <span data-tex="Y_{\beta}">Y<sub>β</sub></span>, <span data-tex="Z_{H}">Z<sub>H</sub></span>, <span data-tex="Z_{E}">Z<sub>E</sub></span>, <span data-tex="Z_{\varepsilon}">Z<sub>ε</sub></span> y <span data-tex="Z_{\beta}">Z<sub>β</sub></span>. Los factores de duración, tamaño, rugosidad y lubricación se toman como 1, y no se reparte la carga entre dientes (<span data-tex="K_\alpha = 1">K<sub>α</sub> = 1</span>). <span>No es un cálculo completo según la norma.</span></dd>
+      <dt><span data-tex="S">S</span> mínimos</dt><dd>Los que pide tu enunciado. Como referencia, <span data-tex="S_{F}">S<sub>F</sub></span> de 1,4 a 2 y <span data-tex="S_{H}">S<sub>H</sub></span> de 1 a 1,3.</dd>
+      <dt><span data-tex="\eta">η</span> · rendimiento</dt><dd>Parte de la potencia que pasa de una rueda a la otra. Cerca de 0,98 por etapa con buen engrase.</dd>
+    </dl>
+  </div>
+  </div>
+</details></div>
+
+<div class="wrap"><main class="movil">
+  <section aria-label="Datos">
+    <h2>Ejemplos</h2>
+    <div class="row">
+      <div><label for="ej">Problema resuelto</label><select id="ej"><option value="">Elegir…</option>
+        <option value="recto">Reductor de dientes rectos</option>
+        <option value="helic">Reductor helicoidal</option>
+        <option value="soc">Piñón de 12 dientes, con socavado</option>
+        <option value="corr">El mismo piñón, corregido</option>
+        <option value="lewis">Comprobación con Lewis</option>
+      </select></div>
+    </div>
+    <p class="hint" id="nota-ej"></p>
+
+    <div>
+      <h2>Geometría</h2>
+      <div class="row">
+        <div><label for="m">Módulo m (mm)</label><input id="m" type="text" inputmode="decimal"></div>
+        <div><label for="z1">Dientes piñón z₁</label><input id="z1" type="text" inputmode="numeric"></div>
+        <div><label for="z2">Dientes rueda z₂</label><input id="z2" type="text" inputmode="numeric"></div>
+      </div>
+      <div class="row">
+        <div><label for="b">Ancho b (mm)</label><input id="b" type="text" inputmode="decimal"></div>
+        <div><label for="alfa">Presión α (°)</label><input id="alfa" type="text" inputmode="decimal"></div>
+        <div><label for="beta">Hélice β (°)</label><input id="beta" type="text" inputmode="decimal"></div>
+      </div>
+      <div class="row">
+        <div><label for="x1">Desplaz. x₁</label><input id="x1" type="text" inputmode="text"></div>
+        <div><label for="x2">Desplaz. x₂</label><input id="x2" type="text" inputmode="text"></div>
+      </div>
+    </div>
+
+    <div>
+      <h2>Potencia y velocidad</h2>
+      <div class="row">
+        <div><label for="modoP">Dato conocido</label><select id="modoP"><option value="P">Potencia (kW)</option><option value="T">Par (N·m)</option></select></div>
+        <div><label for="pot">Potencia (kW)</label><input id="pot" type="text" inputmode="decimal"></div>
+      </div>
+      <div class="row">
+        <div><label for="n1">Velocidad n₁ (rpm)</label><input id="n1" type="text" inputmode="decimal"></div>
+        <div><label for="eta">Rendimiento η</label><input id="eta" type="text" inputmode="decimal"></div>
+      </div>
+    </div>
+
+    <div>
+      <h2>Resistencia</h2>
+      <div class="row"><div><label for="met">Método</label><select id="met"><option value="iso">ISO 6336 simplificado</option><option value="lewis">Lewis y Hertz</option></select></div></div>
+      <div class="row"><div><label for="mat1">Material del piñón</label><select id="mat1"></select></div></div>
+      <div class="row" id="p1">
+        <div><label for="sf1">σFlim (MPa)</label><input id="sf1" type="text" inputmode="decimal"></div>
+        <div><label for="sh1">σHlim (MPa)</label><input id="sh1" type="text" inputmode="decimal"></div>
+        <div><label for="E1">E (GPa)</label><input id="E1" type="text" inputmode="decimal"></div>
+      </div>
+      <div class="row"><div><label for="mat2">Material de la rueda</label><select id="mat2"></select></div></div>
+      <div class="row" id="p2">
+        <div><label for="sf2">σFlim (MPa)</label><input id="sf2" type="text" inputmode="decimal"></div>
+        <div><label for="sh2">σHlim (MPa)</label><input id="sh2" type="text" inputmode="decimal"></div>
+        <div><label for="E2">E (GPa)</label><input id="E2" type="text" inputmode="decimal"></div>
+      </div>
+      <div class="row">
+        <div style="grid-column:span 2"><label for="kv">Kv según el acabado</label><select id="kv"></select></div>
+        <div id="d-kvn"><label for="kvn">Kv</label><input id="kvn" type="text" inputmode="decimal"></div>
+      </div>
+      <div class="row">
+        <div><label for="ka">Servicio KA</label><input id="ka" type="text" inputmode="decimal"></div>
+        <div><label for="kb">Reparto Kβ</label><input id="kb" type="text" inputmode="decimal"></div>
+      </div>
+      <div class="row">
+        <div><label for="sfm">SF mínimo</label><input id="sfm" type="text" inputmode="decimal"></div>
+        <div><label for="shm">SH mínimo</label><input id="shm" type="text" inputmode="decimal"></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Resultados" id="res">
+    <div class="acciones" id="acciones"></div>
+    <div id="error" class="err antes" hidden role="alert"></div>
+    <div class="kpis antes" id="kpis"></div>
+    <p class="err antes" id="avisos" hidden></p>
+    <div class="figs antes">
+      <div class="fig"><h3>Engranajes a escala</h3><svg id="sv-gen" class="sv" role="img" aria-label="Dibujo a escala de los engranajes"></svg>
+        <div class="anim"><button type="button" id="play" aria-pressed="false">▶ Girar</button><label for="giro">Posición</label><input id="giro" type="range" min="0" max="360" step="0.5" value="0"></div>
+      </div>
+      <div class="fig" id="f-det"><h3 id="t-det">Detalle</h3><svg id="sv-det" class="sv" role="img" aria-label="Detalle del engrane"></svg>
+        <div class="seg" id="vista" role="group" aria-label="Detalle que se dibuja"><button type="button" data-v="linea">Línea de engrane</button><button type="button" data-v="fuerzas">Fuerzas</button></div>
+        <p class="hint" id="n-det" style="margin-top:8px"></p>
+      </div>
+    </div>
+    <h2 id="t-tab">Piñón y rueda</h2>
+    <div class="scroll"><table class="res" id="tab"></table></div>
+    <div id="d-mod"><h2>Módulos normalizados</h2>
+      <p class="hint">Mismo problema con otros módulos y la misma proporción b/m. S es el menor de los dos engranajes.</p>
+      <div class="scroll"><table class="res" id="tab-mod"></table></div></div>
+    <details id="det" open>
+      <summary>Resolución paso a paso</summary>
+      <div class="pasos-bar"><button type="button" id="copiar-tex">Copiar LaTeX</button></div>
+      <textarea id="tex-src" hidden readonly aria-label="Código LaTeX"></textarea>
+      <div class="pasos" id="pasos"></div>
+    </details>
+  </section>
+</main></div>
+<section class="teoria" id="teoria"><div>
+<h2>Cómo se calcula un par de engranajes</h2>
+<p>Dos engranajes se mueven como dos cilindros que ruedan sin deslizar: los cilindros primitivos. Los dientes tienen perfil de evolvente, que mantiene constante la relación de transmisión mientras se empujan.</p>
+<h3>1. Geometría del dentado recto</h3>
+<div class="ec" data-tex="d = m\,z \qquad d_b = d\cos\alpha \qquad d_a = d + 2m \qquad d_f = d - 2{,}5\,m \qquad a = \frac{m\,(z_1 + z_2)}{2}">d = m·z;  db = d·cos α;  da = d + 2m;  df = d − 2,5m;  a = m(z1 + z2)/2</div>
+<p>En dientes helicoidales se usa el módulo transversal <span data-tex="m_t = m_n/\cos\beta">m<sub>t</sub> = m<sub>n</sub>/cos β</span> para los diámetros <span data-tex="d">d</span>. La cabeza y el pie se siguen midiendo con <span data-tex="m_n">m<sub>n</sub></span>.</p>
+<h3>2. Relación de transmisión y par</h3>
+<div class="ec" data-tex="i = \frac{n_1}{n_2} = \frac{z_2}{z_1} \qquad T_2 = T_1\,i\,\eta">i = n1/n2 = z2/z1;  T2 = T1·i·η</div>
+<h3>3. Recubrimiento</h3>
+<div class="ec" data-tex="\varepsilon_\alpha = \frac{\sqrt{r_{a1}^2 - r_{b1}^2} + \sqrt{r_{a2}^2 - r_{b2}^2} - a\sin\alpha}{\pi m\cos\alpha}">εα = (√(ra1² − rb1²) + √(ra2² − rb2²) − a·sen α)/(π·m·cos α)</div>
+<h3>4. Fuerzas en el diente</h3>
+<div class="ec" data-tex="F_t = \frac{2T_1}{d_1} \qquad F_r = F_t\,\frac{\tan\alpha_n}{\cos\beta} \qquad F_a = F_t\tan\beta">Ft = 2T1/d1;  Fr = Ft·tan αn/cos β;  Fa = Ft·tan β</div>
+<h3>5. Resistencia del diente</h3>
+<p>Un diente puede romperse por el pie, por flexión, o picarse en el flanco, por presión de contacto. Hay que comprobar las dos cosas en las dos ruedas:</p>
+<div class="ec" data-tex="\sigma_F = \frac{K F_t}{b\,m}\,Y_{Fa}Y_{Sa}Y_\varepsilon Y_\beta \qquad \sigma_H = Z_E Z_H Z_\varepsilon Z_\beta\sqrt{\frac{K F_t}{b\,d_1}\cdot\frac{i+1}{i}}">σF = K·Ft/(b·m)·YFa·YSa·Yε·Yβ;  σH = ZE·ZH·Zε·Zβ·√(K·Ft/(b·d1)·(i+1)/i)</div>
+
+<h3>Ejemplo resuelto: reductor de dientes rectos</h3>
+<p>Un motor de 5 kW a 1450 rpm mueve un piñón de 20 dientes que engrana con una rueda de 60. El módulo es <span data-tex="m = 3\,\text{mm}">m = 3 mm</span>, el ancho <span data-tex="b = 30\,\text{mm}">b = 30 mm</span> y <span data-tex="\alpha = 20^\circ">α = 20°</span>. Las dos ruedas son de 42CrMo4 bonificado (<span data-tex="\sigma_{F\text{lim}} = 314\,\text{MPa}">σ<sub>Flim</sub> = 314 MPa</span> y <span data-tex="\sigma_{H\text{lim}} = 767\,\text{MPa}">σ<sub>Hlim</sub> = 767 MPa</span>), con <span data-tex="K_A = 1{,}25">K<sub>A</sub> = 1,25</span> y <span data-tex="K_\beta = 1{,}2">K<sub>β</sub> = 1,2</span>. Es el ejemplo del botón «Probar con un ejemplo».</p>
+<ol>
+<li><b>Relación:</b> <div class="ec" data-tex="i = \frac{z_2}{z_1} = \frac{60}{20} = 3 \qquad n_2 = \frac{1450}{3} = 483{,}3\,\text{rpm}">i = z<sub>2</sub>/z<sub>1</sub> = 60/20 = 3;  n<sub>2</sub> = 1450/3 = 483,3 rpm</div></li>
+<li><b>Diámetros primitivos:</b> <div class="ec" data-tex="d_1 = m\,z_1 = 3 \cdot 20 = 60\,\text{mm} \qquad d_2 = m\,z_2 = 3 \cdot 60 = 180\,\text{mm}">d<sub>1</sub> = 3 · 20 = 60 mm;  d<sub>2</sub> = 3 · 60 = 180 mm</div></li>
+<li><b>Diámetros de cabeza y de pie:</b> <div class="ec" data-tex="d_{a1} = 60 + 2 \cdot 3 = 66\,\text{mm} \qquad d_{a2} = 180 + 2 \cdot 3 = 186\,\text{mm}">d<sub>a1</sub> = 60 + 2 · 3 = 66 mm;  d<sub>a2</sub> = 180 + 2 · 3 = 186 mm</div> <div class="ec" data-tex="d_{f1} = 60 - 2{,}5 \cdot 3 = 52{,}5\,\text{mm} \qquad d_{f2} = 180 - 2{,}5 \cdot 3 = 172{,}5\,\text{mm}">d<sub>f1</sub> = 60 − 2,5 · 3 = 52,5 mm;  d<sub>f2</sub> = 180 − 2,5 · 3 = 172,5 mm</div></li>
+<li><b>Distancia entre ejes:</b> <div class="ec" data-tex="a = \frac{d_1 + d_2}{2} = \frac{60 + 180}{2} = 120\,\text{mm}">a = (d<sub>1</sub> + d<sub>2</sub>)/2 = (60 + 180)/2 = 120 mm</div></li>
+<li><b>Recubrimiento:</b> <div class="ec" data-tex="\varepsilon_\alpha = \frac{17{,}155 + 38{,}685 - 41{,}042}{8{,}856} = 1{,}67">ε<sub>α</sub> = (17,155 + 38,685 − 41,042)/8,856 = 1,67</div> Es mayor que <span data-tex="1{,}2">1,2</span>, así que el giro es continuo.</li>
+<li><b>Par:</b> <div class="ec" data-tex="T_1 = \frac{P}{\omega_1} = \frac{5000}{151{,}84} = 32{,}93\,\text{N}\,\text{m}">T<sub>1</sub> = P/ω<sub>1</sub> = 5000/151,84 = 32,93 N·m</div> <div class="ec" data-tex="T_2 = T_1\,i\,\eta = 32{,}93 \cdot 3 \cdot 0{,}98 = 96{,}81\,\text{N}\,\text{m}">T<sub>2</sub> = T<sub>1</sub>·i·η = 32,93 · 3 · 0,98 = 96,81 N·m</div></li>
+<li><b>Fuerzas:</b> <div class="ec" data-tex="F_t = \frac{2T_1}{d_1} = \frac{2 \cdot 32{,}93 \cdot 1000}{60} = 1098\,\text{N}">F<sub>t</sub> = 2T<sub>1</sub>/d<sub>1</sub> = 2 · 32,93 · 1000/60 = 1098 N</div> <div class="ec" data-tex="F_r = F_t\tan\alpha = 1098 \cdot \tan 20^\circ = 399{,}5\,\text{N}">F<sub>r</sub> = F<sub>t</sub>·tan α = 1098 · tan 20° = 399,5 N</div></li>
+<li><b>Factor de carga:</b> <div class="ec" data-tex="v = \frac{\pi \cdot 60 \cdot 1450}{60\,000} = 4{,}555\,\text{m/s} \qquad K_v = \frac{6{,}1 + 4{,}555}{6{,}1} = 1{,}747">v = π · 60 · 1450/60 000 = 4,555 m/s;  K<sub>v</sub> = (6,1 + 4,555)/6,1 = 1,747</div> <div class="ec" data-tex="K = K_A\,K_v\,K_\beta = 1{,}25 \cdot 1{,}747 \cdot 1{,}2 = 2{,}62">K = K<sub>A</sub>·K<sub>v</sub>·K<sub>β</sub> = 1,25 · 1,747 · 1,2 = 2,62</div></li>
+<li><b>Flexión (ISO 6336 simplificado):</b> <div class="ec" data-tex="\sigma_{F1} = \frac{2{,}62 \cdot 1098}{30 \cdot 3} \cdot 2{,}8 \cdot 1{,}553 \cdot 0{,}699 = 97{,}1\,\text{MPa}">σ<sub>F1</sub> = 2,62 · 1098/(30 · 3) · 2,8 · 1,553 · 0,699 = 97,1 MPa</div> <div class="ec" data-tex="\sigma_{F2} = \frac{2{,}62 \cdot 1098}{30 \cdot 3} \cdot 2{,}286 \cdot 1{,}729 \cdot 0{,}699 = 88{,}3\,\text{MPa}">σ<sub>F2</sub> = 2,62 · 1098/(30 · 3) · 2,286 · 1,729 · 0,699 = 88,3 MPa</div> El menor coeficiente es el del piñón: <div class="ec" data-tex="S_{F1} = \frac{2\,\sigma_{F\text{lim}}}{\sigma_{F1}} = \frac{2 \cdot 314}{97{,}1} = 6{,}47">S<sub>F1</sub> = 2σ<sub>Flim</sub>/σ<sub>F1</sub> = 2 · 314/97,1 = 6,47</div></li>
+<li><b>Presión superficial:</b> <div class="ec" data-tex="Z_E Z_H Z_\varepsilon = 189{,}8 \cdot 2{,}495 \cdot 0{,}881 = 417{,}2">Z<sub>E</sub>·Z<sub>H</sub>·Z<sub>ε</sub> = 189,8 · 2,495 · 0,881 = 417,2</div> <div class="ec" data-tex="\sigma_H = 417{,}2 \cdot \sqrt{\frac{2{,}62 \cdot 1098}{30 \cdot 60} \cdot \frac{4}{3}} = 609\,\text{MPa}">σ<sub>H</sub> = 417,2 · √(2,62 · 1098/(30 · 60) · 4/3) = 609 MPa</div> <div class="ec" data-tex="S_H = \frac{\sigma_{H\text{lim}}}{\sigma_H} = \frac{767}{609} = 1{,}26">S<sub>H</sub> = σ<sub>Hlim</sub>/σ<sub>H</sub> = 767/609 = 1,26</div> Es la que manda: con módulo <span data-tex="2{,}5\,\text{mm}">2,5 mm</span> bajaría a <span data-tex="0{,}99">0,99</span> y no cumpliría.</li>
+</ol>
+<p class="autor">Hecha por Alejandro Martín, estudiante de ingeniería mecánica, con los mismos pasos que se piden en los exámenes. Si ves un error o echas en falta algo, escribe a <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>. <a href="../#sobre">Sobre el proyecto</a></p>
+</div></section>
+<footer><div class="wrap">Engranajes cilíndricos de evolvente, altura de cabeza 1·m y de pie 1,25·m, sin juego entre flancos. Cálculo de resistencia simplificado para aprender y predimensionar: no sustituye a la comprobación completa con la norma.</div></footer>
+<div class="sitepie"><div class="wrap">Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <a href="../">Más calculadoras</a> · <a href="../legal/">Aviso legal y privacidad</a></div></div>
+
+
+<script src="../comun/katex/katex.min.js"></script>
+<script src="engranajes.js"></script>
+<script src="../comun/extras.js"></script>
+<script src="../comun/informe.js"></script>
+<script src="app.js"></script>
+<script src="../comun/teoria.js" defer></script>
+<script src="../comun/ecuaciones.js" defer></script>
+</body>
+</html>

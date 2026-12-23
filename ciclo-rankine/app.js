@@ -106,7 +106,7 @@ function pintarTablas(comp) {
   $('test').innerHTML = `<tr><th>Estado</th><th>Punto</th><th>p (${state.f.up})</th><th>T (${TU()})</th><th>h (kJ/kg)</th><th>s (kJ/(kg·K))</th><th>v (m³/kg)</th><th>x</th>${reg ? '<th>Caudal (kg/kg)</th>' : ''}</tr>` + sol.est.map((e) => fila(e)).join('') + sol.ideales.map((e) => fila(e, 'ideal')).join('');
   let q = 0, w = 0;
   $('tproc').innerHTML = `<tr><th>Proceso</th><th>Equipo</th>${reg ? '<th>Caudal (kg/kg)</th>' : ''}<th>q (kJ/kg)</th><th>w (kJ/kg)</th></tr>` + sol.proc.map((p) => { q += p.q; w += p.w; return `<tr><td>${p.a.n}→${p.b.n}</td><td>${p.nom}</td>${reg ? `<td>${fmt(p.m, 4)}</td>` : ''}<td>${fmt(p.q, 2)}</td><td>${fmt(p.w, 2)}</td></tr>`; }).join('') + `<tr class="tot"><td>Ciclo</td><td>Suma</td>${reg ? '<td></td>' : ''}<td>${fmt(q, 2)}</td><td>${fmt(w, 2)}</td></tr>`;
-  $('tcomp').innerHTML = '<tr><th></th><th>Ciclo</th><th>η (%)</th><th>w neto (kJ/kg)</th><th>q entra (kJ/kg)</th><th>Título a la salida</th></tr>' + comp.map((r, i) => `<tr class="${i === comp.length - 1 ? 'tot' : ''}"><td></td><td>${r.n}</td><td>${fmt(r.eta * 100, 2)}</td><td>${fmt(r.wnet, 1)}</td><td>${fmt(r.qin, 1)}</td><td>${r.x > 0 && r.x < 1 ? fmt(r.x, 3) : 'sobrecalentado'}</td></tr>`).join('');
+  $('tcomp').innerHTML = '<tr><th><span class="oculto">Nº</span></th><th>Ciclo</th><th>η (%)</th><th>w neto (kJ/kg)</th><th>q entra (kJ/kg)</th><th>Título a la salida</th></tr>' + comp.map((r, i) => `<tr class="${i === comp.length - 1 ? 'tot' : ''}"><td></td><td>${r.n}</td><td>${fmt(r.eta * 100, 2)}</td><td>${fmt(r.wnet, 1)}</td><td>${fmt(r.qin, 1)}</td><td>${r.x > 0 && r.x < 1 ? fmt(r.x, 3) : 'sobrecalentado'}</td></tr>`).join('');
   const av = sol.avisos.slice(), sin = comp.length > 1 && reg ? (comp.length === 4 ? comp[1] : comp[0]) : null;
   if (sin && sin.eta > sol.res.eta) av.push('Con estos datos la regeneración baja el rendimiento: el drenaje del calentador cerrado pierde mucha energía útil en la válvula. Prueba con una presión de extracción menor o con el drenaje bombeado.');
   $('avisos').textContent = av.join(' ');
@@ -426,7 +426,7 @@ function start(d) {
   sincronizar(); calcular();
 }
 function probarEjemplo() { const e = $('ej'); e.value = 'regen'; e.dispatchEvent(new Event('change')); }
-$('probar').addEventListener('click', () => { probarEjemplo(); document.querySelector('main').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+$('probar').addEventListener('click', () => { probarEjemplo(); document.querySelector('.calc').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
 if (/[?&]ejemplo\b/.test(location.search)) setTimeout(probarEjemplo, 80);
 start();
 setTimeout(() => { R.lineas(); lineasListas = true; dibujar(); }, 30);

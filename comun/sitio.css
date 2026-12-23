@@ -8,6 +8,18 @@
 .sitebar .marca{font-weight:800;font-stretch:112%;font-size:16px;margin-right:auto}
 .sitebar .marca b{color:#ff4d6a}
 .sitebar nav{display:flex;gap:4px 18px;flex-wrap:wrap}
+/* Menú por materias: cada una abre su lista */
+.sitebar details{position:relative;border:0;padding:0;margin:0}
+.sitebar summary{list-style:none;min-height:0;font:inherit;padding:8px 0;cursor:pointer;white-space:nowrap}
+.sitebar summary::-webkit-details-marker{display:none}
+.sitebar summary::after{content:"";display:inline-block;width:6px;height:6px;margin:0 2px 3px 7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.sitebar summary:hover,.sitebar .aqui>summary,.sitebar details[open]>summary{color:#ff4d6a}
+.sitebar details>div{position:absolute;right:-14px;top:100%;z-index:70;min-width:230px;padding:6px 0;background:#111;border:1.5px solid #555}
+.sitebar details>div a{display:block;padding:13px 16px}
+.sitebar details>div a:hover{background:#2a2a2a}
+@media(max-width:700px){.sitebar nav{width:100%;justify-content:space-between;gap:0 8px}.sitebar details{position:static}.sitebar details>div{left:0;right:0}.sitebar details>div a{padding:14px 18px}}
+@media(max-width:480px){.sitebar summary{font-size:13px}.sitebar summary::after{width:5px;height:5px;margin-left:4px}.sitebar nav{gap:0 4px}}
+@media print{.sitebar nav{display:none}}
 .sitebar+header,.sitebar+main>header:first-child{border-top:0}
 .sitepie{border-top:3px solid var(--ink);margin-top:10px;padding:14px 0 34px;font-size:13px;color:var(--grey)}
 .sitepie a{color:var(--ink)}
@@ -82,7 +94,7 @@
 .plegar>summary h2::after{content:'+';font-size:24px;line-height:1}
 .plegar[open]>summary h2::after{content:'−'}
 .plegar>summary .res{font-size:13px;font-weight:600;font-stretch:100%;color:var(--grey);margin-left:auto;text-align:right}
-@media(max-width:480px){.sitebar .largo{display:none}.sitebar nav{gap:4px 15px}}
+@media(max-width:480px){.sitebar .largo{display:none}}
 
 .aviso-hist{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;padding:10px 16px;background:var(--ink,#111);color:var(--bg,#fff);font-size:15px;font-weight:700;pointer-events:none}
 .aviso-hist:empty{padding:0}

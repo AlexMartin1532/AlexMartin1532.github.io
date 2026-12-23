@@ -327,7 +327,7 @@ function start(d) {
   sincronizar(); calcular();
 }
 function probarEjemplo() { const e = $('ej'); e.value = 'recto'; e.dispatchEvent(new Event('change')); }
-$('probar').addEventListener('click', () => { probarEjemplo(); document.querySelector('main').scrollIntoView({ behavior: 'smooth', block: 'start' }); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) poner(true); });
+$('probar').addEventListener('click', () => { probarEjemplo(); document.querySelector('.calc').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) poner(true); });
 if (/[?&]ejemplo\b/.test(location.search)) setTimeout(probarEjemplo, 80);
 start();
 }

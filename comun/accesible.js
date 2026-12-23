@@ -40,7 +40,7 @@
   // El nombre de cada desplegable cuenta como título, para poder saltar de uno a otro
   function titulos() {
     document.querySelectorAll('details>summary').forEach(function (s) {
-      if (s.querySelector('h1,h2,h3,h4,[role=heading]')) return;
+      if (s.closest('nav') || s.querySelector('h1,h2,h3,h4,[role=heading]')) return;
       var h = document.createElement('span');
       h.setAttribute('role', 'heading');
       h.setAttribute('aria-level', s.parentNode.classList.contains('guia') ? '2' : '3');
@@ -49,10 +49,21 @@
     });
   }
 
+  // Los menús de la barra se cierran con Escape, al pulsar fuera y al salir con el tabulador
+  function menus() {
+    var abiertos = function () { return document.querySelectorAll('.sitebar details[open]'); };
+    var cerrar = function (e) { abiertos().forEach(function (d) { if (!d.contains(e.target)) d.open = false; }); };
+    document.addEventListener('pointerdown', cerrar);
+    document.addEventListener('focusin', cerrar);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') abiertos().forEach(function (d) { var f = d.contains(document.activeElement); d.open = false; if (f) d.firstElementChild.focus(); });
+    });
+  }
+
   function todo() { pend = false; filas(); zonas(); }
   function pedir() { if (!pend) { pend = true; setTimeout(todo, 120); } }
   function empezar() {
-    titulos(); todo();
+    titulos(); menus(); todo();
     new MutationObserver(pedir).observe(document.body, { childList: true, subtree: true });
     document.addEventListener('click', pedir);
     addEventListener('resize', pedir);

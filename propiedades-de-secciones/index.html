@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de propiedades de secciones: centro de gravedad e inercias</title>
+<meta name="description" content="Dibuja una sección compuesta y calcula área, centro de gravedad, momentos de inercia con el teorema de Steiner, ejes principales, radios de giro y módulos resistentes, con la resolución paso a paso.">
+<link rel="canonical" href="https://calculadorasingenieria.com/propiedades-de-secciones/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de propiedades de secciones: centro de gravedad e inercias">
+<meta property="og:description" content="Dibuja una sección compuesta y calcula área, centro de gravedad, momentos de inercia con el teorema de Steiner, ejes principales, radios de giro y módulos resistentes, con la resolución paso a paso.">
+<meta property="og:url" content="https://calculadorasingenieria.com/propiedades-de-secciones/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://calculadorasingenieria.com/comun/vistas/og-secciones.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Calculadora de propiedades de secciones">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../comun/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../comun/sitio.css">
+<script src="../comun/tema.js"></script>
+<link href="../comun/fuentes/archivo.css" rel="stylesheet">
+<link rel="stylesheet" href="../comun/katex/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6f6f6f,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--soft:light-dark(#f5f5f5,#181818);--mat:light-dark(#e9e9e9,#333);--dome:light-dark(#fdecef,#2a1216);--blue:light-dark(#1d4ed8,#7aa2ff);--ora:light-dark(#c25e00,#f0a040);--teal:light-dark(#0e7490,#4fc3d9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{border-top:10px solid var(--ink);padding:22px 0 10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0;font-stretch:112%;font-weight:800;letter-spacing:-.01em}
+h1 span{color:var(--red)}
+.sub{color:var(--grey);margin:8px 0 0;max-width:75ch}
+.sub a{color:var(--ink)}
+main{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:20px;font-stretch:112%;font-weight:800;margin:0 0 10px;border-top:3px solid var(--ink);padding-top:8px}
+label{display:block;font-size:13px;color:var(--grey);margin-bottom:3px}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);background:var(--bg);border-radius:0}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-bottom:12px}
+.hint{font-size:13px;color:var(--grey);margin:0 0 10px}
+.scroll{overflow-x:auto;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--grey);font-weight:600;text-align:right;padding:4px 6px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+td{padding:6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.res td:first-child,.res th:first-child{text-align:left}
+.res td:first-child{font-weight:700}
+.res tr.sel td{background:var(--dome)}
+.chk{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:12px}
+.chk label{display:flex;gap:8px;align-items:center;margin:0;font-size:15px;color:var(--ink);cursor:pointer;min-height:36px}
+.chk input{width:20px;min-height:20px;accent-color:var(--red)}
+svg{display:block;width:100%;overflow:visible;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+svg text{font:12px Archivo,sans-serif;fill:var(--ink)}
+.sv{border:1.5px solid var(--line)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1.5px solid var(--ink);margin:6px 0 0}
+.seg button{min-height:40px;border:0;border-right:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;font-size:14px;padding:0 4px}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.err{color:var(--red);font-weight:600;border:1.5px solid var(--red);padding:8px 10px;margin:0 0 12px}
+details{border-top:3px solid var(--ink);padding-top:8px;margin-top:18px}
+summary{cursor:pointer;font-weight:800;font-stretch:112%;font-size:20px;min-height:44px}
+.pasos-bar{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
+#copiar-tex{min-height:40px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 12px;font-size:14px}
+#copiar-tex:hover{background:var(--ink);color:var(--bg)}
+#tex-src{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;margin-top:8px}
+.pasos{overflow-x:auto}
+.pasos h4{margin:16px 0 6px;font-size:16px;color:var(--red)}
+.pasos p{margin:4px 0;font-variant-numeric:tabular-nums;max-width:75ch}
+.eq{overflow-x:auto;overflow-y:hidden;margin:6px 0 10px;padding:2px 0}
+.eq .katex-display{margin:0;text-align:left}
+.eq .katex-display>.katex{text-align:left}
+.katex{font-size:1.05em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));column-gap:14px;border-top:3px solid var(--ink);margin:4px 0 12px}
+.kpi{padding:8px 10px 10px 0}
+.kpi b{display:block;white-space:nowrap;font-size:clamp(19px,2vw,25px);font-stretch:112%;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi b i{font-style:normal;font-size:14px;font-weight:600}
+.kpi small{color:var(--grey);font-size:13px}
+.kpi.mal b{color:var(--red)}
+.guia{margin:14px 0 0;border-top:3px solid var(--ink)}
+.guia .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 28px;padding:6px 0 14px}
+.guia h3{font-size:15px;margin:14px 0 4px;color:var(--red);font-weight:800}
+.guia dl{margin:0}.guia dt{font-weight:700;margin-top:8px}.guia dd{margin:2px 0 0;font-size:15px}
+.guia dd span{color:var(--grey)}
+footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding:14px 0 30px}
+.res tr[data-i]{cursor:pointer}.res tr[data-i]:hover td{background:var(--soft)}
+.res tr.tot td{font-weight:700;border-top:1.5px solid var(--ink)}
+.res i{font-style:normal}
+#tab td:nth-child(3){font-weight:700}#tab td:nth-child(4),#tab th:nth-child(4){text-align:left}
+#sv{height:auto}#sv.dib{cursor:crosshair!important;touch-action:none}#sv:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+#kpis{grid-template-columns:repeat(3,1fr)}
+.barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.barra .seg{margin:0;flex:1 1 380px;max-width:520px}
+.seg button:disabled{opacity:.4}
+.mini{min-height:40px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;font-size:14px;padding:0 12px}
+.mini:hover:not(:disabled){background:var(--ink);color:var(--bg)}.mini:disabled{opacity:.4;cursor:default}
+.mini.rojo{border-color:var(--red);color:var(--red);margin-left:auto}.mini.rojo:hover{background:var(--red);color:#fff}
+.barra .chk,.barra .chk label{margin:0}
+.pie-dib{display:flex;justify-content:space-between;gap:4px 14px;flex-wrap:wrap;font-size:13px;color:var(--grey);margin:6px 0 12px;font-variant-numeric:tabular-nums}
+.pie-dib #ayuda{max-width:62ch}
+.nueva{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.nueva button{border:1.5px solid var(--line);background:none;cursor:pointer;padding:8px 2px 6px;font-size:12px;line-height:1.2;font-weight:600}
+.nueva button:hover:not(:disabled){border-color:var(--ink);background:var(--soft)}.nueva button:disabled{opacity:.4}
+.nueva svg{width:30px;height:26px;margin:0 auto 4px;fill:var(--mat);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+.pieza{border:1.5px solid var(--line);margin-bottom:6px}.pieza.ab{border-color:var(--ink)}
+.cab{display:flex;width:100%;align-items:center;gap:10px;min-height:44px;background:none;border:0;padding:6px 10px;cursor:pointer;text-align:left}
+.cab:hover{background:var(--soft)}
+.cab b{color:var(--red);font-size:18px;font-weight:850}.cab span{font-weight:700;font-size:15px}.cab em{font-style:normal;font-size:12px;border:1.5px dashed currentColor;padding:0 5px;margin-left:4px}
+.cab small{margin-left:auto;color:var(--grey);font-size:13px;text-align:right}
+.cuerpo{padding:4px 10px 10px}.cuerpo .seg{margin:0 0 10px}.cuerpo .row{margin-bottom:8px}
+.ops{display:flex;gap:8px;flex-wrap:wrap}
+.ver td{padding:3px;border:0}.ver td:first-child,.ver th{text-align:center}.ver{margin-bottom:6px}
+.aviso{border:1.5px solid var(--ora);color:var(--ora);font-weight:600;padding:8px 10px;margin:0 0 12px}
+.vacio{border:1.5px dashed var(--grey);color:var(--grey);padding:10px 12px;margin:0 0 12px}
+@media(max-width:860px){main.movil .cab b{font-size:18px}.barra .seg{flex-basis:100%;max-width:none}}
+@media(max-width:480px){main.movil #kpis{grid-template-columns:1fr 1fr}.barra .seg button{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="sitebar"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../propiedades-de-secciones/" aria-current=page>Secciones</a><a href="../circulo-de-mohr/">Mohr</a><a href="../tablas-vapor-agua/">Vapor</a><a href="../ciclo-refrigeracion-r134a/">R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos<span class="largo"> de aire</span></a></nav></div></div>
+<header><div class="wrap">
+  <h1>Centro de gravedad e inercias de secciones <span>paso a paso</span></h1>
+  <p class="sub">Dibuja una sección o móntala con rectángulos, círculos, triángulos y perfiles laminados. Obtén el centro de gravedad, los momentos de inercia por el teorema de Steiner, los ejes principales y los módulos resistentes, con la resolución completa. Con ellos puedes seguir en la <a href="../calculadora-vigas/">calculadora de vigas</a> y en el <a href="../circulo-de-mohr/">círculo de Mohr</a>.</p>
+  <button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><span class="probar-nota">Rellena una sección en T y muestra el resultado, el paso a paso y la exportación.</span>
+</div></header>
+
+<div class="wrap"><details class="guia uso" id="uso">
+  <summary>Cómo usar la calculadora de secciones, paso a paso</summary>
+  <ol>
+    <li><b>Elige las unidades</b>Una para las medidas y otra para los resultados. Lo normal es medir en mm y dar las inercias en cm⁴.</li>
+    <li><b>Añade las piezas</b>Pulsa una forma en «Añadir pieza», o elige una herramienta sobre el dibujo y arrastra. También puedes partir de un ejemplo y cambiarlo.</li>
+    <li><b>Coloca cada pieza</b>Arrástrala en el dibujo: se alinea sola con los bordes y centros de las demás. Si necesitas una posición exacta, escribe x e y.</li>
+    <li><b>Marca los huecos</b>Un agujero es una pieza en modo «Hueco». Su área y su inercia se restan.</li>
+    <li><b>Lee los resultados</b>Arriba están el área, el centro de gravedad G y las inercias. Debajo, los ejes principales, los radios de giro y los módulos resistentes.</li>
+    <li><b>Comprueba la tabla de Steiner</b>Es la misma tabla que se hace a mano, con el área, las distancias y los dos sumandos de cada pieza.</li>
+    <li><b>Sigue la resolución</b>«Copiar LaTeX» se lleva las ecuaciones, «Descargar PDF» genera un informe y «Copiar enlace» crea un enlace que abre esta misma sección.</li>
+  </ol>
+  <p class="uso-nota">Con el teclado: las flechas mueven la pieza elegida, Supr la borra y Esc cancela el dibujo. Tus datos se guardan solos en este navegador. Con Ctrl+Z deshaces el último cambio y con Ctrl+Y lo rehaces.</p>
+</details></div>
+<div class="wrap"><details class="guia" id="guia">
+  <summary>Glosario: qué significa cada opción y cada resultado</summary>
+  <div class="cols">
+  <div>
+    <h3>Datos</h3>
+    <dl>
+      <dt>Pieza</dt><dd>Cada figura sencilla en la que se divide la sección. Puedes poner hasta 30. Las piezas macizas no deben solaparse, porque la zona común se contaría dos veces. Si pasa, sale un aviso.</dd>
+      <dt>Hueco</dt><dd>Pieza con área negativa. Debe quedar dentro del material.</dd>
+      <dt>Posición x, y</dt><dd>Lugar del punto de referencia de la pieza: la esquina inferior izquierda en rectángulos y perfiles, el centro en círculos, semicírculos y cuartos, el ángulo recto en el triángulo rectángulo y el centro de la base en el isósceles.</dd>
+      <dt>Giro</dt><dd>Ángulo en grados, positivo en sentido antihorario, alrededor del punto de referencia. Un UPN girado 180° mira hacia el otro lado.</dd>
+      <dt>Perfiles laminados</dt><dd>IPE, HEA, HEB y UPN con sus medidas de catálogo, incluidos los radios entre alma y ala. Mantienen su tamaño real en cualquier unidad.</dd>
+      <dt>Polígono</dt><dd>Hasta 40 vértices unidos por lados rectos, en cualquiera de los dos sentidos. Los lados no pueden cruzarse.</dd>
+      <dt>Unidades</dt><dd>Cambiar la unidad de las medidas solo cambia la etiqueta, no convierte los números que has escrito. La de los resultados sí los convierte.</dd>
+    </dl>
+  </div>
+  <div>
+    <h3>Resultados</h3>
+    <dl>
+      <dt>G · centro de gravedad</dt><dd>Punto <span data-tex="(x_G,\; y_G)">(x<sub>G</sub>, y<sub>G</sub>)</span> medido desde el origen O del dibujo. En una viga de un solo material, el eje neutro de la flexión pasa por él.</dd>
+      <dt><span data-tex="I_x">I<sub>x</sub></span>, <span data-tex="I_y">I<sub>y</sub></span> · momentos de inercia</dt><dd>Respecto a los ejes horizontal y vertical que pasan por G. <span data-tex="I_x">I<sub>x</sub></span> mide la resistencia a doblarse con cargas verticales. <span>También se llaman segundos momentos de área.</span></dd>
+      <dt><span data-tex="I_{xy}">I<sub>xy</sub></span> · producto de inercia</dt><dd>Vale cero si la sección tiene un eje de simetría paralelo a x o a y. Puede ser negativo.</dd>
+      <dt><span data-tex="I_1">I<sub>1</sub></span>, <span data-tex="I_2">I<sub>2</sub></span> y <span data-tex="\theta_1">θ<sub>1</sub></span></dt><dd>Inercias máxima y mínima, y ángulo desde x hasta el eje de la máxima. En esos ejes el producto de inercia es cero.</dd>
+      <dt><span data-tex="d_x">d<sub>x</sub></span>, <span data-tex="d_y">d<sub>y</sub></span></dt><dd>Distancias desde G hasta el centro de gravedad de cada pieza. Son las que se elevan al cuadrado en el teorema de Steiner.</dd>
+      <dt><span data-tex="i">i</span> · radio de giro</dt><dd><span data-tex="\displaystyle i = \sqrt{\frac{I}{A}}">i = √(I/A)</span>. El mínimo, <span data-tex="i_2">i<sub>2</sub></span>, es el que se usa para la esbeltez en pandeo.</dd>
+      <dt><span data-tex="W">W</span> · módulo resistente elástico</dt><dd>Inercia dividida entre la distancia a la fibra más alejada. Con él, <span data-tex="\sigma = M/W">σ = M/W</span>. Las distancias se miden hasta el borde de las piezas macizas, sin descontar huecos.</dd>
+      <dt><span data-tex="I_p">I<sub>p</sub></span> · inercia polar</dt><dd><span data-tex="I_p = I_x + I_y">I<sub>p</sub> = I<sub>x</sub> + I<sub>y</sub></span>. Solo coincide con el módulo de torsión en círculos y tubos circulares.</dd>
+      <dt>Elipse de inercia</dt><dd>Sus semiejes son los radios de giro principales. Es alargada en la dirección en la que el material está más lejos de G.</dd>
+    </dl>
+  </div>
+  </div>
+</details></div>
+
+<div class="wrap"><main class="movil">
+  <section aria-label="Datos">
+    <h2>Sección</h2>
+    <div class="row">
+      <div><label for="ej">Ejemplos</label><select id="ej"><option value="">Elegir…</option>
+        <option value="t">Sección en T</option>
+        <option value="ele">Angular en L</option>
+        <option value="zeta">Perfil en Z</option>
+        <option value="agujero">Rectángulo con semicírculo y agujero</option>
+        <option value="cajon">Cajón hueco</option>
+        <option value="plat">IPE 300 con platabandas</option>
+        <option value="upn">Dos UPN 200 enfrentados</option>
+        <option value="trap">Trapecio como polígono</option>
+      </select></div>
+    </div>
+    <p class="hint" id="nota-ej"></p>
+    <div class="row">
+      <div><label for="u">Medidas en</label><select id="u"><option>mm</option><option>cm</option><option>m</option><option value="in">pulgadas</option></select></div>
+      <div><label for="ur">Resultados en</label><select id="ur"><option>mm</option><option>cm</option><option>m</option><option value="in">pulgadas</option></select></div>
+    </div>
+
+    <h2>Añadir pieza</h2>
+    <div class="nueva" id="nueva">
+      <button type="button" data-t="rect"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M3 6H27V20H3Z"/></svg>Rectángulo</button>
+      <button type="button" data-t="circ"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M15 3A10 10 0 1 1 14.9 3Z"/></svg>Círculo</button>
+      <button type="button" data-t="semi"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M3 19A12 12 0 0 1 27 19Z"/></svg>Semicírculo</button>
+      <button type="button" data-t="cuarto"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M6 23V4A19 19 0 0 1 25 23Z"/></svg>Cuarto de círculo</button>
+      <button type="button" data-t="trir"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M4 22V4L26 22Z"/></svg>Triángulo rectángulo</button>
+      <button type="button" data-t="triis"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M3 22L15 4L27 22Z"/></svg>Triángulo isósceles</button>
+      <button type="button" data-t="perfil"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M7 3H23V6H16.5V20H23V23H7V20H13.5V6H7Z"/></svg>Perfil IPE, HE, UPN</button>
+      <button type="button" data-t="poli"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M4 21L8 5L20 3L27 13L18 23Z"/></svg>Polígono</button>
+    </div>
+
+    <h2>Piezas</h2>
+    <div id="lista"></div>
+    <div class="ops"><button type="button" class="mini" id="vaciar">Quitar todas</button></div>
+  </section>
+
+  <section aria-label="Resultados" id="res">
+    <div class="acciones" id="acciones"></div>
+    <div id="error" class="err antes" hidden role="alert"></div>
+    <div id="vacio" class="vacio antes" hidden>Añade una pieza o elige una herramienta y dibuja aquí debajo.</div>
+    <div id="avisos" class="aviso antes" hidden role="status"></div>
+    <div class="kpis antes" id="kpis"></div>
+    <div class="barra antes">
+      <div class="seg" role="group" aria-label="Herramienta de dibujo"><button type="button" data-h="mover">Mover</button><button type="button" data-h="rect">Rectáng.</button><button type="button" data-h="circ">Círculo</button><button type="button" data-h="trir">Triáng.</button><button type="button" data-h="poli">Polígono</button></div>
+      <div class="chk"><label><input type="checkbox" id="hueco"> Dibujar hueco</label></div>
+      <button type="button" class="mini" id="cerrar" hidden>Cerrar polígono</button>
+    </div>
+    <svg id="sv" class="sv antes" role="application" tabindex="0" aria-label="Dibujo de la sección. Las flechas mueven la pieza elegida."></svg>
+    <div class="pie-dib antes"><span id="ayuda"></span><span id="coord"></span></div>
+    <div class="barra antes"><button type="button" class="mini" id="deshacer">↶ Deshacer</button><button type="button" class="mini" id="rehacer">↷ Rehacer</button><button type="button" class="mini" id="encajar">Encajar</button><button type="button" class="mini" id="menos" aria-label="Alejar">−</button><button type="button" class="mini" id="mas" aria-label="Acercar">+</button></div>
+    <div class="chk antes">
+      <label><input type="checkbox" id="o-ejes"> Ejes</label><label><input type="checkbox" id="o-elip"> Elipse de inercia</label><label><input type="checkbox" id="o-cotas"> Cotas</label><label><input type="checkbox" id="o-num"> Números</label>
+    </div>
+    <div id="salida">
+    <h2>Ejes principales, radios de giro y módulos</h2>
+    <div class="scroll"><table class="res" id="tab"></table></div>
+    <h2>Tabla de Steiner</h2>
+    <p class="hint">Pulsa una fila para ver esa pieza y sus distancias en el dibujo. I<sub>x</sub> es la suma de las columnas «I<sub>x</sub> propia» y «A·d<sub>y</sub>²», e I<sub>y</sub> la de las dos últimas.</p>
+    <div class="scroll"><table class="res" id="steiner"></table></div>
+    <details id="det" open>
+      <summary>Resolución paso a paso</summary>
+      <div class="pasos-bar"><button type="button" id="copiar-tex">Copiar LaTeX</button></div>
+      <textarea id="tex-src" hidden readonly aria-label="Código LaTeX"></textarea>
+      <div class="pasos" id="pasos"></div>
+    </details>
+    </div>
+  </section>
+</main></div>
+<section class="teoria" id="teoria"><div>
+<h2>Cómo se calcula el centro de gravedad y la inercia de una sección compuesta</h2>
+<p>Casi cualquier sección se puede dividir en figuras sencillas. De cada una se conocen el área, el centro de gravedad y la inercia, y solo queda sumarlas bien. Los huecos se tratan igual, pero restando.</p>
+<h3>1. Centro de gravedad</h3>
+<p>Es la media de los centros de gravedad de las piezas, cada uno con el peso de su área:</p>
+<div class="ec" data-tex="x_G = \frac{\sum A_i\,x_i}{\sum A_i} \qquad y_G = \frac{\sum A_i\,y_i}{\sum A_i}">xG = Σ(Ai·xi)/ΣAi;  yG = Σ(Ai·yi)/ΣAi</div>
+<p>Si la sección tiene un eje de simetría, G está sobre él y esa coordenada no hace falta calcularla.</p>
+<h3>2. Inercia propia de cada pieza</h3>
+<div class="scroll"><table><thead><tr><th>Figura</th><th>Área</th><th>Altura de su G</th><th>Inercia en su eje horizontal</th></tr></thead><tbody>
+<tr><td>Rectángulo</td><td><span data-tex="b\,h">b·h</span></td><td><span data-tex="\tfrac{h}{2}">h/2</span></td><td><span data-tex="\dfrac{b\,h^3}{12}">b·h³/12</span></td></tr>
+<tr><td>Círculo</td><td><span data-tex="\dfrac{\pi d^2}{4}">π·d²/4</span></td><td>centro</td><td><span data-tex="\dfrac{\pi d^4}{64}">π·d⁴/64</span></td></tr>
+<tr><td>Triángulo</td><td><span data-tex="\dfrac{b\,h}{2}">b·h/2</span></td><td><span data-tex="\tfrac{h}{3}">h/3</span> desde la base</td><td><span data-tex="\dfrac{b\,h^3}{36}">b·h³/36</span></td></tr>
+<tr><td>Semicírculo</td><td><span data-tex="\dfrac{\pi r^2}{2}">π·r²/2</span></td><td><span data-tex="\dfrac{4r}{3\pi}">4r/(3π)</span> desde el diámetro</td><td><span data-tex="0{,}1098\,r^4">0,1098·r⁴</span></td></tr>
+</tbody></table></div>
+<h3>3. Teorema de Steiner</h3>
+<p>Pasa la inercia del eje de la pieza a otro paralelo a una distancia <span data-tex="d">d</span>. Se suma el área por la distancia al cuadrado:</p>
+<div class="ec" data-tex="I_x = \sum\left(\bar I_{xi} + A_i\,d_{yi}^2\right) \qquad I_{xy} = \sum\left(\bar I_{xyi} + A_i\,d_{xi}\,d_{yi}\right)">Ix = Σ(Ixi + Ai·dyi²);  Ixy = Σ(Ixyi + Ai·dxi·dyi)</div>
+<p>Solo funciona si uno de los dos ejes pasa por el centro de gravedad de la pieza. Para ir de un eje cualquiera a otro hay que pasar antes por G: primero se resta <span data-tex="A\,d^2">A d<sup>2</sup></span> y luego se suma. Saltarse ese paso es el error más habitual.</p>
+<h3>4. Ejes principales y módulo resistente</h3>
+<div class="ec" data-tex="I_{1,2} = \frac{I_x + I_y}{2} \pm \sqrt{\left(\frac{I_x - I_y}{2}\right)^2 + I_{xy}^2} \qquad W = \frac{I}{y_{\text{máx}}}">I1,2 = (Ix + Iy)/2 ± √(((Ix − Iy)/2)² + Ixy²);  W = I/ymáx</div>
+<p>Si <span data-tex="I_{xy}">I<sub>xy</sub></span> no es cero, como en un angular, los ejes principales están girados y una carga vertical también dobla la viga hacia un lado.</p>
+
+<h3>Ejemplo resuelto: sección en T</h3>
+<p>Una T tiene un ala de 160 × 40 mm sobre un alma de 40 × 160 mm. Se piden el centro de gravedad, las inercias y los módulos resistentes en x. Es el ejemplo del botón «Probar con un ejemplo».</p>
+<ol>
+<li><b>Áreas:</b> Las dos piezas miden lo mismo. <div class="ec" data-tex="A_1 = A_2 = 40 \cdot 160 = 6400\,\text{mm}^2">A<sub>1</sub> = A<sub>2</sub> = 40 · 160 = 6400&nbsp;mm<sup>2</sup></div> <div class="ec" data-tex="A = 6400 + 6400 = 12\,800\,\text{mm}^2 = 128\,\text{cm}^2">A = 6400 + 6400 = 12 800&nbsp;mm<sup>2</sup> = 128&nbsp;cm<sup>2</sup></div></li>
+<li><b>Alturas desde la base:</b> Primero el alma y luego el ala. <div class="ec" data-tex="y_1 = \frac{160}{2} = 80\,\text{mm}">y<sub>1</sub> = 160/2 = 80&nbsp;mm</div> <div class="ec" data-tex="y_2 = 160 + \frac{40}{2} = 180\,\text{mm}">y<sub>2</sub> = 160 + 40/2 = 180&nbsp;mm</div></li>
+<li><b>Centro de gravedad:</b> <div class="ec" data-tex="y_G = \frac{A_1 y_1 + A_2 y_2}{A} = \frac{6400 \cdot 80 + 6400 \cdot 180}{12\,800} = 130\,\text{mm}">y<sub>G</sub> = (A<sub>1</sub> y<sub>1</sub> + A<sub>2</sub> y<sub>2</sub>)/A = (6400 · 80 + 6400 · 180)/(12 800) = 130&nbsp;mm</div> Por simetría, <span data-tex="x_G = 80\,\text{mm}">x<sub>G</sub> = 80&nbsp;mm</span>.</li>
+<li><b>Inercias propias en x:</b> <div class="ec" data-tex="\bar I_{x1} = \frac{40 \cdot 160^3}{12} = 13\,653\,333\,\text{mm}^4">I<sub>x1</sub> = (40 · 160<sup>3</sup>)/12 = 13 653 333&nbsp;mm<sup>4</sup></div> <div class="ec" data-tex="\bar I_{x2} = \frac{160 \cdot 40^3}{12} = 853\,333\,\text{mm}^4">I<sub>x2</sub> = (160 · 40<sup>3</sup>)/12 = 853 333&nbsp;mm<sup>4</sup></div></li>
+<li><b>Steiner:</b> Las dos distancias son de 50 mm, y cada pieza añade lo mismo. <div class="ec" data-tex="A_i\,d_{yi}^2 = 6400 \cdot 50^2 = 16\,000\,000\,\text{mm}^4">A<sub>i</sub> d<sub>yi</sub><sup>2</sup> = 6400 · 50<sup>2</sup> = 16 000 000&nbsp;mm<sup>4</sup></div></li>
+<li><b>Inercia en x:</b> <div class="ec" data-tex="I_x = 13\,653\,333 + 853\,333 + 2 \cdot 16\,000\,000 = 46\,506\,667\,\text{mm}^4 = 4650{,}7\,\text{cm}^4">I<sub>x</sub> = 13 653 333 + 853 333 + 2 · 16 000 000 = 46 506 667&nbsp;mm<sup>4</sup> = 4650,7&nbsp;cm<sup>4</sup></div></li>
+<li><b>Inercia en y:</b> Los centros están alineados en vertical, así que no hay término de Steiner. <div class="ec" data-tex="I_y = \frac{160 \cdot 40^3}{12} + \frac{40 \cdot 160^3}{12} = 14\,506\,667\,\text{mm}^4 = 1450{,}7\,\text{cm}^4">I<sub>y</sub> = (160 · 40<sup>3</sup>)/12 + (40 · 160<sup>3</sup>)/12 = 14 506 667&nbsp;mm<sup>4</sup> = 1450,7&nbsp;cm<sup>4</sup></div></li>
+<li><b>Módulos resistentes:</b> <div class="ec" data-tex="W_{\text{sup}} = \frac{I_x}{y_{\text{sup}}} = \frac{4650{,}7}{7} = 664{,}4\,\text{cm}^3">W<sub>sup</sub> = I<sub>x</sub>/y<sub>sup</sub> = 4650,7/7 = 664,4&nbsp;cm<sup>3</sup></div> <div class="ec" data-tex="W_{\text{inf}} = \frac{I_x}{y_{\text{inf}}} = \frac{4650{,}7}{13} = 357{,}7\,\text{cm}^3">W<sub>inf</sub> = I<sub>x</sub>/y<sub>inf</sub> = 4650,7/13 = 357,7&nbsp;cm<sup>3</sup></div> Manda el inferior, porque esa fibra está más lejos de G.</li>
+</ol>
+<p class="autor">Hecha por Alejandro Martín, estudiante de ingeniería mecánica, con los mismos pasos que se piden en los exámenes. Si ves un error o echas en falta algo, escribe a <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>. <a href="../#sobre">Sobre el proyecto</a></p>
+</div></section>
+<footer><div class="wrap">Secciones de un solo material. Ángulos positivos en sentido antihorario desde el eje x. Los perfiles usan valores de catálogo, y puede haber diferencias pequeñas entre fabricantes.</div></footer>
+<div class="sitepie"><div class="wrap">Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <a href="../">Más calculadoras</a> · <a href="../legal/">Aviso legal y privacidad</a></div></div>
+
+<script src="../comun/katex/katex.min.js"></script>
+<script src="../calculadora-vigas/secciones.js"></script>
+<script src="compuesta.js"></script>
+<script src="../comun/extras.js"></script>
+<script src="../comun/informe.js"></script>
+<script src="app.js"></script>
+<script src="../comun/teoria.js" defer></script>
+<script src="../comun/ecuaciones.js" defer></script>
+</body>
+</html>

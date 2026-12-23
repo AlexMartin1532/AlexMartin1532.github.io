@@ -8,7 +8,7 @@
 .sitebar .marca{font-weight:800;font-stretch:112%;font-size:16px;margin-right:auto}
 .sitebar .marca b{color:#ff4d6a}
 .sitebar nav{display:flex;gap:4px 18px;flex-wrap:wrap}
-.sitebar+header{border-top:0}
+.sitebar+header,.sitebar+main>header:first-child{border-top:0}
 .sitepie{border-top:3px solid var(--ink);margin-top:10px;padding:14px 0 34px;font-size:13px;color:var(--grey)}
 .sitepie a{color:var(--ink)}
 .sitebar .tema{font:inherit;color:inherit;background:none;border:1.5px solid currentColor;min-height:32px;padding:0 10px;cursor:pointer;white-space:nowrap}
@@ -18,7 +18,7 @@
 @media(max-width:700px){.sitebar .tema{position:absolute;top:6px;right:18px;min-width:36px;padding:0 8px}.sitebar .tema .tx{display:none}.sitebar .marca{padding-right:52px}}
 
 /* Botón «Probar con un ejemplo» de cada calculadora */
-.probar{display:inline-flex;align-items:center;gap:8px;margin:14px 0 4px;font:700 16px/1 Archivo,system-ui,sans-serif;background:var(--red,#e4002b);color:#fff;border:0;padding:13px 20px;cursor:pointer}
+.probar{display:inline-flex;align-items:center;gap:8px;margin:14px 0 4px;font:700 16px/1 Archivo,system-ui,sans-serif;background:#e4002b;color:#fff;border:0;padding:13px 20px;cursor:pointer}
 .probar:hover{background:#c00024}
 .probar:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .probar~.probar-nota{display:inline-block;margin-left:12px;color:var(--grey);font-size:14px}
@@ -52,7 +52,7 @@
 .acciones span input{min-height:36px;width:220px;font-size:13px}
 .btn-pri,.btn-sec{font:700 16px/1.2 Archivo,system-ui,sans-serif;min-height:44px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;padding:0 16px}
 .btn-sec{background:none;color:var(--ink)}
-.btn-pri:hover{background:var(--red);border-color:var(--red);color:#fff}
+.btn-pri:hover{background:#e4002b;border-color:#e4002b;color:#fff}
 .btn-sec:hover{background:var(--ink);color:var(--bg)}
 .btn-pri:disabled{opacity:.6;cursor:progress}
 .volver{font:700 16px/1 Archivo,system-ui,sans-serif;background:none;color:var(--ink);border:1.5px solid var(--ink);padding:12px 16px;margin:14px 0 4px 10px;cursor:pointer}
@@ -60,19 +60,19 @@
 /* Una ecuación que sigue hacia un lado se oscurece por ese borde; al llegar al final, la sombra desaparece */
 .eq[data-desliza]{background:linear-gradient(to right,var(--bg) 40%,transparent) left/36px 100%,linear-gradient(to left,var(--bg) 40%,transparent) right/36px 100%,linear-gradient(to right,light-dark(rgba(0,0,0,.28),rgba(255,255,255,.3)),transparent) left/12px 100%,linear-gradient(to left,light-dark(rgba(0,0,0,.28),rgba(255,255,255,.3)),transparent) right/12px 100%;background-repeat:no-repeat;background-attachment:local,local,scroll,scroll}
 /* Marca abreviada en pantallas estrechas */
-/* En el móvil, el dibujo y los resultados van antes que los datos (main.movil) */
+/* En el móvil, el dibujo y los resultados van antes que los datos (.movil) */
 @media(max-width:860px){
-main.movil{display:flex;flex-direction:column;gap:0}
-main.movil>*,main.movil>#res{width:100%}
-main.movil>#res{display:contents}
-main.movil>#res>*{order:3;width:100%}
-main.movil>#res>.antes{order:0}
-main.movil>#res>.antes2{order:1}
-main.movil>section:not(#res){order:2;margin:10px 0 22px}
-main.movil #errores:not(:empty){position:sticky;top:0;z-index:5}
-main.movil .kpis{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
-main.movil .kpi{padding:7px 8px 7px 0}
-main.movil .kpi b{font-size:20px}
+:is(main,.calc).movil{display:flex;flex-direction:column;gap:0}
+:is(main,.calc).movil>*,:is(main,.calc).movil>#res{width:100%}
+:is(main,.calc).movil>#res{display:contents}
+:is(main,.calc).movil>#res>*{order:3;width:100%}
+:is(main,.calc).movil>#res>.antes{order:0}
+:is(main,.calc).movil>#res>.antes2{order:1}
+:is(main,.calc).movil>section:not(#res){order:2;margin:10px 0 22px}
+:is(main,.calc).movil #errores:not(:empty){position:sticky;top:0;z-index:5}
+:is(main,.calc).movil .kpis{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+:is(main,.calc).movil .kpi{padding:7px 8px 7px 0}
+:is(main,.calc).movil .kpi b{font-size:20px}
 }
 /* Bloques de datos que se pueden plegar */
 .plegar{border-top:0;padding:0;margin:0}
@@ -87,3 +87,31 @@ main.movil .kpi b{font-size:20px}
 .aviso-hist{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;padding:10px 16px;background:var(--ink,#111);color:var(--bg,#fff);font-size:15px;font-weight:700;pointer-events:none}
 .aviso-hist:empty{padding:0}
 @media print{.aviso-hist{display:none}}
+
+/* Accesibilidad */
+/* El rojo de la marca no contrasta lo bastante sobre negro: en modo oscuro, textos y trazos usan uno más claro */
+:root[data-theme=dark]{--red:#ff4d6a}
+/* Contorno visible al moverse con el teclado */
+:is(a,button,summary,input,select,textarea,[tabindex]):focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.sitebar :focus-visible{outline-color:#ff4d6a}
+.salto{position:absolute;left:8px;top:-80px;z-index:60;background:#fff;color:#111;border:3px solid #e4002b;padding:10px 16px;font:700 16px/1.2 Archivo,system-ui,sans-serif}
+.salto:focus{top:8px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:is(label,.chk) input[type=checkbox],input[type=radio]{flex:none;min-width:20px;min-height:20px}
+.sitepie a{display:inline-block;padding:6px 0}
+/* El borde de los campos se distingue del fondo (3:1), y si una etiqueta ocupa dos líneas los campos siguen alineados */
+:root :is(input,select,textarea){border-color:light-dark(#8a8a8a,#707070)}
+.calc .row{align-items:end}
+
+/* Deshacer y rehacer: en la barra de acciones; en el móvil, flotando abajo cuando hay algo que deshacer */
+.hist{display:inline-flex;gap:6px;margin-right:auto}
+.hist button{display:inline-flex;align-items:center;justify-content:center;width:46px;min-height:44px;padding:0;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.hist svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.hist button:hover{background:var(--ink);color:var(--bg)}
+.hist button[aria-disabled=true]{border-color:var(--line);color:var(--grey);background:var(--bg);cursor:default}
+@media(max-width:860px){
+.hist{position:fixed;left:12px;bottom:12px;z-index:40;background:var(--bg);box-shadow:0 0 0 4px var(--bg)}
+.hist.vacio{display:none}
+.aviso-hist{bottom:76px;white-space:nowrap}
+}
+@media print{.hist,.salto{display:none}}

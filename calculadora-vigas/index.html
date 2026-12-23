@@ -31,10 +31,10 @@ header{border-top:10px solid var(--ink);padding:22px 0 10px}
 h1{font-size:clamp(32px,5.5vw,52px);line-height:1.05;margin:0;font-stretch:112%;font-weight:800;letter-spacing:-.01em}
 h1 span{color:var(--red)}
 .sub{color:var(--grey);margin:8px 0 0;max-width:62ch}
-main{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
-@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.calc{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
 h2{font-size:20px;font-stretch:112%;font-weight:800;margin:0 0 10px;border-top:3px solid var(--ink);padding-top:8px}
-label{display:block;font-size:13px;color:var(--grey);margin-bottom:3px}
+label{display:block;font-size:14px;color:var(--grey);margin-bottom:3px}
 input,select,button{font:inherit;font-size:16px;color:var(--ink)}
 input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);background:var(--bg);border-radius:0}
 input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
@@ -54,14 +54,14 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outli
 .add button{flex:1 1 90px;min-height:44px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 8px}
 .add button:hover{background:var(--ink);color:var(--bg)}
 .secprev{border:1.5px solid var(--line);padding:8px 10px 10px;margin-bottom:12px}.secprev svg{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}#sec-props{text-align:center;font-size:14px;font-variant-numeric:tabular-nums}#sec-props b{font-weight:700}
-.hint{font-size:13px;color:var(--grey);margin:0 0 12px}
+.hint{font-size:14px;color:var(--grey);margin:0 0 12px}
 .err{border-left:4px solid var(--red);padding:8px 12px;background:var(--soft);margin-bottom:14px}
 .err p{margin:2px 0}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));column-gap:14px;border-top:3px solid var(--ink);margin-bottom:18px}
 .kpi{padding:10px 12px 12px 0}
 .kpi b{display:block;font-size:clamp(22px,2.4vw,28px);font-stretch:112%;font-weight:800;line-height:1.1}
 .kpi b i{font-style:normal;font-size:15px;font-weight:600}
-.kpi small{color:var(--grey);font-size:13px}
+.kpi small{color:var(--grey);font-size:14px}
 .kpi.main b{color:var(--red)}
 svg{display:block;width:100%;overflow:visible}
 svg text{font:12px Archivo,sans-serif;fill:var(--ink)}
@@ -78,7 +78,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 .eq .katex-display{margin:0;text-align:left}
 .eq .katex-display>.katex{text-align:left}
 .katex{font-size:1.05em}
-.pasos-bar{display:inline-flex;width:calc(100% - 26px);vertical-align:middle;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pasos-bar{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
 #copiar-tex{min-height:40px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 12px;font-size:14px}
 #copiar-tex:hover{background:var(--ink);color:var(--bg)}
 #tex-src{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;margin-top:8px}
@@ -92,7 +92,9 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 
 </head>
 <body>
-<div class="sitebar"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../calculadora-vigas/" aria-current=page>Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../circulo-de-mohr/">Mohr</a><a href="../tablas-vapor-agua/">Vapor</a><a href="../ciclo-refrigeracion-r134a/">R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos<span class="largo"> de aire</span></a></nav></div></div>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<div class="sitebar" role="banner"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../calculadora-vigas/" aria-current=page>Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../circulo-de-mohr/">Mohr</a><a href="../tablas-vapor-agua/">Vapor</a><a href="../ciclo-refrigeracion-r134a/">R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos<span class="largo"> de aire</span></a></nav></div></div>
+<main id="contenido">
 <header><div class="wrap">
   <h1>Calculadora de vigas: flecha, cortante y flector <span>paso a paso</span></h1>
   <p class="sub">Reacciones, diagramas de cortante y flector, momento máximo y flecha, con la resolución escrita como en un examen. Para estructuras de barras, usa la <a href="../calculadora-celosias/" style="color:var(--ink)">calculadora de celosías</a>.</p>
@@ -108,7 +110,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
     <li><b>Comprueba si cumple</b>Se comprueban la tensión normal (aprovechamiento η de hasta el 100 %), la tensión cortante y la flecha frente al límite que elijas.</li>
     <li><b>Sigue la resolución y llévatela</b>Al final está el cálculo completo. «Copiar LaTeX» copia las ecuaciones, «Descargar PDF» genera un informe con todo y «Copiar enlace» crea un enlace que abre este mismo problema.</li>
   </ol>
-  <p class="uso-nota">Tus datos se guardan en este navegador: al volver encontrarás la última viga que calculaste. Si prefieres verlo ya relleno, pulsa «Probar con un ejemplo». Con Ctrl+Z deshaces el último cambio y con Ctrl+Y lo rehaces.</p>
+  <p class="uso-nota">Tus datos se guardan en este navegador: al volver encontrarás la última viga que calculaste. Si prefieres verlo ya relleno, pulsa «Probar con un ejemplo». Con Ctrl+Z deshaces el último cambio y con Ctrl+Y lo rehaces; en el móvil, con los botones de las flechas.</p>
 </details></div>
 <div class="wrap"><details class="guia" id="guia">
   <summary>Glosario: qué significa cada opción y cada resultado</summary>
@@ -164,7 +166,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 </details></div>
 
 
-<div class="wrap"><main class="movil">
+<div class="wrap"><div class="calc movil">
   <section aria-label="Datos de la viga">
     <h2>Datos</h2>
     <div class="seg tipos" role="group" aria-label="Tipo de viga">
@@ -233,18 +235,19 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
     <div class="acciones" id="acciones"></div>
     <div id="errores" class="antes"></div>
     <div class="kpis antes" id="kpis"></div>
-    <div class="fig antes"><h3>Viga y cargas</h3><svg id="sv-viga" height="150"></svg></div>
-    <div class="fig" id="fig-N" hidden><h3>Axil N(x) · kN <span style="font-weight:400;color:var(--grey)">(positivo: tracción)</span></h3><svg id="sv-N" height="110"></svg></div>
-    <div class="fig"><h3>Cortante V(x) · kN</h3><svg id="sv-V" height="150"></svg></div>
-    <div class="fig"><h3>Flector M(x) · kN·m <span style="font-weight:400;color:var(--grey)">(positivo: tracción abajo)</span></h3><svg id="sv-M" height="150"></svg></div>
-    <div class="fig" id="fig-y" hidden><h3>Deformada y(x) · mm</h3><svg id="sv-y" height="110"></svg></div>
+    <div class="fig antes"><h3>Viga y cargas</h3><svg id="sv-viga" role="img" aria-label="Dibujo de la viga con sus apoyos y cargas" height="150"></svg></div>
+    <div class="fig" id="fig-N" hidden><h3>Axil N(x) · kN <span style="font-weight:400;color:var(--grey)">(positivo: tracción)</span></h3><svg id="sv-N" role="img" aria-label="Diagrama de axiles" height="110"></svg></div>
+    <div class="fig"><h3>Cortante V(x) · kN</h3><svg id="sv-V" role="img" aria-label="Diagrama de cortantes" height="150"></svg></div>
+    <div class="fig"><h3>Flector M(x) · kN·m <span style="font-weight:400;color:var(--grey)">(positivo: tracción abajo)</span></h3><svg id="sv-M" role="img" aria-label="Diagrama de momentos flectores" height="150"></svg></div>
+    <div class="fig" id="fig-y" hidden><h3>Deformada y(x) · mm</h3><svg id="sv-y" role="img" aria-label="Deformada de la viga" height="110"></svg></div>
     <details id="det" open>
-      <summary><span class="pasos-bar">Resolución paso a paso <button type="button" id="copiar-tex">Copiar LaTeX</button></span></summary>
+      <summary>Resolución paso a paso</summary>
+      <div class="pasos-bar"><button type="button" id="copiar-tex">Copiar LaTeX</button></div>
       <textarea id="tex-src" hidden readonly aria-label="Código LaTeX"></textarea>
       <div class="pasos" id="pasos"></div>
     </details>
   </section>
-</main></div>
+</div></div>
 <section class="teoria" id="teoria"><div>
 <h2>Cómo se calcula una viga paso a paso: reacciones, flector y flecha</h2>
 <p>La calculadora sigue el mismo orden que en un examen de resistencia de materiales: primero las reacciones con el equilibrio estático, después las leyes de esfuerzos cortantes y momentos flectores, y por último la tensión normal y la flecha.</p>
@@ -282,7 +285,8 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 <p class="autor">Hecha por Alejandro Martín, estudiante de ingeniería mecánica, con los mismos pasos que se piden en los exámenes. Si ves un error o echas en falta algo, escribe a <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>. <a href="../#sobre">Sobre el proyecto</a></p>
 </div></section>
 <footer><div class="wrap">Vigas isostáticas e hiperestáticas, continuas y con rótulas, de sección constante. Comprueba siempre los resultados con tus apuntes. La flecha se obtiene integrando EI·y'' = M(x) tramo a tramo.</div></footer>
-<div class="sitepie"><div class="wrap">Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <a href="../">Más calculadoras</a> · <a href="../legal/">Aviso legal y privacidad</a></div></div>
+</main>
+<div class="sitepie" role="contentinfo"><div class="wrap">Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <a href="../">Más calculadoras</a> · <a href="../legal/">Aviso legal y privacidad</a></div></div>
 
 <script src="engine.js"></script>
 <script src="secciones.js"></script>
@@ -653,7 +657,7 @@ function dibujarSeccion(sc, t) {
     // tf a la derecha del ala superior
     aux(x1 + 2, y0, x1 + 20, y0); aux(x1 + 2, y0 + tf, x1 + 20, y0 + tf);
     s += `<line x1="${x1 + 14}" y1="${y0 - 14}" x2="${x1 + 14}" y2="${y0}" stroke="var(--ink)" marker-end="url(#fl)"/><line x1="${x1 + 14}" y1="${y0 + tf + 14}" x2="${x1 + 14}" y2="${y0 + tf}" stroke="var(--ink)" marker-end="url(#fl)"/>`;
-    s += `<text x="${x1 + 20}" y="${y0 + tf / 2 + 4}" style="font-size:13px;font-weight:600">t<tspan dy="3" style="font-size:10px">f</tspan><tspan dy="-3"> = ${n(g.tf)}</tspan></text>`;
+    s += `<text x="${x1 + 24}" y="${y0 + tf / 2 + 4}" style="font-size:13px;font-weight:600">t<tspan dy="3" style="font-size:11.5px">f</tspan><tspan dy="-3"> = ${n(g.tf)}</tspan></text>`;
     // tw con flecha al alma
     flechaA(x1 + 22, cy + hh * 0.18, xw + tw, cy + hh * 0.18, `tw = ${n(g.tw)}`);
   }
@@ -794,7 +798,7 @@ function start(d) {
 }
 const poner = (d) => { start(d); guardar(); };
 function probarEjemplo() { X.cambiar(() => poner(JSON.parse(INICIAL)), true); }
-$('probar').addEventListener('click', () => { probarEjemplo(); document.querySelector('main').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+$('probar').addEventListener('click', () => { probarEjemplo(); document.querySelector('.calc').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
 if (/[?&]ejemplo\b/.test(location.search)) setTimeout(probarEjemplo, 80);
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 if (matchMedia('(max-width:860px)').matches) $('pl-sec').open = false;

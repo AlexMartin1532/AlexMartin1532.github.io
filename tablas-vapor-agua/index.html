@@ -22,7 +22,7 @@
 <link href="../comun/fuentes/archivo.css" rel="stylesheet">
 <link rel="stylesheet" href="../comun/katex/katex.min.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6f6f6f,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--soft:light-dark(#f5f5f5,#181818);--dome:light-dark(#fdecef,#2a1216);--blue:light-dark(#1d4ed8,#7aa2ff);--ora:light-dark(#c25e00,#f0a040);--teal:light-dark(#0e7490,#4fc3d9)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6f6f6f,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--soft:light-dark(#f5f5f5,#181818);--dome:light-dark(#fdecef,#2a1216);--blue:light-dark(#1d4ed8,#7aa2ff);--ora:light-dark(#b35600,#f0a040);--teal:light-dark(#0e7490,#4fc3d9)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -33,10 +33,10 @@ h1{font-size:clamp(32px,5.5vw,52px);line-height:1.05;margin:0;font-stretch:112%;
 h1 span{color:var(--red)}
 .sub{color:var(--grey);margin:8px 0 0;max-width:75ch}
 .sub a{color:var(--ink)}
-main{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
-@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}#res{order:-1}}
+.calc{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
+@media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}#res{order:-1}}
 h2{font-size:20px;font-stretch:112%;font-weight:800;margin:0 0 10px;border-top:3px solid var(--ink);padding-top:8px}
-label{display:block;font-size:13px;color:var(--grey);margin-bottom:3px}
+label{display:block;font-size:14px;color:var(--grey);margin-bottom:3px}
 input,select,button{font:inherit;font-size:16px;color:var(--ink)}
 input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);background:var(--bg);border-radius:0}
 input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
@@ -44,7 +44,7 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outli
 .btn{min-height:44px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 12px}
 .btn:hover,.btn.main{background:var(--ink);color:var(--bg)}
 .btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.btns .btn{flex:1 1 120px}
-.hint{font-size:13px;color:var(--grey);margin:0 0 10px}
+.hint{font-size:14px;color:var(--grey);margin:0 0 10px}
 .scroll{overflow-x:auto;margin-bottom:8px}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th{font-size:12px;color:var(--grey);font-weight:600;text-align:left;padding:4px 3px;border-bottom:1.5px solid var(--ink)}
@@ -96,7 +96,7 @@ summary{cursor:pointer;font-weight:800;font-stretch:112%;font-size:20px;min-heig
 .kpi{padding:8px 10px 10px 0}
 .kpi b{display:block;font-size:clamp(20px,2.2vw,26px);font-stretch:112%;font-weight:800;line-height:1.15}
 .kpi b i{font-style:normal;font-size:14px;font-weight:600}
-.kpi small{color:var(--grey);font-size:13px}
+.kpi small{color:var(--grey);font-size:14px}
 .guia{margin:14px 0 0;border-top:3px solid var(--ink)}
 .guia .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 28px;padding:6px 0 14px}
 .guia h3{font-size:15px;margin:14px 0 4px;color:var(--red);font-weight:800}
@@ -107,7 +107,9 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 </style>
 </head>
 <body>
-<div class="sitebar"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../circulo-de-mohr/">Mohr</a><a href="../tablas-vapor-agua/" aria-current=page>Vapor</a><a href="../ciclo-refrigeracion-r134a/">R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos<span class="largo"> de aire</span></a></nav></div></div>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<div class="sitebar" role="banner"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../circulo-de-mohr/">Mohr</a><a href="../tablas-vapor-agua/" aria-current=page>Vapor</a><a href="../ciclo-refrigeracion-r134a/">R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos<span class="largo"> de aire</span></a></nav></div></div>
+<main id="contenido">
 <header><div class="wrap">
   <h1>Tablas de vapor de agua con <span>interpolación paso a paso</span></h1>
   <p class="sub">Define estados del agua con dos propiedades, míralos sobre el diagrama temperatura-entropía y sigue cómo se leen e interpolan en las tablas. Pasa el ratón o toca el diagrama para leer cualquier punto. También tienes la <a href="../calculadora-vigas/">calculadora de vigas</a> y la <a href="../calculadora-celosias/">de celosías</a>.</p>
@@ -124,7 +126,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
     <li><b>Lee el diagrama y el balance</b>Pasa el ratón o toca el diagrama T-s para leer cualquier punto. En «Balance del ciclo» están el calor y el trabajo de cada equipo y el rendimiento; con el caudal ṁ salen también las potencias.</li>
     <li><b>Sigue la resolución</b>En «Resolución paso a paso» elige un estado y verás cómo se decide la fase y se interpola en la tabla. «Copiar LaTeX» se lleva las ecuaciones, «Descargar PDF» genera un informe con todo y «Copiar enlace» crea un enlace que abre este mismo problema.</li>
   </ol>
-  <p class="uso-nota">Dentro de la campana, p y T no bastan para fijar el estado: usa el título x, h o s como segundo dato. Si prefieres verlo ya relleno, pulsa «Probar con un ejemplo». Tus datos se guardan solos en este navegador. Con Ctrl+Z deshaces el último cambio y con Ctrl+Y lo rehaces.</p>
+  <p class="uso-nota">Dentro de la campana, p y T no bastan para fijar el estado: usa el título x, h o s como segundo dato. Si prefieres verlo ya relleno, pulsa «Probar con un ejemplo». Tus datos se guardan solos en este navegador. Con Ctrl+Z deshaces el último cambio y con Ctrl+Y lo rehaces; en el móvil, con los botones de las flechas.</p>
 </details></div>
 <div class="wrap"><details class="guia" id="guia">
   <summary>Glosario: qué significa cada opción y cada resultado</summary>
@@ -171,7 +173,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
   </div>
 </details></div>
 
-<div class="wrap"><main>
+<div class="wrap"><div class="calc">
   <section aria-label="Estados">
     <h2>Estados</h2>
     <div class="row">
@@ -225,7 +227,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
       <div class="pasos" id="pasos"></div>
     </details>
   </section>
-</main></div>
+</div></div>
 <section class="teoria" id="teoria"><div>
 <h2>Cómo se leen e interpolan las tablas de vapor de agua</h2>
 <p>Las propiedades del agua dependen de dos variables independientes. Con ellas se decide primero en qué fase está y después se busca la tabla que corresponde: saturación, vapor sobrecalentado o líquido comprimido. La calculadora usa la formulación IAPWS-IF97, que es la misma de la que salen las tablas de los libros.</p>
@@ -258,7 +260,8 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 <p class="autor">Hecha por Alejandro Martín, estudiante de ingeniería mecánica, con los mismos pasos que se piden en los exámenes. Si ves un error o echas en falta algo, escribe a <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>. <a href="../#sobre">Sobre el proyecto</a></p>
 </div></section>
 <footer><div class="wrap">Propiedades del agua según IAPWS-IF97 (regiones 1 a 4), de 0,01 a 800 °C y hasta 100 MPa. Referencia: u = 0 y s = 0 para el líquido saturado en el punto triple. Comprueba siempre con tus apuntes.</div></footer>
-<div class="sitepie"><div class="wrap">Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <a href="../">Más calculadoras</a> · <a href="../legal/">Aviso legal y privacidad</a></div></div>
+</main>
+<div class="sitepie" role="contentinfo"><div class="wrap">Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <a href="../">Más calculadoras</a> · <a href="../legal/">Aviso legal y privacidad</a></div></div>
 
 <script src="../comun/katex/katex.min.js"></script>
 <script src="if97.js"></script>

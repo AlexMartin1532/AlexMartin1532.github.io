@@ -34,7 +34,7 @@ h1 span{color:var(--red)}
 .ejs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
 .ejs a{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border:1.5px solid var(--ink);color:var(--ink);font-weight:700;text-decoration:none}
 .ejs a:hover{background:var(--ink);color:var(--bg)}
-.ejs .ppal{background:var(--red);border-color:var(--red);color:#fff}
+.ejs .ppal{background:#e4002b;border-color:#e4002b;color:#fff}
 .ejs a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero .img{display:none}.ejs .ppal{flex:1 1 100%;justify-content:center}}
 .lead{font-size:clamp(16px,1.8vw,19px);color:var(--grey);max-width:62ch;margin:14px 0 0}
@@ -57,7 +57,7 @@ h2{font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:34px 0 14
 .vistas img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 .vistas figcaption{padding:10px 0 0;font-size:15px;color:var(--grey)}
 .vistas figcaption b{display:block;color:var(--ink);font-size:17px}
-.vistas figcaption a{color:var(--red);font-weight:700;text-decoration:none}
+.vistas figcaption a{display:inline-block;padding:5px 0;color:var(--red);font-weight:700;text-decoration:none}
 .sobre{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px 40px;border-top:3px solid var(--ink);padding-top:16px}
 .sobre p{margin:0 0 12px;max-width:62ch;font-size:17px}
 .sobre ul{margin:0;padding:0;list-style:none}
@@ -71,8 +71,9 @@ svg .c{stroke:var(--red);fill:none;stroke-width:2.5;stroke-linejoin:round}
 </style>
 </head>
 <body>
-<div class="sitebar"><div class="wrap"><a class="marca" href="./">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="calculadora-vigas/">Vigas</a><a href="calculadora-celosias/">Celosías</a><a href="circulo-de-mohr/">Mohr</a><a href="tablas-vapor-agua/">Vapor</a><a href="ciclo-refrigeracion-r134a/">R134a</a><a href="ciclos-otto-diesel-brayton/">Ciclos<span class="largo"> de aire</span></a></nav></div></div>
-<main class="wrap">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<div class="sitebar" role="banner"><div class="wrap"><a class="marca" href="./">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="calculadora-vigas/">Vigas</a><a href="calculadora-celosias/">Celosías</a><a href="circulo-de-mohr/">Mohr</a><a href="tablas-vapor-agua/">Vapor</a><a href="ciclo-refrigeracion-r134a/">R134a</a><a href="ciclos-otto-diesel-brayton/">Ciclos<span class="largo"> de aire</span></a></nav></div></div>
+<main class="wrap" id="contenido">
   <section class="hero">
     <div>
     <h1>Problemas de estructuras y termodinámica resueltos <span>como en el examen</span></h1>
@@ -156,6 +157,6 @@ svg .c{stroke:var(--red);fill:none;stroke-width:2.5;stroke-linejoin:round}
     </ul>
   </section>
 </main>
-<div class="sitepie"><div class="wrap">Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <a href="legal/">Aviso legal y privacidad</a></div></div>
+<div class="sitepie" role="contentinfo"><div class="wrap">Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <a href="legal/">Aviso legal y privacidad</a></div></div>
 </body>
 </html>

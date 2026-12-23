@@ -22,7 +22,7 @@
 <link href="../comun/fuentes/archivo.css" rel="stylesheet">
 <link rel="stylesheet" href="../comun/katex/katex.min.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6f6f6f,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--soft:light-dark(#f5f5f5,#181818);--dome:light-dark(#fdecef,#2a1216);--blue:light-dark(#1d4ed8,#7aa2ff);--ora:light-dark(#c25e00,#f0a040);--teal:light-dark(#0e7490,#4fc3d9)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6f6f6f,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--soft:light-dark(#f5f5f5,#181818);--dome:light-dark(#fdecef,#2a1216);--blue:light-dark(#1d4ed8,#7aa2ff);--ora:light-dark(#b35600,#f0a040);--teal:light-dark(#0e7490,#4fc3d9)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -33,16 +33,16 @@ h1{font-size:clamp(32px,5.5vw,52px);line-height:1.05;margin:0;font-stretch:112%;
 h1 span{color:var(--red)}
 .sub{color:var(--grey);margin:8px 0 0;max-width:75ch}
 .sub a{color:var(--ink)}
-main{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
-@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.calc{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
 h2{font-size:20px;font-stretch:112%;font-weight:800;margin:0 0 10px;border-top:3px solid var(--ink);padding-top:8px}
-label{display:block;font-size:13px;color:var(--grey);margin-bottom:3px}
+label{display:block;font-size:14px;color:var(--grey);margin-bottom:3px}
 input,select,button{font:inherit;font-size:16px;color:var(--ink)}
 input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);background:var(--bg);border-radius:0}
 input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
 input[type=range]{border:0;padding:0;accent-color:var(--red);min-height:36px}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-bottom:12px}
-.hint{font-size:13px;color:var(--grey);margin:0 0 10px}
+.hint{font-size:14px;color:var(--grey);margin:0 0 10px}
 .scroll{overflow-x:auto;margin-bottom:8px}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th{font-size:12px;color:var(--grey);font-weight:600;text-align:right;padding:4px 6px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
@@ -93,7 +93,7 @@ summary{cursor:pointer;font-weight:800;font-stretch:112%;font-size:20px;min-heig
 .kpi{padding:8px 10px 10px 0}
 .kpi b{display:block;white-space:nowrap;font-size:clamp(19px,2vw,25px);font-stretch:112%;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
 .kpi b i{font-style:normal;font-size:14px;font-weight:600}
-.kpi small{color:var(--grey);font-size:13px}
+.kpi small{color:var(--grey);font-size:14px}
 .kpi.mal b{color:var(--red)}
 .guia{margin:14px 0 0;border-top:3px solid var(--ink)}
 .guia .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 28px;padding:6px 0 14px}
@@ -104,7 +104,9 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 </style>
 </head>
 <body>
-<div class="sitebar"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../circulo-de-mohr/" aria-current=page>Mohr</a><a href="../tablas-vapor-agua/">Vapor</a><a href="../ciclo-refrigeracion-r134a/">R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos<span class="largo"> de aire</span></a></nav></div></div>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<div class="sitebar" role="banner"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../circulo-de-mohr/" aria-current=page>Mohr</a><a href="../tablas-vapor-agua/">Vapor</a><a href="../ciclo-refrigeracion-r134a/">R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos<span class="largo"> de aire</span></a></nav></div></div>
+<main id="contenido">
 <header><div class="wrap">
   <h1>Círculo de Mohr y tensiones principales <span>paso a paso</span></h1>
   <p class="sub">Escribe el estado de tensiones de un punto y obtén las tensiones y direcciones principales, el cortante máximo, el elemento girado y los criterios de Tresca y von Mises, con el círculo dibujado y la resolución paso a paso. Arrastra sobre el círculo para girar el elemento. También tienes la <a href="../calculadora-vigas/">calculadora de vigas</a> y la <a href="../calculadora-celosias/">de celosías</a>.</p>
@@ -122,7 +124,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
     <li><b>Mira los tres círculos</b>En tensión plana también cuenta <span data-tex="\sigma _{z} = 0">σ<sub>z</sub> = 0</span>: el cortante máximo absoluto puede ser mayor que el del plano xy.</li>
     <li><b>Sigue la resolución</b>Está completa al final. «Copiar LaTeX» se lleva las ecuaciones, «Descargar PDF» genera un informe con todo y «Copiar enlace» crea un enlace que abre este mismo problema.</li>
   </ol>
-  <p class="uso-nota">Los ángulos en el círculo son el doble que en el elemento. Si prefieres verlo ya relleno, pulsa «Probar con un ejemplo». Tus datos se guardan solos en este navegador. Con Ctrl+Z deshaces el último cambio y con Ctrl+Y lo rehaces.</p>
+  <p class="uso-nota">Los ángulos en el círculo son el doble que en el elemento. Si prefieres verlo ya relleno, pulsa «Probar con un ejemplo». Tus datos se guardan solos en este navegador. Con Ctrl+Z deshaces el último cambio y con Ctrl+Y lo rehaces; en el móvil, con los botones de las flechas.</p>
 </details></div>
 <div class="wrap"><details class="guia" id="guia">
   <summary>Glosario: qué significa cada opción y cada resultado</summary>
@@ -156,7 +158,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
   </div>
 </details></div>
 
-<div class="wrap"><main class="movil">
+<div class="wrap"><div class="calc movil">
   <section aria-label="Datos">
     <h2>Estado de tensiones</h2>
     <div class="modos" role="group" aria-label="Tipo de estado">
@@ -238,7 +240,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
       <div class="pasos" id="pasos"></div>
     </details>
   </section>
-</main></div>
+</div></div>
 <section class="teoria" id="teoria"><div>
 <h2>Cómo se construye el círculo de Mohr y se sacan las tensiones principales</h2>
 <p>Al girar el elemento de un punto cambian las tensiones de sus caras, aunque el estado es el mismo. El círculo de Mohr reúne en un dibujo las tensiones de todas las caras posibles: cada punto del círculo es una cara, con su tensión normal <span data-tex="\sigma">σ</span> y su cortante <span data-tex="\tau">τ</span>.</p>
@@ -269,7 +271,8 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 <p class="autor">Hecha por Alejandro Martín, estudiante de ingeniería mecánica, con los mismos pasos que se piden en los exámenes. Si ves un error o echas en falta algo, escribe a <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>. <a href="../#sobre">Sobre el proyecto</a></p>
 </div></section>
 <footer><div class="wrap">Material elástico, lineal e isótropo en un punto. Ángulos positivos en sentido antihorario desde el eje x. Comprueba siempre con tus apuntes, que algunos libros usan otros convenios de signos.</div></footer>
-<div class="sitepie"><div class="wrap">Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <a href="../">Más calculadoras</a> · <a href="../legal/">Aviso legal y privacidad</a></div></div>
+</main>
+<div class="sitepie" role="contentinfo"><div class="wrap">Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <a href="../">Más calculadoras</a> · <a href="../legal/">Aviso legal y privacidad</a></div></div>
 
 
 <script src="../comun/katex/katex.min.js"></script>

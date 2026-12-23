@@ -108,7 +108,7 @@ function pintarKpis() {
 function pintarTablas() {
   if (!sol) { $('test').innerHTML = ''; $('tproc').innerHTML = ''; $('avisos').textContent = ''; $('leg-reg').hidden = true; return; }
   const cab = `<tr><th>Estado</th><th>p (${state.f.up})</th><th>T (${TU()})</th><th>v (m³/kg)</th><th>u (kJ/kg)</th><th>h (kJ/kg)</th><th>s (kJ/(kg·K))</th></tr>`;
-  const fila = (e, cls) => `<tr class="${cls || ''}" data-n="${esc(e.n)}"><td>${esc(e.n)}</td><td>${Fp(e.p)}</td><td>${Ft(e.T)}</td><td>${fsig(e.v, 4)}</td><td>${fmt(e.u, 2)}</td><td>${fmt(e.h, 2)}</td><td>${fmt(e.s, 4)}</td></tr>`;
+  const fila = (e, cls) => `<tr class="${cls || ''}${e.n === selN ? ' sel' : ''}" data-n="${esc(e.n)}"><td>${esc(e.n)}</td><td>${Fp(e.p)}</td><td>${Ft(e.T)}</td><td>${fsig(e.v, 4)}</td><td>${fmt(e.u, 2)}</td><td>${fmt(e.h, 2)}</td><td>${fmt(e.s, 4)}</td></tr>`;
   $('test').innerHTML = cab + sol.est.map((e) => fila(e)).join('') + sol.ideales.map((e) => fila(e, 'ideal')).join('');
   const d = sol.cerrado ? 'Δu' : 'Δh';
   let qs = 0, ws = 0;
@@ -357,7 +357,7 @@ function start(d) {
 }
 window.claude?.hot?.snapshot?.(() => state);
 function probarEjemplo() { const e = $('ej'); e.value = 'otto'; e.dispatchEvent(new Event('change')); }
-$('probar').addEventListener('click', () => { probarEjemplo(); document.querySelector('main').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+$('probar').addEventListener('click', () => { probarEjemplo(); document.querySelector('.calc').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
 if (/[?&]ejemplo\b/.test(location.search)) setTimeout(probarEjemplo, 80);
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }

@@ -31,6 +31,11 @@
   }
   // El dibujo tal como se ve, con sus colores del modo claro, como imagen independiente
   function dibujo(sv, max) {
+    var r = document.documentElement, tema = r.dataset.theme;
+    r.dataset.theme = 'light'; // también si se llama suelto, con la página en modo oscuro
+    try { return copiaSvg(sv, max); } finally { r.dataset.theme = tema; }
+  }
+  function copiaSvg(sv, max) {
     if (!sv || sv.closest('[hidden]') || !sv.childNodes.length) return '';
     var vb = sv.getAttribute('viewBox'), caja = sv.getBoundingClientRect();
     var d = vb ? vb.trim().split(/[\s,]+/).map(Number) : [0, 0, caja.width || 600, caja.height || +sv.getAttribute('height') || 150];
@@ -81,7 +86,7 @@
     if (!t || !t.rows.length || t.closest('[hidden]')) return '';
     var c = t.cloneNode(true), so = t.querySelectorAll('select,input'), sc = c.querySelectorAll('select,input');
     for (var i = 0; i < so.length; i++) sc[i].replaceWith(so[i].tagName === 'SELECT' ? (so[i].selectedOptions[0] || {}).text || '' : so[i].value);
-    c.querySelectorAll('[hidden],button').forEach(function (e) { e.remove(); });
+    c.querySelectorAll('[hidden],button,.oculto').forEach(function (e) { e.remove(); });
     c.querySelectorAll('[style],[class],[id]').forEach(function (e) { e.removeAttribute('class'); e.removeAttribute('id'); });
     return '<table>' + c.innerHTML + '</table>';
   }

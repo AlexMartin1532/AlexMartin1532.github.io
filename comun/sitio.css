@@ -83,3 +83,7 @@ main.movil .kpi b{font-size:20px}
 .plegar[open]>summary h2::after{content:'−'}
 .plegar>summary .res{font-size:13px;font-weight:600;font-stretch:100%;color:var(--grey);margin-left:auto;text-align:right}
 @media(max-width:480px){.sitebar .largo{display:none}.sitebar nav{gap:4px 15px}}
+
+.aviso-hist{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;padding:10px 16px;background:var(--ink,#111);color:var(--bg,#fff);font-size:15px;font-weight:700;pointer-events:none}
+.aviso-hist:empty{padding:0}
+@media print{.aviso-hist{display:none}}

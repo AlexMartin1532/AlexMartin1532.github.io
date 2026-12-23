@@ -1,4 +1,5 @@
-// Compartir un problema con un enlace y volver a los datos propios tras abrir un ejemplo o un enlace.
+// Compartir un problema con un enlace, volver a los datos propios tras abrir un ejemplo o un enlace
+// y deshacer (Ctrl+Z) y rehacer (Ctrl+Y o Ctrl+Mayús+Z) los cambios.
 // Los datos van detrás de # en la dirección, así que el navegador no los envía al servidor.
 (function () {
   var MAX = 200000;
@@ -39,10 +40,56 @@
     throw new Error('dato no válido');
   }
 
-  // op: { clave, estado(), poner(d), valido(d), huella(d), vacio(d), barra }
+  // Historial: tras cada gesto se compara el estado con el anterior y, si ha cambiado, se guarda un paso
+  function historial(op) {
+    var TOPE = 200, pasado = [], futuro = [], actual = null, quien = null, cuando = 0, suelto = null, aviso = null, reloj;
+    var foto = function () { try { return JSON.stringify(op.estado()) || null; } catch (_) { return null; } };
+    var ref = function (e) { return e && (e.id || e); };
+    function mirar(e) {
+      var s = foto(), teclea = e && e.type === 'input', t = teclea ? ref(e.target) : null, ahora = Date.now();
+      if (s === null) return;
+      if (actual === null) { actual = s; return; }
+      if (s === actual) { if (teclea) suelto = e.target; return; } // texto que la página aún no ha recogido
+      suelto = null;
+      // lo que se escribe seguido en un mismo campo es un solo paso
+      if (!(t && t === quien && ahora - cuando < 1000 && pasado.length)) { pasado.push(actual); if (pasado.length > TOPE) pasado.shift(); }
+      quien = t; cuando = ahora; actual = s; futuro = [];
+    }
+    function decir(t) {
+      if (!aviso) { aviso = document.createElement('div'); aviso.className = 'aviso-hist'; aviso.setAttribute('role', 'status'); document.body.appendChild(aviso); }
+      aviso.textContent = ''; clearTimeout(reloj);
+      requestAnimationFrame(function () { aviso.textContent = t; });
+      reloj = setTimeout(function () { aviso.textContent = ''; }, 1800);
+    }
+    function mover(de, a, t) {
+      if (!de.length) { decir('No hay nada que ' + t + '.'); return; }
+      var foco = document.activeElement, id = foco && foco.id;
+      a.push(actual);
+      (op.restaurar || op.poner)(JSON.parse(de.pop()));
+      actual = foto(); quien = null; suelto = null;
+      if (id && document.activeElement !== foco) { var n = document.getElementById(id); if (n) n.focus({ preventScroll: true }); }
+      decir(t === 'deshacer' ? 'Cambio deshecho.' : 'Cambio rehecho.');
+    }
+    ['pointerdown', 'keydown', 'beforeinput', 'change', 'click'].forEach(function (n) { addEventListener(n, function () { if (actual === null) actual = foto(); }, true); });
+    ['input', 'change', 'click', 'pointerup', 'keyup'].forEach(function (n) { addEventListener(n, function (e) { setTimeout(function () { mirar(e); }, 0); }); });
+    addEventListener('keydown', function (e) {
+      if (!(e.ctrlKey || e.metaKey) || e.altKey || e.defaultPrevented) return;
+      var k = e.key.toLowerCase(), re = k === 'y' || (k === 'z' && e.shiftKey);
+      if (k !== 'z' && k !== 'y') return;
+      if (suelto && suelto === document.activeElement) return; // lo deshace el propio campo
+      e.preventDefault();
+      mirar();
+      if (re) mover(futuro, pasado, 'rehacer'); else mover(pasado, futuro, 'deshacer');
+    });
+    return { mirar: mirar, antes: function () { if (actual === null) actual = foto(); else mirar(); } };
+  }
+
+  // op: { clave, estado(), poner(d), valido(d), huella(d), vacio(d), barra, restaurar(d) }
+  // restaurar: como poner, para deshacer sin perder la herramienta elegida (si falta, se usa poner)
   function iniciar(op) {
     var previo = op.clave + '-previo', huella = op.huella || function (s) { return s; };
     var h = function (s) { return JSON.stringify(huella(s)); };
+    var hist = historial(op);
     var ejemplo = null; // último ejemplo cargado sin tocar: no son datos del usuario
     var volver = document.createElement('button');
     volver.type = 'button'; volver.className = 'volver'; volver.textContent = '↩ Volver a mis datos'; volver.hidden = true;
@@ -53,7 +100,7 @@
     volver.addEventListener('click', function () {
       var d = leerPrevio();
       try { localStorage.removeItem(previo); } catch (_) { /* sin almacenamiento */ }
-      if (d) { ejemplo = null; op.poner(d); }
+      if (d) { hist.antes(); ejemplo = null; op.poner(d); hist.mirar(); }
       ver();
       document.querySelector('main').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
@@ -61,8 +108,10 @@
     var api = {
       // Ejecuta fn, que sustituye los datos, y guarda los anteriores si eran del usuario
       cambiar: function (fn, esEjemplo) {
+        hist.antes();
         var antes = JSON.stringify(op.estado());
         fn();
+        hist.mirar();
         var a = h(JSON.parse(antes)), b = h(JSON.parse(JSON.stringify(op.estado())));
         if (a !== b && a !== ejemplo && !(op.vacio && op.vacio(JSON.parse(antes)))) { try { localStorage.setItem(previo, antes); } catch (_) { /* sin almacenamiento */ } }
         ejemplo = esEjemplo ? b : null;

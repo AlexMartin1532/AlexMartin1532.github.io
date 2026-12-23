@@ -133,7 +133,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
     <li><b>Lee los resultados</b>En el dibujo, azul es tracción y rojo compresión. La tabla da el esfuerzo N, la tensión y la utilización de cada barra; por encima del 100 % no cumple.</li>
     <li><b>Sigue la resolución</b>Tienes el método de los nudos completo. Para una sola barra, tócala con «Ver» y se resuelve por Ritter. «Copiar LaTeX» se lleva las ecuaciones, «Descargar PDF» genera un informe con todo y «Copiar enlace» crea un enlace que abre este mismo problema.</li>
   </ol>
-  <p class="uso-nota">Si aparece «mecanismo», faltan barras o apoyos: revisa que la celosía esté formada por triángulos. Tus datos se guardan en este navegador. Si prefieres verlo ya relleno, pulsa «Probar con un ejemplo».</p>
+  <p class="uso-nota">Si aparece «mecanismo», faltan barras o apoyos: revisa que la celosía esté formada por triángulos. Tus datos se guardan en este navegador. Si prefieres verlo ya relleno, pulsa «Probar con un ejemplo». Con Ctrl+Z deshaces el último cambio y con Ctrl+Y lo rehaces.</p>
 </details></div>
 <div class="wrap"><details class="guia" id="guia">
   <summary>Glosario: qué significa cada opción y cada resultado</summary>
@@ -793,6 +793,7 @@ function start(d) {
 }
 const huella = (d) => ({ nodos: d.nodos, barras: d.barras, perfiles: d.perfiles, mat: d.mat, cab: d.cab, qModo: d.qModo });
 const poner = (d) => { sel = -1; inicio = null; modo = 'ver'; start(d); pintarPanel(); guardar(); };
+const restaurar = (d) => { const m = modo; poner(d); modo = m; pintarModo(); dibujar(); };
 function probarEjemplo() { X.cambiar(() => poner(JSON.parse(INICIAL)), true); }
 $('probar').addEventListener('click', () => { probarEjemplo(); document.querySelector('main').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 if (/[?&]ejemplo\b/.test(location.search)) setTimeout(probarEjemplo, 80);
@@ -824,7 +825,7 @@ Informe.boton($('acciones'), () => {
     pasos: [['Resolución paso a paso', $('pasos')], ['Método de las secciones (Ritter)', $('ritter')]],
   };
 });
-const X = Extras.iniciar({ clave: 'cerchas-v1', barra: $('acciones'), estado: () => state, valido: valida, poner, huella, vacio: (d) => !d.nodos.length });
+const X = Extras.iniciar({ clave: 'cerchas-v1', barra: $('acciones'), estado: () => state, valido: valida, poner, restaurar, huella, vacio: (d) => !d.nodos.length });
 { // un ejemplo guardado sin tocar no cuenta como datos propios
   const e = JSON.parse(INICIAL), p = Cerchas.plantilla('pratt', 12, 2, 6, 10);
   if (state.mat === e.mat && JSON.stringify(state.perfiles) === JSON.stringify(e.perfiles) && state.nodos.length === p.nodos.length && state.barras.length === p.barras.length

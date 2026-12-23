@@ -35,11 +35,12 @@ function cargarEjemplo(n) { const e = EJ[n]; state.modo = e.modo; state.f = { ..
 const ver = (id, si) => { $(id).parentElement.hidden = !si; };
 
 // ---------- formulario ----------
-function sincronizar() {
+// todo: escribe también en el campo con el foco (al deshacer, abrir un enlace o cargar un ejemplo)
+function sincronizar(todo) {
   const f = state.f, u = f.lu;
   document.querySelectorAll('[data-modo]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modo === state.modo)));
   document.querySelectorAll('[data-si]').forEach((e) => (e.hidden = !e.dataset.si.split(' ').includes(state.modo)));
-  for (const k of CAMPOS) { const el = $(k); if (document.activeElement !== el || el.tagName === 'SELECT') el.value = f[k] ?? ''; }
+  for (const k of CAMPOS) { const el = $(k); if (todo || document.activeElement !== el || el.tagName === 'SELECT') el.value = f[k] ?? ''; }
   const muelles = f.kt === 'par' || f.kt === 'ser', viga = f.kt === 'vol' || f.kt === 'bi';
   ver('k', f.kt === 'k'); ver('dst', f.kt === 'dst'); ver('ku', f.kt === 'k' || muelles);
   for (const k of ['k1', 'k2', 'k3']) ver(k, muelles);
@@ -429,7 +430,7 @@ function start(d) {
   // un ejemplo guardado sin tocar no cuenta como datos propios
   const e = EJ[state.ej];
   if (e && e.modo === state.modo && JSON.stringify(state.f) === JSON.stringify({ ...BASE, ...e.f })) X.marcarEjemplo();
-  sincronizar(); calcular();
+  sincronizar(true); calcular();
 }
 function probarEjemplo() { const e = $('ej'); e.value = 'fue'; e.dispatchEvent(new Event('change')); }
 $('probar').addEventListener('click', () => { probarEjemplo(); document.querySelector('main').scrollIntoView({ behavior: 'smooth', block: 'start' }); });

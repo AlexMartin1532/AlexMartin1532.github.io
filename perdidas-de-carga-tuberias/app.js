@@ -41,7 +41,7 @@ function sincronizar() {
   document.querySelectorAll('[data-modo]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modo === m)));
   if (f.qu === 'v' && m !== 'h') f.qu = 'Ls';
   $('qu').querySelector('[value=v]').disabled = m !== 'h';
-  for (const k of CAMPOS) { const e = $(k); if (document.activeElement !== e || e.tagName === 'SELECT') e.value = f[k]; }
+  for (const k of CAMPOS) $(k).value = f[k];
   $('c-temp').hidden = !x.t; $('c-otro').hidden = f.fluido !== 'otro';
   $('c-Q').hidden = m === 'q'; $('c-disp').hidden = m === 'h'; $('c-D').hidden = $('c-du').hidden = $('c-tubo').hidden = m === 'd'; $('c-serie').hidden = m !== 'd';
   $('c-Q').querySelector('label').textContent = f.qu === 'v' ? 'Velocidad V' : 'Caudal Q';
